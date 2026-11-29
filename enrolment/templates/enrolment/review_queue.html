@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Review Enrolments — Warden Portal{% endblock %}
+
+{% block content %}
+  <h2 class="text-gov-maroon mb-1">Enrolment Review Queue</h2>
+  <p class="text-muted">Applications submitted by citizens awaiting a decision.</p>
+
+  {# Status tabs: pending by default, history one click away #}
+  <ul class="nav nav-pills mb-4">
+    {% with s=EnrolmentApplication.Status %}
+      <li class="nav-item">
+        <a class="nav-link {% if status_filter == 'pending' %}active{% endif %}" href="?status=pending">
+          Pending ({{ counts.pending }})
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {% if status_filter == 'approved' %}active{% endif %}" href="?status=approved">
+          Approved ({{ counts.approved }})
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {% if status_filter == 'rejected' %}active{% endif %}" href="?status=rejected">
+          Rejected ({{ counts.rejected }})
+        </a>
+      </li>
+    {% endwith %}
+  </ul>
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Name</th><th>Phone</th><th>Email</th><th>Applied On</th>
+            {% if status_filter != 'pending' %}<th>Reviewed By</th>{% endif %}
+            {% if status_filter == 'pending' %}<th class="text-end">Decision</th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for application in applications %}
+            <tr>
+              <td class="fw-semibold">{{ application.name }}</td>
+              <td>{{ application.phone }}</td>
+              <td>{{ application.email }}</td>
+              <td>{{ application.applied_at|date:"d M Y, H:i" }}</td>
+              {% if status_filter != 'pending' %}
+                <td>{{ application.reviewed_by.username|default:"—" }}</td>
+              {% endif %}
+              {% if status_filter == 'pending' %}
+                <td class="text-end">
+                  {# POST forms with CSRF tokens — never plain GET links for state changes. #}
+                  <form method="post" action="{% url 'enrolment:review_approve' application.id %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                  </form>
+                  <form method="post" action="{% url 'enrolment:review_reject' application.id %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Reject</button>
+                  </form>
+                </td>
+              {% endif %}
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="text-center text-muted py-4">No applications in this state.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

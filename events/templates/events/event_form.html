@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{% if is_new %}New Event{% else %}Edit Event{% endif %} — Warden Portal{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+{% endblock %}
+
+{% block content %}
+  <div class="event-form-page">
+    <header class="event-form-heading">
+      <p class="event-form-kicker">Warden portal | Event management</p>
+      <h2>{% if is_new %}Create an event{% else %}Edit event{% endif %}</h2>
+      <p>
+        {% if is_new %}
+          Add an event for Civil Defence volunteers. Set the schedule, venue,
+          and number of available places.
+        {% else %}
+          Update the event details, volunteer places, or publication status.
+        {% endif %}
+      </p>
+    </header>
+
+    <form method="post" novalidate class="card event-form">
+      <div class="card-body">
+        {% csrf_token %}
+
+        <div class="event-form-section-title">
+          <span>01</span>
+          <div>
+            <h3>Event details</h3>
+            <p>Provide the information volunteers need to take part.</p>
+          </div>
+        </div>
+
+        {% for field in form %}
+          {% if field.name == "slots_total" %}
+            <div class="event-form-section-title event-form-capacity-title">
+              <span>02</span>
+              <div>
+                <h3>Volunteer arrangements</h3>
+                <p>Set the available places and event status.</p>
+              </div>
+            </div>
+          {% endif %}
+          <div class="event-form-field{% if field.errors %} has-error{% endif %}">
+            <label for="{{ field.id_for_label }}" class="form-label">
+              {{ field.label }}{% if field.field.required %} <span aria-hidden="true" class="text-danger">*</span>{% endif %}
+            </label>
+            {{ field }}
+            {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+            {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+        {% endfor %}
+
+        <div class="event-form-actions">
+          <button type="submit" class="btn btn-gov-primary">{% if is_new %}Create event{% else %}Save changes{% endif %}</button>
+          <a href="{% url 'events:event_list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script>
+    const eventDateInput = document.querySelector(".js-event-date");
+    if (eventDateInput && window.flatpickr) {
+      eventDateInput.type = "text";
+      window.flatpickr(eventDateInput, {
+        altInput: true,
+        altFormat: "j F Y",
+        dateFormat: "Y-m-d",
+        disableMobile: true,
+      });
+    }
+  </script>
+{% endblock %}

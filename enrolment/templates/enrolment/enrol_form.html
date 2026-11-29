@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Volunteer Enrolment — Civil Defence{% endblock %}
+
+{% block content %}
+  <div class="enrolment-page">
+    <header class="enrolment-heading">
+      <p class="enrolment-kicker">Civil Defence | Volunteer Services</p>
+      <h2>Volunteer enrolment</h2>
+      <p class="enrolment-intro">
+        Submit your details to apply for membership. A Warden Head will review
+        your application; your volunteer ID will be issued if it is approved.
+      </p>
+
+      <ol class="enrolment-steps" aria-label="Application process">
+        <li class="is-current" aria-current="step"><span>01</span> Your details</li>
+        <li><span>02</span> Warden review</li>
+        <li><span>03</span> Volunteer ID</li>
+      </ol>
+    </header>
+
+    {# novalidate keeps validation messages consistent across browsers. #}
+    <form method="post" novalidate class="card enrolment-form">
+      <div class="card-body">
+        {% csrf_token %}
+
+        <div class="enrolment-section-title">
+          <span>01</span>
+          <h3>Applicant details</h3>
+        </div>
+
+        {% for field in form %}
+          {% if field.name == "password" %}
+            <div class="enrolment-section-title enrolment-account-title">
+              <span>02</span>
+              <h3>Login details</h3>
+            </div>
+          {% endif %}
+          <div class="enrolment-field{% if field.errors %} has-error{% endif %}">
+            <label for="{{ field.id_for_label }}" class="form-label">
+              {{ field.label }}{% if field.field.required %} <span aria-hidden="true" class="text-danger">*</span>{% endif %}
+            </label>
+            {{ field }}
+            {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+            {% for error in field.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endfor %}
+
+        <div class="enrolment-actions">
+          <button type="submit" class="btn btn-gov-primary">Submit application</button>
+        </div>
+      </div>
+    </form>
+  </div>
+{% endblock %}

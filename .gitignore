@@ -1,0 +1,25 @@
+# --- CDVMS .gitignore ---------------------------------------------------------
+# Never commit secrets, local databases, or virtual environments.
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environment (recreate with: python3 -m venv venv)
+venv/
+
+# Environment file — contains the SECRET_KEY in production
+.env
+
+# Local dev database and uploaded/user files
+db.sqlite3
+staticfiles/
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+
+# Private uploaded media
+private_media/

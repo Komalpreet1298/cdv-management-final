@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Events — Warden Portal{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-gov-maroon mb-0">Events</h2>
+    <a href="{% url 'events:event_create' %}" class="btn btn-gov-primary">+ New Event</a>
+  </div>
+
+  <section class="mb-4" aria-labelledby="profile-change-requests-heading">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h3 id="profile-change-requests-heading" class="h5 text-gov-maroon mb-0">Volunteer Profile Change Requests</h3>
+      <span class="badge text-bg-warning">{{ profile_change_requests|length }} pending</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr><th>Volunteer</th><th>Requested changes</th><th>Submitted</th><th class="text-end">Review</th></tr>
+        </thead>
+        <tbody>
+          {% for change in profile_change_requests %}
+            <tr>
+              <td><a href="{% url 'accounts:volunteer_detail' change.volunteer_id %}">{{ change.volunteer.user.get_full_name|default:change.volunteer.user.username }}</a></td>
+              <td class="small">
+                <div><strong>Name:</strong> {{ change.volunteer.user.get_full_name|default:change.volunteer.user.username }} → {{ change.first_name }} {{ change.last_name }}</div>
+                <div><strong>Email:</strong> {{ change.volunteer.user.email|default:"—" }} → {{ change.email|default:"—" }}</div>
+                <div><strong>Phone:</strong> {{ change.volunteer.user.phone|default:"—" }} → {{ change.phone|default:"—" }}</div>
+                <div><strong>Address:</strong> {{ change.volunteer.address|default:"—" }} → {{ change.address|default:"—" }}</div>
+                <div><strong>Blood group:</strong> {{ change.volunteer.blood_group|default:"—" }} → {{ change.blood_group|default:"—" }}</div>
+              </td>
+              <td>{{ change.submitted_at|date:"d M Y, H:i" }}</td>
+              <td class="text-end text-nowrap">
+                <form method="post" action="{% url 'accounts:review_profile_change_request' change.pk 'approve' %}" class="d-inline">
+                  {% csrf_token %}<button type="submit" class="btn btn-sm btn-gov-primary">Approve</button>
+                </form>
+                <form method="post" action="{% url 'accounts:review_profile_change_request' change.pk 'reject' %}" class="d-inline">
+                  {% csrf_token %}<button type="submit" class="btn btn-sm btn-gov-outline">Reject</button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4" class="text-center text-muted py-3">No profile change requests need review.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr><th>Event</th><th>Date / Time</th><th>Location</th><th>Slots</th><th>Status</th><th class="text-end">Manage</th></tr>
+        </thead>
+        <tbody>
+          {% for event in events %}
+            <tr>
+              <td class="fw-semibold">{{ event.title }}</td>
+              <td>{{ event.event_date|date:"d M Y" }}{% if event.event_time %} · {{ event.event_time|time:"H:i" }}{% endif %}</td>
+              <td>{{ event.location }}</td>
+              <td>{{ event.slots_filled }} / {{ event.slots_total }}</td>
+              <td><span class="badge {% if event.status == 'scheduled' %}text-bg-success{% elif event.status == 'cancelled' %}text-bg-danger{% else %}text-bg-secondary{% endif %}">{{ event.get_status_display }}</span></td>
+              <td class="text-end">
+                <a href="{% url 'events:event_optins' event.id %}" class="btn btn-sm btn-gov-outline me-1">Volunteer list</a>
+                <a href="{% url 'attendance:event_attendance' event.id %}" class="btn btn-sm btn-gov-success me-1">Attendance</a>
+                <a href="{% url 'events:event_media' event.id %}" class="btn btn-sm btn-gov-outline me-1">Media</a>
+                <a href="{% url 'events:event_edit' event.id %}" class="btn btn-sm btn-gov-outline">Edit</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="text-center text-muted py-4">No events yet — create the first one.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Civil Defence Leadership — CDVMS Chandigarh{% endblock %}
+
+{% block content %}
+  <header class="leadership-heading mb-4">
+    <p class="home-kicker mb-1">Chandigarh Civil Defence</p>
+    <h2 class="text-gov-maroon mb-2">District leadership and contacts</h2>
+    <p class="text-muted mb-0">Current office holders and official contact details maintained by the district administration.</p>
+  </header>
+
+  <div class="row g-4">
+    {% for contact in contacts %}
+      <div class="col-sm-6 col-xl-4">
+        <article class="card leadership-card h-100">
+          {% if contact.photo %}
+            <img src="{{ contact.photo.url }}" alt="Portrait of {{ contact.name }}" class="leadership-photo">
+          {% else %}
+            <div class="leadership-photo-placeholder" aria-hidden="true">{{ contact.name|slice:":1"|upper }}</div>
+          {% endif %}
+          <div class="card-body p-4">
+            <h3 class="h5 mb-1">{{ contact.name }}</h3>
+            <p class="leadership-designation mb-3">{{ contact.designation }}</p>
+            {% if contact.office %}<p class="small text-muted mb-2">{{ contact.office }}</p>{% endif %}
+            {% if contact.office_phone %}<a class="d-block" href="tel:{{ contact.office_phone }}">{{ contact.office_phone }}</a>{% endif %}
+            {% if contact.office_email %}<a class="d-block text-break" href="mailto:{{ contact.office_email }}">{{ contact.office_email }}</a>{% endif %}
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="leadership-empty p-4 p-lg-5">
+          <h3 class="h5">The directory is being updated</h3>
+          <p class="mb-0">Current names and official contact details will appear here after they are verified and added by an administrator.</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

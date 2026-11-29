@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile — Volunteer Portal{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <h2 class="text-gov-maroon mb-3">My Volunteer Profile</h2>
+
+      {% if profile %}
+        <div class="card">
+          <div class="card-header card-header-gov">Identity Card Details</div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Volunteer ID</span> <strong>{{ profile.volunteer_id_code }}</strong></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Name</span> <strong>{{ profile.user.first_name|default:profile.user.username }}</strong></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Email</span> <span>{{ profile.user.email }}</span></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Phone</span> <span>{{ profile.user.phone|default:"—" }}</span></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Batch / Token</span> <span>B{{ profile.batch }} · T{{ profile.token_number }}</span></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Blood Group</span> <span>{{ profile.blood_group|default:"—" }}</span></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Address</span> <span class="text-end">{{ profile.address|default:"—" }}</span></li>
+            <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Status</span> <span class="badge text-bg-success">{{ profile.get_status_display }}</span></li>
+          </ul>
+        </div>
+        <p class="small text-muted mt-2">
+          Details are read-only for now. To correct something, contact your Warden Head.
+        </p>
+      {% else %}
+        <div class="alert alert-warning">No volunteer profile is linked to this account.</div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

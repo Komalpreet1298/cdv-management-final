@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}District Overview{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="text-gov-maroon mb-1">District overview</h2>
+      <p class="text-muted mb-0">Live staffing and attendance snapshot for the district civil defence network.</p>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small text-uppercase">Active volunteers</div>
+          <div class="display-6 fw-bold text-gov-navy">{{ total_volunteers }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small text-uppercase">Total events</div>
+          <div class="display-6 fw-bold text-gov-navy">{{ total_events }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small text-uppercase">Scheduled</div>
+          <div class="display-6 fw-bold text-success">{{ scheduled_events }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small text-uppercase">Attendance rows</div>
+          <div class="display-6 fw-bold text-gov-maroon">{{ attendance_summary.total|default:0 }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="small text-uppercase text-muted">Present</div>
+          <h4 class="mb-0">{{ attendance_summary.present|default:0 }}</h4>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="small text-uppercase text-muted">Absent</div>
+          <h4 class="mb-0">{{ attendance_summary.absent|default:0 }}</h4>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="small text-uppercase text-muted">Late</div>
+          <h4 class="mb-0">{{ attendance_summary.late|default:0 }}</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-white">
+      <h5 class="mb-0">Recent event attendance</h5>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Present</th>
+            <th>Absent</th>
+            <th>Late</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in event_rows %}
+            <tr>
+              <td class="fw-semibold">{{ row.event.title }}</td>
+              <td>{{ row.event.event_date|date:"d M Y" }}</td>
+              <td>{{ row.event.location }}</td>
+              <td>{{ row.present }}</td>
+              <td>{{ row.absent }}</td>
+              <td>{{ row.late }}</td>
+              <td>
+                <span class="badge {% if row.event.status == 'scheduled' %}text-bg-success{% elif row.event.status == 'completed' %}text-bg-secondary{% else %}text-bg-danger{% endif %}">
+                  {{ row.event.get_status_display }}
+                </span>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="7" class="text-center text-muted py-4">No district event data has been captured yet.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Civil Defence Chandigarh — Volunteer Portal{% endblock %}
+{% block main_padding_class %}p-0{% endblock %}
+{% block main_container_class %}container-fluid px-0{% endblock %}
+
+{% block content %}
+<div class="public-home">
+  <section class="home-activities" aria-label="Civil Defence activities">
+    {% if recent_media %}
+      <div id="activityBanner" class="carousel slide home-activity-carousel" data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="hover">
+        <div class="carousel-indicators">
+          {% for item in recent_media %}
+            <button type="button" data-bs-target="#activityBanner" data-bs-slide-to="{{ forloop.counter0 }}"
+                    {% if forloop.first %}class="active" aria-current="true"{% endif %}
+                    aria-label="Show activity photo {{ forloop.counter }}"></button>
+          {% endfor %}
+        </div>
+        <div class="carousel-inner">
+          {% for item in recent_media %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+              <img src="{{ item.url }}" class="d-block w-100 activity-photo" alt="{{ item.caption|default:item.event.title }}">
+              <div class="home-photo-caption">
+                <span>{{ item.caption|default:item.event.title }}</span>
+                <time datetime="{{ item.event.event_date|date:'Y-m-d' }}">{{ item.event.event_date|date:"d M Y" }}</time>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#activityBanner" data-bs-slide="prev" aria-label="Previous activity photo">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#activityBanner" data-bs-slide="next" aria-label="Next activity photo">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    {% else %}
+      <div id="activityBanner" class="carousel slide home-activity-carousel" data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="hover">
+        <div class="carousel-indicators">
+          {% for slide in banner_slides %}
+            <button type="button" data-bs-target="#activityBanner" data-bs-slide-to="{{ forloop.counter0 }}"
+                    {% if forloop.first %}class="active" aria-current="true"{% endif %}
+                    aria-label="Show illustration {{ forloop.counter }}"></button>
+          {% endfor %}
+        </div>
+        <div class="carousel-inner">
+          {% for slide in banner_slides %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+              <img src="{% static slide.image %}" class="d-block w-100 activity-photo" alt="Illustration: {{ slide.caption }}">
+              <div class="home-photo-caption">
+                <span>Illustration: {{ slide.caption }}</span>
+                <span>Sample artwork</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#activityBanner" data-bs-slide="prev" aria-label="Previous illustration">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#activityBanner" data-bs-slide="next" aria-label="Next illustration">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="home-welcome home-section-gutter">
+    <div class="home-welcome-copy">
+      <p class="home-kicker mb-1">Chandigarh Civil Defence</p>
+      <h1>Serve Chandigarh. Be prepared.</h1>
+      <p>Join local training, preparedness and community response.</p>
+    </div>
+    <div class="home-welcome-actions">
+      <a href="{% url 'enrolment:enrol' %}" class="btn btn-gov-primary">Enrol as a volunteer</a>
+      <a href="{% url 'enrolment:about' %}" class="btn btn-outline-light">About Civil Defence</a>
+    </div>
+  </section>
+
+  <section class="home-stat-band" aria-label="CDVMS at a glance">
+    <div class="container-fluid home-section-gutter">
+      <div class="row g-0 text-center">
+        <div class="col-4 home-stat"><strong>{{ active_volunteer_count }}</strong><span>Active volunteers</span></div>
+        <div class="col-4 home-stat"><strong>{{ upcoming_event_count }}</strong><span>Upcoming events</span></div>
+        <div class="col-4 home-stat"><strong>{{ activity_photo_count }}</strong><span>Activity photos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-explore home-section-gutter" aria-labelledby="home-resources-title">
+    <div class="home-explore-heading">
+      <p class="home-kicker mb-1">Information &amp; contacts</p>
+      <h2 id="home-resources-title" class="section-heading">Explore Civil Defence</h2>
+    </div>
+    <div class="home-explore-grid">
+      <a class="home-explore-card" href="{% url 'enrolment:about' %}">
+        <span><strong>About Civil Defence</strong><small>Its role, history and training</small></span><span aria-hidden="true">→</span>
+      </a>
+      <a class="home-explore-card" href="{% url 'enrolment:leadership' %}">
+        <span><strong>District contacts</strong><small>Chandigarh leadership directory</small></span><span aria-hidden="true">→</span>
+      </a>
+      <a class="home-explore-card" href="https://dgfscdhg.gov.in/civil-defence-policy-guidelines">
+        <span><strong>Official guidance</strong><small>Policies and Civil Defence resources</small></span><span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

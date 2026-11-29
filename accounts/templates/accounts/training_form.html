@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{% if is_new %}Add Training{% else %}Edit Training{% endif %}{% endblock %}
+
+{% block content %}
+  <h2 class="text-gov-maroon mb-1">{% if is_new %}Add Training{% else %}Edit Training{% endif %}</h2>
+  <p class="text-muted mb-4">For {{ profile.user.get_full_name|default:profile.user.username }}. Certificate uploads accept PDF files up to 10 MB and are stored privately.</p>
+  <form method="post" enctype="multipart/form-data" class="card">
+    {% csrf_token %}
+    <div class="card-body">
+      {% for field in form %}<div class="mb-3"><label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>{% endfor %}
+      {% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+      <button type="submit" class="btn btn-gov-primary">Save Training</button>
+      <a href="{% url 'accounts:volunteer_detail' profile.pk %}" class="btn btn-gov-outline">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

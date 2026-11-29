@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied — Civil Defence{% endblock %}
+
+{# Shown when role_required() raises PermissionDenied (HTTP 403). #}
+{% block content %}
+  <div class="row justify-content-center mt-4">
+    <div class="col-lg-6 text-center">
+      <h2 class="text-gov-maroon">Access Denied</h2>
+      <p class="lead">
+        Your account does not have permission to open this page.
+        If you believe this is a mistake, contact your Warden Head.
+      </p>
+      <a href="{% url 'enrolment:home' %}" class="btn btn-gov-primary">Back to Home</a>
+    </div>
+  </div>
+{% endblock %}

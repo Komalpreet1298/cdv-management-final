@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Skills — {{ profile.user.get_full_name|default:profile.user.username }}{% endblock %}
+
+{% block content %}
+  <div class="mb-4">
+    <p class="small text-uppercase text-muted mb-1">Volunteer Skills</p>
+    <h2 class="text-gov-maroon mb-1">{{ profile.user.get_full_name|default:profile.user.username }}</h2>
+    {% if is_staff_managed %}
+      <p class="text-muted mb-0">Assign skills that the volunteer cannot remove.</p>
+    {% else %}
+      <p class="text-muted mb-0">Manage your skills or add a new catalog skill.</p>
+    {% endif %}
+  </div>
+
+  <form method="post" class="card">
+    {% csrf_token %}
+    <div class="card-body">
+      {% if not is_staff_managed and locked_skills %}
+        <div class="mb-4">
+          <h3 class="h6 text-gov-navy">Skills assigned by your Warden</h3>
+          {% for skill in locked_skills %}<span class="badge text-bg-light border me-1 mb-1">{{ skill.name }}</span>{% endfor %}
+        </div>
+      {% endif %}
+      <fieldset>
+        <legend class="h5 text-gov-navy">{{ form.skills.label }}</legend>
+        {% if is_staff_managed %}<p class="small text-muted">Selected skills are locked and cannot be removed by the volunteer.</p>{% endif %}
+        {% for checkbox in form.skills %}
+          <div class="form-check mb-2">
+            {{ checkbox.tag }}
+            <label class="form-check-label" for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label>
+          </div>
+        {% empty %}
+          <p class="text-muted">No catalog skills are available yet. Add the first one below.</p>
+        {% endfor %}
+        {% for error in form.skills.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+      </fieldset>
+
+      <div class="border-top mt-4 pt-3">
+        <label for="{{ form.new_skill.id_for_label }}" class="form-label">{{ form.new_skill.label }}</label>
+        {{ form.new_skill }}
+        {% if is_staff_managed %}
+          <div class="form-text">A new skill will be added to the catalog and locked to this volunteer.</div>
+        {% else %}
+          <div class="form-text">A new skill will be added to the shared catalog and assigned to you.</div>
+        {% endif %}
+        {% for error in form.new_skill.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <button type="submit" class="btn btn-gov-primary">{% if is_staff_managed %}Save Assignments{% else %}Save Skills{% endif %}</button>
+        {% if is_staff_managed %}
+          <a href="{% url 'accounts:volunteer_detail' profile.pk %}" class="btn btn-gov-outline">Cancel</a>
+        {% else %}
+          <a href="{% url 'events:dashboard' %}" class="btn btn-gov-outline">Cancel</a>
+        {% endif %}
+      </div>
+    </div>
+  </form>
+{% endblock %}

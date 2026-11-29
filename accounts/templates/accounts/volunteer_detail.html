@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}{{ profile.user.get_full_name|default:profile.user.username }} — Volunteer{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-3 mb-4">
+    <div>
+      <p class="small text-uppercase text-muted mb-1">Volunteer Profile</p>
+      <h2 class="text-gov-maroon mb-1">{{ profile.user.get_full_name|default:profile.user.username }}</h2>
+      <span class="text-muted">Volunteer ID: {{ profile.volunteer_id_code }}</span>
+      <span class="badge ms-2 {% if profile.status == 'active' %}text-bg-success{% else %}text-bg-secondary{% endif %}">{{ profile.get_status_display }}</span>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{% url 'accounts:volunteer_skills' profile.pk %}" class="btn btn-gov-outline">Manage Skills</a>
+      <a href="{% url 'accounts:volunteer_edit' profile.pk %}" class="btn btn-gov-primary">Edit Profile</a>
+      <a href="{% url 'accounts:availability_manage' profile.pk %}" class="btn btn-gov-outline">Manage Availability</a>
+      <a href="{% url 'accounts:volunteer_list' %}" class="btn btn-gov-outline">Back to Volunteers</a>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-5">
+      <section class="card h-100" aria-labelledby="contact-heading">
+        <h3 id="contact-heading" class="card-header card-header-gov h6 mb-0">Contact</h3>
+        <dl class="card-body row mb-0">
+          <dt class="col-sm-4 text-muted">Email</dt><dd class="col-sm-8">{{ profile.user.email|default:"Not provided" }}</dd>
+          <dt class="col-sm-4 text-muted">Phone</dt><dd class="col-sm-8">{{ profile.user.phone|default:"Not provided" }}</dd>
+          <dt class="col-sm-4 text-muted">Address</dt><dd class="col-sm-8">{{ profile.address|default:"Not provided"|linebreaksbr }}</dd>
+          <dt class="col-sm-4 text-muted">Blood group</dt><dd class="col-sm-8">{{ profile.blood_group|default:"Not provided" }}</dd>
+          <dt class="col-sm-4 text-muted">Batch / Token</dt><dd class="col-sm-8">B{{ profile.batch }} · T{{ profile.token_number }}</dd>
+        </dl>
+      </section>
+    </div>
+    <div class="col-lg-7">
+      <section class="card h-100" aria-labelledby="attendance-summary-heading">
+        <h3 id="attendance-summary-heading" class="card-header card-header-gov h6 mb-0">Attendance Summary</h3>
+        <div class="card-body">
+          <div class="row g-3 text-center">
+            <div class="col-6 col-xl-3"><div class="small text-muted">Assigned</div><strong class="fs-4">{{ attendance_summary.assigned }}</strong></div>
+            <div class="col-6 col-xl-3"><div class="small text-muted">Attended</div><strong class="fs-4 text-success">{{ attendance_summary.attended }}</strong></div>
+            <div class="col-6 col-xl-3"><div class="small text-muted">Missed</div><strong class="fs-4 text-danger">{{ attendance_summary.absent }}</strong></div>
+            <div class="col-6 col-xl-3"><div class="small text-muted">Attendance</div><strong class="fs-4">{{ attendance_summary.percentage }}%</strong></div>
+          </div>
+          {% if attendance_summary.late %}<p class="small text-muted text-center mb-0 mt-3">Late attendance: {{ attendance_summary.late }}</p>{% endif %}
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-4">
+      <section class="card h-100" aria-labelledby="skills-heading">
+        <h3 id="skills-heading" class="card-header card-header-gov h6 mb-0">Skills</h3>
+        <div class="card-body">
+          {% for skill in profile.skills.all %}<span class="badge text-bg-light border me-1 mb-1">{{ skill.name }}</span>{% empty %}<p class="text-muted mb-0">No skills listed.</p>{% endfor %}
+        </div>
+      </section>
+    </div>
+    <div class="col-lg-4">
+      <section class="card h-100" aria-labelledby="training-heading">
+        <div class="card-header card-header-gov d-flex justify-content-between align-items-center gap-2">
+          <h3 id="training-heading" class="h6 mb-0">Training</h3>
+          {% if user.role == "warden" %}<a href="{% url 'accounts:training_create' profile.pk %}" class="btn btn-sm btn-light">Add</a>{% endif %}
+        </div>
+        <div class="card-body">
+          {% for training in training_records %}
+            <div class="border-bottom pb-2 mb-2">
+              <div class="d-flex justify-content-between gap-2"><strong>{{ training.name }}</strong><span class="badge {% if training.status == 'Valid' %}text-bg-success{% else %}text-bg-secondary{% endif %}">{{ training.status }}</span></div>
+              <div class="small text-muted">{{ training.provider }} · Completed {{ training.completed_on|date:"d M Y" }}</div>
+              {% if training.expires_on %}<div class="small text-muted">Expires {{ training.expires_on|date:"d M Y" }}</div>{% endif %}
+              {% if training.certificate %}<a class="small" href="{% url 'accounts:training_document' training.pk %}">Download certificate</a>{% endif %}
+              {% if user.role == "warden" %}
+                <div class="mt-1">
+                  <a class="small" href="{% url 'accounts:training_edit' training.pk %}">Edit</a>
+                  <form method="post" action="{% url 'accounts:training_delete' training.pk %}" class="d-inline">
+                    {% csrf_token %}<button type="submit" class="btn btn-link btn-sm p-0 ms-2 text-danger">Remove</button>
+                  </form>
+                </div>
+              {% endif %}
+            </div>
+          {% empty %}<p class="text-muted mb-0">No training records.</p>{% endfor %}
+        </div>
+      </section>
+    </div>
+    <div class="col-lg-4">
+      <section class="card h-100" aria-labelledby="availability-heading">
+        <h3 id="availability-heading" class="card-header card-header-gov h6 mb-0">Availability</h3>
+        <div class="card-body">
+          {% for record in availability_records %}
+            <div class="border-bottom py-2">
+              <strong>{{ record.date|date:"D, d M Y" }}</strong>
+              <div class="small">{{ record.start_time|time:"H:i" }}–{{ record.end_time|time:"H:i" }} · {% if record.is_available %}Available{% else %}Unavailable{% endif %}</div>
+            </div>
+          {% empty %}<p class="text-muted mb-0">No availability recorded.</p>{% endfor %}
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="deployment-heading">
+    <h3 id="deployment-heading" class="card-header card-header-gov h6 mb-0">Deployment History</h3>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light"><tr><th>Event</th><th>Date</th><th>Location</th><th>Attendance</th></tr></thead>
+        <tbody>
+          {% for record in deployments %}
+            <tr><td>{{ record.event.title }}</td><td>{{ record.event.event_date|date:"d M Y" }}</td><td>{{ record.event.location }}</td><td>{{ record.get_status_display }}</td></tr>
+          {% empty %}<tr><td colspan="4" class="text-center text-muted py-3">No attendance or deployment records yet.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}
