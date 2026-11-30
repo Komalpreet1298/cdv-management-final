@@ -78,6 +78,15 @@
     </div>
   </section>
 
+  <section class="home-section-gutter civic-issue-promo" aria-labelledby="civic-issue-title">
+    <div>
+      <p class="home-kicker mb-1">{% trans "Public civic services" %}</p>
+      <h2 id="civic-issue-title" class="section-heading">{% trans "Report a civic issue" %}</h2>
+      <p class="mb-0">{% trans "Share a photograph and location. Review the suggested category before submitting your report." %}</p>
+    </div>
+    <a href="{% url 'enrolment:report_issue' %}" class="btn btn-gov-primary">{% trans "Open issue reporting" %} →</a>
+  </section>
+
   <section class="home-stat-band" aria-label="{% trans 'CDVMS at a glance' %}">
     <div class="container-fluid home-section-gutter">
       <div class="row g-0 text-center">

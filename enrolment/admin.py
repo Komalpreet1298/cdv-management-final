@@ -30,3 +30,15 @@ class LeadershipContactAdmin(admin.ModelAdmin):
     search_fields = ("name", "designation", "office")
     list_editable = ("display_order", "is_active")
     ordering = ("display_order", "name")
+from django.contrib import admin
+
+from .models import CivicIssueReport
+
+
+@admin.register(CivicIssueReport)
+class CivicIssueReportAdmin(admin.ModelAdmin):
+    """Keep the restricted report records manageable for trusted administrators."""
+    list_display = ("tracking_id", "category", "status", "location", "submitted_at")
+    list_filter = ("status", "category")
+    search_fields = ("tracking_id", "location", "title")
+    readonly_fields = ("tracking_id", "submitted_at", "updated_at")

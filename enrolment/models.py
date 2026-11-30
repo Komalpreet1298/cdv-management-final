@@ -9,6 +9,9 @@ User + VolunteerProfile. That is why this table stores citizen data on its own.
 from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+import uuid
+
+from .storage import PrivateCivicIssuePhotoStorage
 
 
 class EnrolmentApplication(models.Model):
@@ -87,3 +90,75 @@ class LeadershipContact(models.Model):
 
     def __str__(self):
         return f"{self.name} — {self.designation}"
+
+
+class CivicIssueReport(models.Model):
+    """A public civic-issue report, including a separate immutable AI prediction.
+
+    Citizen submissions are anonymous. The image uses private storage because
+    it may contain people, vehicle plates, or details of a private location.
+    """
+
+    class Category(models.TextChoices):
+        GARBAGE = "garbage", _("Garbage / sanitation")
+        POTHOLE = "pothole", _("Pothole / road damage")
+        STREETLIGHT = "streetlight", _("Broken streetlight")
+        TRAFFIC_SIGNAL = "traffic_signal", _("Damaged traffic signal")
+        TREE_OBSTRUCTION = "tree_obstruction", _("Fallen tree / road obstruction")
+        ELECTRICAL_HAZARD = "electrical_hazard", _("Electrical hazard")
+        WATER_LEAKAGE = "water_leakage", _("Water leakage")
+        INFRASTRUCTURE = "infrastructure", _("Public infrastructure damage")
+        OTHER = "other", _("Other / unclassifiable")
+
+    class Status(models.TextChoices):
+        SUBMITTED = "submitted", _("Submitted")
+        UNDER_REVIEW = "under_review", _("Under review")
+        ASSIGNED = "assigned", _("Assigned")
+        RESOLVED = "resolved", _("Resolved")
+        REJECTED = "rejected", _("Rejected")
+
+    class AIDecision(models.TextChoices):
+        CIVIC_ISSUE = "civic_issue_detected", _("Civic issue detected")
+        NOT_CIVIC = "not_civic_issue", _("Not a civic issue")
+        UNCERTAIN = "uncertain", _("Uncertain")
+        IMAGE_UNUSABLE = "image_unusable", _("Image unusable")
+
+    tracking_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    image = models.ImageField(storage=PrivateCivicIssuePhotoStorage(), upload_to="civic_issues/%Y/%m/")
+    location = models.CharField(max_length=240)
+    category = models.CharField(max_length=32, choices=Category.choices)
+    title = models.CharField(max_length=160)
+    description = models.TextField(blank=True)
+
+    ai_category = models.CharField(max_length=32, choices=Category.choices, blank=True, null=True)
+    ai_decision = models.CharField(max_length=24, choices=AIDecision.choices, blank=True)
+    ai_is_civic_issue = models.BooleanField(null=True, blank=True)
+    ai_relevance_confidence = models.FloatField(null=True, blank=True)
+    ai_verification_confidence = models.FloatField(null=True, blank=True)
+    ai_reasoning_summary = models.TextField(blank=True)
+    ai_title = models.CharField(max_length=160, blank=True, null=True)
+    ai_description = models.TextField(blank=True, null=True)
+    ai_confidence = models.FloatField(null=True, blank=True)
+    ai_visual_observations = models.JSONField(default=list, blank=True)
+    ai_priority = models.CharField(max_length=20, blank=True, null=True)
+    ai_requires_human_review = models.BooleanField(default=True)
+    ai_uncertainty_reason = models.TextField(blank=True, null=True)
+    suggested_department = models.CharField(max_length=120, blank=True, null=True)
+
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.SUBMITTED)
+    assigned_department = models.CharField(max_length=120, blank=True)
+    staff_notes = models.TextField(blank=True)
+    submitted_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    reviewed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="reviewed_civic_issue_reports",
+    )
+
+    class Meta:
+        ordering = ["-submitted_at"]
+        verbose_name = _("Civic issue report")
+        verbose_name_plural = _("Civic issue reports")
+
+    def __str__(self):
+        return f"{self.tracking_id} — {self.get_category_display()}"

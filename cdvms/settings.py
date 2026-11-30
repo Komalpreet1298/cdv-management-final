@@ -11,6 +11,7 @@ WHY this file looks the way it does:
 """
 
 from pathlib import Path
+import json
 
 import environ
 
@@ -174,3 +175,44 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Volunteer ID generation (see accounts/models.py) ------------------------------
 # The current enrolment batch number; token numbers are assigned automatically.
 CDVMS_CURRENT_BATCH = env("CURRENT_BATCH")
+
+# Citizen issue triage uses a separate model setting so a vision-capable model
+# can be selected without changing the existing chatbots' model configuration.
+GEMINI_VISION_MODEL = env("GEMINI_VISION_MODEL", default="")
+CIVIC_ISSUE_RELEVANCE_THRESHOLD = env("CIVIC_ISSUE_RELEVANCE_THRESHOLD", default=0.80)
+CIVIC_ISSUE_VERIFICATION_THRESHOLD = env("CIVIC_ISSUE_VERIFICATION_THRESHOLD", default=0.78)
+CIVIC_ISSUE_CLASSIFICATION_THRESHOLD = env("CIVIC_ISSUE_CLASSIFICATION_THRESHOLD", default=0.72)
+if any(not 0.0 <= threshold <= 1.0 for threshold in (
+    CIVIC_ISSUE_RELEVANCE_THRESHOLD,
+    CIVIC_ISSUE_VERIFICATION_THRESHOLD,
+    CIVIC_ISSUE_CLASSIFICATION_THRESHOLD,
+)):
+    raise ValueError("Civic issue confidence thresholds must be between 0.0 and 1.0.")
+_DEFAULT_CIVIC_ISSUE_DEPARTMENTS = {
+    "garbage": "Municipal Corporation — Sanitation",
+    "pothole": "Municipal Corporation — Roads",
+    "streetlight": "Municipal Corporation — Street Lighting",
+    "traffic_signal": "Traffic Police / Traffic Engineering",
+    "tree_obstruction": "Municipal Corporation — Horticulture",
+    "electrical_hazard": "Electricity Department",
+    "water_leakage": "Water Supply Department",
+    "infrastructure": "Municipal Corporation — Public Works",
+    "other": "Municipal Corporation — Citizen Services",
+}
+_department_overrides = json.loads(env(
+    "CIVIC_ISSUE_DEPARTMENT_MAP", default="{}"
+))
+if not isinstance(_department_overrides, dict):
+    raise ValueError("CIVIC_ISSUE_DEPARTMENT_MAP must be a JSON object.")
+if any(
+    category not in _DEFAULT_CIVIC_ISSUE_DEPARTMENTS
+    or not isinstance(department, str)
+    or not department.strip()
+    or len(department) > 120
+    for category, department in _department_overrides.items()
+):
+    raise ValueError("CIVIC_ISSUE_DEPARTMENT_MAP contains an invalid category or department name.")
+CIVIC_ISSUE_DEPARTMENT_MAP = {
+    **_DEFAULT_CIVIC_ISSUE_DEPARTMENTS,
+    **_department_overrides,
+}

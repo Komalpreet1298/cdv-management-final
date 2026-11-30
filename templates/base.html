@@ -60,6 +60,8 @@
         {% url 'accounts:volunteer_list' as volunteer_list_url %}
         {% url 'accounts:login' as login_url %}
         {% url 'news:dashboard' as news_dashboard_url %}
+        {% url 'enrolment:report_issue' as report_issue_url %}
+        {% url 'enrolment:staff_report_list' as issue_reports_url %}
         <ul class="navbar-nav me-auto">
           {% if not user.is_authenticated %}
             <li class="nav-item"><a class="nav-link {% if request.path == home_url %}active{% endif %}" href="{{ home_url }}">{% trans "Home" %}</a></li>
@@ -71,12 +73,14 @@
             <li class="nav-item"><a class="nav-link {% if request.path == profile_url or request.path == volunteer_profile_url %}active{% endif %}" href="{{ volunteer_profile_url }}">{% trans "My Profile" %}</a></li>
           {% endif %}
           <li class="nav-item"><a class="nav-link {% if request.path == news_dashboard_url %}active{% endif %}" href="{{ news_dashboard_url }}">{% trans "News & Updates" %}</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.path == report_issue_url %}active{% endif %}" href="{{ report_issue_url }}">{% trans "Report a Civic Issue" %}</a></li>
         </ul>
         <ul class="navbar-nav">
           {% if user.is_authenticated %}
             {# Staff links: visible only to reviewer roles #}
             {% if user.role == 'warden' or user.role == 'sdm_dc' %}
               <li class="nav-item"><a class="nav-link {% if request.path == review_url %}active{% endif %}" href="{{ review_url }}">{% trans "Review Enrolments" %}</a></li>
+              <li class="nav-item"><a class="nav-link {% if request.path == issue_reports_url %}active{% endif %}" href="{{ issue_reports_url }}">{% trans "Civic Issue Reports" %}</a></li>
               <li class="nav-item"><a class="nav-link {% if request.path == event_list_url %}active{% endif %}" href="{{ event_list_url }}">{% trans "Events" %}</a></li>
               <li class="nav-item"><a class="nav-link {% if request.path == volunteer_list_url %}active{% endif %}" href="{{ volunteer_list_url }}">{% trans "Volunteer Management" %}</a></li>
               <li class="nav-item"><a class="nav-link {% if request.path == audit_log_url %}active{% endif %}" href="{{ audit_log_url }}">{% trans "Activity Log" %}</a></li>

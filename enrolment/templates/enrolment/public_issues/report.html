@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Report a Civic Issue — Civil Defence" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-xl-8 col-lg-9">
+    <p class="text-uppercase small fw-bold text-gov-maroon mb-1">{% trans "Public service" %}</p>
+    <h1 class="h2">{% trans "Visual Civic Issue Reporting" %}</h1>
+    <p class="text-muted">{% trans "Upload a clear photograph and location. An AI result is advisory; it never contacts or assigns a department." %}</p>
+
+    {% if analysis_error %}<div class="alert alert-warning" role="status">{{ analysis_error }}</div>{% endif %}
+    {% if not confirmation_form %}
+      <section class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="h5">{% trans "1. Add the issue details" %}</h2>
+          <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}<input type="hidden" name="action" value="analyze">
+            {% for field in analysis_form %}
+              <div class="mb-3">
+                {% if field.name == "ai_consent" %}
+                  <div class="form-check">{{ field }}<label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label></div>
+                {% else %}<label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+                {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+              </div>
+            {% endfor %}
+            <p class="small text-muted">{% trans "JPEG, PNG or WEBP only; maximum 5 MB. The photo is stored privately and sent to Google Gemini only after your consent. An authorised Warden Head or SDM/DC reviewer can view it. Avoid including people or sensitive personal details." %}</p>
+            <button class="btn btn-gov-primary" type="submit">{% trans "Assess photograph" %}</button>
+          </form>
+        </div>
+      </section>
+    {% else %}
+      <section class="card border-primary-subtle mb-4">
+        <div class="card-body p-4">
+          <h2 class="h5">{% trans "2. Review the assessment" %}</h2>
+
+          {% if not ai_available %}
+            <div class="alert alert-warning">{% trans "Automated image analysis is unavailable. Nothing was classified. You may enter a report manually for human review." %}</div>
+          {% elif assessment.decision == "not_civic_issue" %}
+            <div class="alert alert-secondary" role="status"><strong>{% trans "This photograph does not appear to show a public civic issue." %}</strong></div>
+            {% if assessment.reasoning_summary %}<p>{{ assessment.reasoning_summary }}</p>{% endif %}
+          {% elif assessment.decision == "image_unusable" %}
+            <div class="alert alert-warning" role="status"><strong>{% trans "This photograph could not be assessed." %}</strong> {% trans "Please upload a clearer, brighter, or wider photograph." %}</div>
+          {% elif assessment.decision == "uncertain" %}
+            <div class="alert alert-warning" role="status"><strong>{% trans "The photograph is inconclusive." %}</strong> {% trans "Please upload a clearer or wider photograph that shows whether the issue is in a public or shared space." %}</div>
+            {% if assessment.reasoning_summary %}<p>{{ assessment.reasoning_summary }}</p>{% endif %}
+          {% else %}
+            <p><span class="badge text-bg-info">{% trans "Potential civic issue · human review required" %}</span></p>
+            {% if assessment.relevance_confidence != None %}{% widthratio assessment.relevance_confidence 1 100 as relevance_percent %}<p><strong>{% trans "Civic relevance confidence" %}:</strong> {{ relevance_percent }}%</p>{% endif %}
+            {% if assessment.verification_confidence != None %}{% widthratio assessment.verification_confidence 1 100 as verification_percent %}<p><strong>{% trans "Issue verification confidence" %}:</strong> {{ verification_percent }}%</p>{% endif %}
+            {% if assessment.classification_confidence != None %}{% widthratio assessment.classification_confidence 1 100 as classification_percent %}<p><strong>{% trans "Category confidence" %}:</strong> {{ classification_percent }}%</p>{% endif %}
+            {% if assessment.issue_title %}<p><strong>{% trans "Suggested category" %}:</strong> {{ assessment.issue_category_label }}</p><p><strong>{% trans "Suggested title" %}:</strong> {{ assessment.issue_title }}</p>{% endif %}
+          {% endif %}
+
+          {% if assessment.visual_observations %}<h3 class="h6">{% trans "Visible observations" %}</h3><ul>{% for observation in assessment.visual_observations %}<li>{{ observation }}</li>{% endfor %}</ul>{% endif %}
+          {% if assessment.reasoning_summary and assessment.decision == "civic_issue_detected" %}<p>{{ assessment.reasoning_summary }}</p>{% endif %}
+          {% if assessment.uncertainty_reason %}<p class="small text-muted">{{ assessment.uncertainty_reason }}</p>{% endif %}
+          {% if assessment.suggested_department %}<p><strong>{% trans "Suggested department" %}:</strong> {{ assessment.suggested_department }} <span class="small text-muted">({% trans "advisory only; staff review required" %})</span></p>{% endif %}
+
+          {% if assessment.decision == "civic_issue_detected" or not ai_available %}
+            <form method="post">
+              {% csrf_token %}<input type="hidden" name="action" value="confirm">
+              {% for field in confirmation_form %}
+                {% if field.name != "manual_override" %}
+                  <div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>
+                {% endif %}
+              {% endfor %}
+              <p class="small text-muted">{% trans "The submitted report and photograph are visible only to authorised Warden Head and SDM/DC reviewers. No authority is contacted automatically." %}</p>
+              <button class="btn btn-gov-primary" type="submit">{% trans "Confirm and submit for human review" %}</button>
+            </form>
+          {% else %}
+            <form method="post">
+              {% csrf_token %}<input type="hidden" name="action" value="confirm">
+              <div class="border rounded p-3 mt-3">
+                {% for field in confirmation_form %}
+                  <div class="mb-3">
+                    {% if field.name == "manual_override" %}<div class="form-check">{{ field }}<label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label></div>
+                    {% else %}<label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+                    {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                  </div>
+                {% endfor %}
+                <p class="small text-muted">{% trans "Use this override only if you have confirmed the problem affects a public or shared civic space. The category must be selected manually and staff will review the report." %}</p>
+                <button class="btn btn-outline-primary" type="submit">{% trans "Submit my manual report for human review" %}</button>
+              </div>
+            </form>
+          {% endif %}
+
+          <form method="get" class="mt-2"><button class="btn btn-outline-secondary btn-sm" type="submit">{% trans "Upload another photograph" %}</button></form>
+        </div>
+      </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

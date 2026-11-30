@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Report Submitted — Civil Defence" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+  <div class="card mt-4"><div class="card-body text-center py-5">
+    <h1 class="h3 text-gov-maroon">{% trans "Report received" %}</h1>
+    <p>{% trans "Your report has been saved for staff review. Keep this tracking ID for your records:" %}</p>
+    <p class="fs-5"><strong>{{ report.tracking_id }}</strong></p>
+    <p><strong>{{ report.get_category_display }}</strong> · {{ report.location }}</p>
+    <p class="small text-muted">{% trans "This local portal does not send the report to an external government system or provide public image access." %}</p>
+    <a class="btn btn-gov-primary" href="{% url 'enrolment:home' %}">{% trans "Back to Home" %}</a>
+  </div></div>
+</div></div>
+{% endblock %}

@@ -208,6 +208,44 @@ Only active entries appear at `/leadership/`.
 The directory does not contain pre-filled names. Confirm current names and
 contact details with the Chandigarh Administration before publishing them.
 
+## Public civic issue reporting
+
+The homepage and navigation link to **Report a Civic Issue**. Citizens can
+upload a JPEG, PNG, or WEBP photograph up to 5 MB. Gemini first checks whether
+the scene plausibly shows a public/shared civic issue; only a positive, high-
+confidence result gets a second issue verification and classification call.
+Private rooms, unrelated scenes, and inconclusive photos do not receive an AI
+category or department. A citizen can submit one of those results only through
+an explicit public/shared-space override with a manual category, and the report
+still requires staff review. Citizens can correct positive classifications
+before submission. AI analysis is optional at runtime: if Gemini is unavailable,
+a manual classification path remains. Images are kept under `private_media/civic_issues/`
+outside public media URLs and are served only to Warden Head and SDM/DC accounts.
+The citizen must consent before the image is sent to Google Gemini. The report
+is stored locally and is never forwarded to a government authority.
+
+`GEMINI_API_KEY` is required for automated analysis. `GEMINI_VISION_MODEL` is
+optional and defaults to `GEMINI_MODEL` (currently `gemini-3.5-flash-lite`, which
+Google lists with image input support). The GenerateContent API supports JSON
+Schema constrained output; the backend validates every response again. The
+relevance, verification, and classification thresholds are configurable through
+`CIVIC_ISSUE_RELEVANCE_THRESHOLD`, `CIVIC_ISSUE_VERIFICATION_THRESHOLD`, and
+`CIVIC_ISSUE_CLASSIFICATION_THRESHOLD` (each 0.0–1.0). These are guardrails on
+model-reported scores, not calibrated probabilities. `CIVIC_ISSUE_DEPARTMENT_MAP` is an optional
+JSON environment variable for overriding category-to-department suggestions;
+the defaults in `cdvms/settings.py` are initial routing suggestions and must be
+confirmed with the local Chandigarh authorities before operational use. Production public analysis requires
+`PUBLIC_ASSISTANT_REDIS_URL` for the shared hourly rate limit. Deployments must
+also attach durable private storage for `private_media/`, restrict filesystem
+access to the application account, and include it in protected backups. Do not
+serve this directory through a static or media web server.
+
+Staff review is available at **Civic Issue Reports** for the existing Warden
+Head and SDM/DC roles. Migrations `0004_civicissuereport` and
+`0005_civicissuereport_ai_decision_and_more` create the reports table and add
+the saved gate decision and separate relevance/verification scores. Run
+`python manage.py migrate` after updating the application.
+
 ## Add government and Civil Defence logos
 
 Place approved SVG or PNG image files in `static/img/branding/`, using these

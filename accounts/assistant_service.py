@@ -1322,12 +1322,12 @@ def ask_gemini(
     return answer[:4000].strip() or None
 
 
-def _generate_gemini_content(payload):
+def _generate_gemini_content(payload, model_override=None):
     """Return one Gemini model content turn, including any function calls."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         return None
-    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+    model = (model_override or os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")).strip()
     if not re.fullmatch(r"[A-Za-z0-9._-]{1,100}", model):
         logger.error("Invalid GEMINI_MODEL configuration.")
         return None

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Civic Issue Reports — Staff" %}{% endblock %}
+{% block content %}
+<h1 class="h2">{% trans "Civic Issue Reports" %}</h1>
+<form method="get" class="row g-2 mb-3"><div class="col-auto"><label class="visually-hidden" for="status">{% trans "Filter by status" %}</label><select class="form-select" id="status" name="status"><option value="">{% trans "All statuses" %}</option>{% for value,label in statuses %}<option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><div class="col-auto"><button class="btn btn-outline-primary">{% trans "Filter" %}</button></div></form>
+<div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>{% trans "Tracking ID" %}</th><th>{% trans "Category" %}</th><th>{% trans "Location" %}</th><th>{% trans "Status" %}</th><th>{% trans "Submitted" %}</th><th></th></tr></thead><tbody>
+{% for report in reports %}<tr><td>{{ report.tracking_id }}</td><td>{{ report.get_category_display }}</td><td>{{ report.location }}</td><td>{{ report.get_status_display }}</td><td>{{ report.submitted_at|date:"d M Y H:i" }}</td><td><a href="{% url 'enrolment:staff_report_detail' report.pk %}">{% trans "Review" %}</a></td></tr>{% empty %}<tr><td colspan="6">{% trans "No civic issue reports found." %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
