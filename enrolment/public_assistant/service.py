@@ -229,7 +229,8 @@ def answer_public_question(question, history, language):
             "role": "user",
             "parts": [{"text": json.dumps(prompt, ensure_ascii=False)}],
         }],
-        "generationConfig": {"temperature": 0.1, "maxOutputTokens": 700},
+        # Gemini 3.5 Flash-Lite no longer accepts explicit sampling settings.
+        "generationConfig": {"maxOutputTokens": 700},
     }
     answer = _answer_text(_generate_gemini_content(payload))
     if not answer:

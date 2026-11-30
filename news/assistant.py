@@ -113,7 +113,8 @@ def answer_news_question(mode, question, items, language="en"):
                 )
             }],
         }],
-        "generationConfig": {"temperature": 0.1, "maxOutputTokens": 900},
+        # Gemini 3.5 Flash-Lite no longer accepts explicit sampling settings.
+        "generationConfig": {"maxOutputTokens": 900},
     }
     result = _generate_gemini_content(payload)
     parts = result.get("parts", []) if isinstance(result, dict) else []

@@ -108,6 +108,20 @@ call Gemini or use embedding quota. Build or refresh the index with:
 python manage.py rebuild_public_knowledge
 ```
 
+If the development machine cannot reach the configured official websites, build
+an index from the approved local knowledge base instead:
+
+```bash
+python manage.py rebuild_public_knowledge --local-only
+```
+
+The local-only index contains only material stored under
+`knowledge base/chandigarh_cdv_knowledge_base/`. It does not fetch or claim to
+include current website content. A normal refresh tries every approved
+official source. If one is unavailable, the command reports it and keeps that
+source's previous successful snapshot when one exists; local material still
+allows the first index to be built when a website cannot be reached.
+
 This command fetches configured government pages and PDFs and also ingests PDF,
 TXT, and CSV files from `knowledge base/chandigarh_cdv_knowledge_base/`. The
 source register and TXT headers supply source names, official URLs, dates, and
@@ -118,9 +132,9 @@ from being indexed. When a document has no verified official URL, the assistant
 identifies its title and PDF page without inventing a clickable link.
 
 The command needs internet access for configured web sources but does not call
-Gemini. Gemini API quota is used when visitors ask questions. Optional sources
-that cannot be fetched are reported as skipped; the index is not replaced if a
-required source fails. A new deployment must build its own index. Local
+Gemini. Gemini API quota is used when visitors ask questions. Sources that
+cannot be fetched are reported, and their last successful snapshots are
+retained when available. A new deployment must build its own index. Local
 development can use the built-in memory cache for request throttling.
 Production must set
 `PUBLIC_ASSISTANT_REDIS_URL` in `.env` to a shared Redis URL, for example

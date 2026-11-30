@@ -724,11 +724,27 @@ def _atomic_write_index(index, path):
         raise
 
 
-def rebuild_knowledge_index():
-    """Fetch official sources and local knowledge files into the v2 index."""
+def rebuild_knowledge_index(fetch_official_sources=True):
+    """Build the v2 index from local files, optionally adding live official sources.
+
+    Local-only builds are useful for development or offline deployments: the
+    approved source register still controls which citations can be shown, and
+    the index clearly records the provenance of each local passage.
+    """
     all_chunks = []
     indexed_sources = []
     failed_optional_sources = []
+    previous_index = {}
+    try:
+        with settings.PUBLIC_ASSISTANT_INDEX_PATH.open(encoding="utf-8") as index_file:
+            previous_index = json.load(index_file)
+        if not isinstance(previous_index, dict) or previous_index.get("version") != 2:
+            previous_index = {}
+    except (OSError, json.JSONDecodeError):
+        # A missing index is normal on the first run. Local approved documents
+        # below can still produce the first usable index without network access.
+        previous_index = {}
+
     root = Path(settings.PUBLIC_ASSISTANT_KNOWLEDGE_BASE_PATH)
     try:
         register_by_url, register_by_file, register_rows = _read_source_register(root)
@@ -747,7 +763,10 @@ def rebuild_knowledge_index():
     all_chunks.extend(local_chunks)
     indexed_sources.extend(local_sources)
 
-    for source in SOURCES:
+    # Keep the offline path explicit: it still uses the approved local source
+    # register above, while avoiding a network call to every configured site.
+    sources_to_fetch = SOURCES if fetch_official_sources else ()
+    for source in sources_to_fetch:
         try:
             final_url, content_type, body = _download_source(source)
             if source.kind == "pdf":
@@ -763,9 +782,34 @@ def rebuild_knowledge_index():
                 raise SourceIngestionError("The official source did not produce searchable chunks.")
         except SourceIngestionError as error:
             if source.required:
-                raise SourceIngestionError(
-                    f"Required source '{source.title}' failed: {error}"
-                ) from None
+                # Keep this source's last successful passages when a refresh
+                # cannot reach it. On the first build, the approved local
+                # knowledge base remains a useful, traceable starting index.
+                previous_chunks = previous_index.get("chunks", [])
+                if isinstance(previous_chunks, list):
+                    retained_chunks = []
+                    for chunk in previous_chunks:
+                        if not isinstance(chunk, dict):
+                            continue
+                        references = chunk.get("source_refs")
+                        if not isinstance(references, list):
+                            references = [_source_reference(chunk)]
+                        if any(
+                            isinstance(reference, dict)
+                            and reference.get("source_id") == source.source_id
+                            and reference.get("source_type") == "official_web"
+                            for reference in references
+                        ):
+                            retained_chunks.append(chunk)
+                    all_chunks.extend(retained_chunks)
+
+                previous_sources = previous_index.get("sources", [])
+                if isinstance(previous_sources, list):
+                    indexed_sources.extend(
+                        item for item in previous_sources
+                        if isinstance(item, dict)
+                        and item.get("source_id") == source.source_id
+                    )
             failed_optional_sources.append((source, str(error)))
             continue
 

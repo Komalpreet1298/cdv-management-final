@@ -168,7 +168,8 @@ def run_agent_turn(
             "parts": [{"text": json.dumps(prompt, ensure_ascii=False)}],
         }],
         "tools": [{"function_declarations": declarations}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 700},
+        # Gemini 3.5 Flash-Lite no longer accepts explicit sampling settings.
+        "generationConfig": {"maxOutputTokens": 700},
     }
 
     for _ in range(MAX_TOOL_ROUNDS):

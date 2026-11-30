@@ -105,6 +105,27 @@ class LiveToolPermissionError(LiveToolError):
     """A Live database function is not authorized for the current role."""
 
 
+def _gemini_http_error_summary(error):
+    """Extract a short provider error for server logs without logging credentials."""
+    try:
+        payload = json.loads(error.read().decode("utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return f"HTTP {error.code}"
+
+    details = payload.get("error") if isinstance(payload, dict) else None
+    message = details.get("message") if isinstance(details, dict) else None
+    if not isinstance(message, str) or not message.strip():
+        return f"HTTP {error.code}"
+
+    # Provider errors should describe invalid request fields, not echo secrets.
+    message = re.sub(
+        r"(?:AIza[0-9A-Za-z_-]{20,}|AQ\.[0-9A-Za-z_-]{20,})",
+        "[redacted]",
+        message,
+    )
+    return f"HTTP {error.code}: {message[:300]}"
+
+
 def allow_request(user, bucket, limit):
     """Apply a per-user, per-minute limit using Django's configured cache."""
     key = f"cdvms-assistant:{bucket}:{user.pk}"
@@ -1094,7 +1115,10 @@ def create_live_access_token(user, current_page=None):
         with urllib.request.urlopen(request, timeout=15) as response:
             result = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as error:
-        logger.warning("Gemini Live token request returned HTTP %s.", error.code)
+        logger.warning(
+            "Gemini Live token request failed: %s.",
+            _gemini_http_error_summary(error),
+        )
         if error.code == 429:
             raise LiveAssistantError(
                 "Gemini Live is rate-limited right now. Please try again shortly."
@@ -1284,7 +1308,8 @@ def ask_gemini(
             }]
         },
         "contents": [{"role": "user", "parts": [{"text": json.dumps(prompt, ensure_ascii=False)}]}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 700},
+        # Gemini 3.5 Flash-Lite no longer accepts explicit sampling settings.
+        "generationConfig": {"maxOutputTokens": 700},
     }
     content = _generate_gemini_content(payload)
     if not content:
@@ -1320,7 +1345,7 @@ def _generate_gemini_content(payload):
         content = result["candidates"][0]["content"]
         return content if isinstance(content, dict) else None
     except urllib.error.HTTPError as error:
-        logger.warning("Gemini request returned HTTP %s.", error.code)
+        logger.warning("Gemini request failed: %s.", _gemini_http_error_summary(error))
     except (urllib.error.URLError, TimeoutError, OSError) as error:
         logger.warning("Gemini request could not be completed: %s", type(error).__name__)
     except (json.JSONDecodeError, KeyError, IndexError, TypeError):
