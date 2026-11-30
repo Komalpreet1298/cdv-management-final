@@ -8,15 +8,16 @@ User + VolunteerProfile. That is why this table stores citizen data on its own.
 
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class EnrolmentApplication(models.Model):
     """A citizen's request to join the Civil Defence volunteer corps."""
 
     class Status(models.TextChoices):
-        PENDING = "pending", "Pending"
-        APPROVED = "approved", "Approved"
-        REJECTED = "rejected", "Rejected"
+        PENDING = "pending", _("Pending")
+        APPROVED = "approved", _("Approved")
+        REJECTED = "rejected", _("Rejected")
 
     name = models.CharField(max_length=120)
     # Stored as a CharField (not a number field) so leading zeros / "+91" work.
@@ -31,7 +32,7 @@ class EnrolmentApplication(models.Model):
         max_length=10,
         choices=Status.choices,
         default=Status.PENDING,
-        help_text="Reviewed by a Warden Head or SDM/DC (see Phase 2).",
+        help_text=_("Reviewed by a Warden Head or SDM/DC (see Phase 2)."),
     )
     applied_at = models.DateTimeField(auto_now_add=True)
 
@@ -72,11 +73,11 @@ class LeadershipContact(models.Model):
     photo = models.ImageField(upload_to="leadership/", blank=True)
     display_order = models.PositiveIntegerField(
         default=0,
-        help_text="Smaller numbers appear closer to the top of the directory.",
+        help_text=_("Smaller numbers appear closer to the top of the directory."),
     )
     is_active = models.BooleanField(
         default=True,
-        help_text="Turn this off when the person no longer holds this position.",
+        help_text=_("Turn this off when the person no longer holds this position."),
     )
 
     class Meta:

@@ -4,6 +4,7 @@
   const root = document.getElementById("cdvms-assistant");
   if (!root) return;
 
+  const defaultVoiceEndedMessage = gettext("Voice chat ended; your microphone is off.");
   const panel = root.querySelector(".assistant-panel");
   const launcher = root.querySelector(".assistant-launcher");
   const messagesElement = root.querySelector(".assistant-messages");
@@ -93,7 +94,7 @@
     try {
       sessionStorage.setItem(historyKey, JSON.stringify(history.slice(-40)));
     } catch {
-      setStatus("Chat history could not be saved in this browser.");
+      setStatus(gettext("Chat history could not be saved in this browser."));
     }
   }
 
@@ -131,13 +132,13 @@
     button.type = "button";
     button.disabled = true;
     button.className = reserve ? "btn btn-warning w-100" : "btn btn-success w-100";
-    button.textContent = reserve ? "On Reserve List" : "✓ Opted In";
+    button.textContent = reserve ? gettext("On Reserve List") : gettext("✓ Opted In");
 
     const footer = eventCard.querySelector(".card-footer");
     if (footer) footer.replaceChildren(button);
     const slots = eventCard.querySelector("[data-event-slots-left]");
     if (slots && Number.isSafeInteger(actionResult.slots_left)) {
-      slots.textContent = `${actionResult.slots_left} left`;
+      slots.textContent = `${actionResult.slots_left} ${gettext("left")}`;
     }
   }
 
@@ -146,7 +147,7 @@
     wrapper.className = `assistant-message ${role === "user" ? "assistant-message-user" : "assistant-message-bot"}`;
     const label = document.createElement("span");
     label.className = "assistant-message-label";
-    label.textContent = role === "user" ? "YOU" : "OPS ASSISTANT";
+    label.textContent = role === "user" ? gettext("YOU") : gettext("OPS ASSISTANT");
     const paragraph = document.createElement("p");
     paragraph.textContent = text;
     wrapper.append(label, paragraph);
@@ -237,24 +238,37 @@
   }
 
   function setPanel(open) {
+    if (open) {
+      document.dispatchEvent(new CustomEvent("cdvms:assistant-open", { detail: root.id }));
+    }
     panel.hidden = !open;
     launcher.hidden = open;
     root.classList.toggle("assistant-open", open);
     if (open) input.focus();
   }
 
+  document.addEventListener("cdvms:assistant-open", (event) => {
+    if (event.detail !== root.id && !panel.hidden) {
+      if (voiceSession) endLiveVoiceChat();
+      setPanel(false);
+    }
+  });
+
   function toggleMinimized(minimized) {
     panel.classList.toggle("is-minimized", minimized);
     const button = root.querySelector(".assistant-minimize");
-    button.setAttribute("aria-label", minimized ? "Expand assistant" : "Minimize assistant");
+    button.setAttribute(
+      "aria-label",
+      minimized ? gettext("Expand assistant") : gettext("Minimize assistant"),
+    );
     button.textContent = minimized ? "+" : "−";
   }
 
   function addLoading() {
     const bubble = document.createElement("div");
     bubble.className = "assistant-message assistant-message-bot assistant-loading";
-    bubble.setAttribute("aria-label", "Assistant is responding");
-    bubble.innerHTML = '<span class="assistant-message-label">OPS ASSISTANT</span><p><i></i><i></i><i></i></p>';
+    bubble.setAttribute("aria-label", gettext("Assistant is responding"));
+    bubble.innerHTML = `<span class="assistant-message-label">${gettext("OPS ASSISTANT")}</span><p><i></i><i></i><i></i></p>`;
     messagesElement.appendChild(bubble);
     messagesElement.scrollTop = messagesElement.scrollHeight;
     return bubble;
@@ -263,14 +277,14 @@
   function setVoiceState(state, message, active = Boolean(voiceSession)) {
     voiceStateElement.dataset.state = state;
     const labels = {
-      idle: "VOICE INACTIVE",
-      connecting: "CONNECTING",
-      listening: "LISTENING",
-      thinking: "THINKING",
-      speaking: "SPEAKING",
-      error: "VOICE ERROR",
+      idle: gettext("VOICE INACTIVE"),
+      connecting: gettext("CONNECTING"),
+      listening: gettext("LISTENING"),
+      thinking: gettext("THINKING"),
+      speaking: gettext("SPEAKING"),
+      error: gettext("VOICE ERROR"),
     };
-    voiceStateElement.querySelector("span").textContent = labels[state] || "VOICE";
+    voiceStateElement.querySelector("span").textContent = labels[state] || gettext("VOICE");
     voiceToggle.setAttribute("aria-pressed", String(active));
     voiceToggle.classList.toggle("is-active", active);
     endVoiceButton.hidden = !active;
@@ -309,12 +323,16 @@
     }
   }
 
-  function endLiveVoiceChat(message = "Voice chat ended; your microphone is off.") {
+  function endLiveVoiceChat(message) {
     voiceAttempt += 1;
     const session = voiceSession;
     voiceSession = null;
     cleanupVoiceResources(session);
-    setVoiceState("idle", message, false);
+    setVoiceState(
+      "idle",
+      message === undefined ? defaultVoiceEndedMessage : message,
+      false,
+    );
   }
 
   function failLiveVoiceChat(session, message) {
@@ -352,7 +370,7 @@
   function startMicrophoneStream(session) {
     if (!isCurrentSession(session) || !session.stream || !session.audioContext) return;
     if (typeof session.audioContext.createScriptProcessor !== "function") {
-      throw new Error("This browser cannot stream microphone audio to Gemini Live.");
+      throw new Error(gettext("This browser cannot stream microphone audio to Gemini Live."));
     }
     session.inputSource = session.audioContext.createMediaStreamSource(session.stream);
     session.processor = session.audioContext.createScriptProcessor(4096, 1, 1);
@@ -414,7 +432,7 @@
     source.onended = () => session.outputSources.delete(source);
     source.start(startAt);
     session.nextOutputTime = startAt + audio.duration;
-    setVoiceState("speaking", "Gemini is speaking. You can interrupt at any time.");
+    setVoiceState("speaking", gettext("Gemini is speaking. You can interrupt at any time."));
   }
 
   function sendToolResponses(session, functionCalls) {
@@ -438,7 +456,7 @@
           }),
         });
         const result = await response.json();
-        if (!response.ok) return { id: call.id, name: call.name, response: { error: result.error || "Function request denied." } };
+        if (!response.ok) return { id: call.id, name: call.name, response: { error: result.error || gettext("Function request denied.") } };
         if (result.result && result.result.status === "registered") {
           applyEventRegistration({
             type: "event_registration",
@@ -449,7 +467,7 @@
         }
         return { id: call.id, name: call.name, response: { result: result.result } };
       } catch {
-        return { id: call.id, name: call.name, response: { error: "The CDVMS data service is unavailable." } };
+        return { id: call.id, name: call.name, response: { error: gettext("The CDVMS data service is unavailable.") } };
       }
     });
 
@@ -460,7 +478,7 @@
       );
       if (!functionResponses.length) return;
       session.socket.send(JSON.stringify({ toolResponse: { functionResponses } }));
-      setVoiceState("thinking", "Preparing a response from authorized CDVMS data.");
+      setVoiceState("thinking", gettext("Preparing a response from authorized CDVMS data."));
     });
   }
 
@@ -469,7 +487,7 @@
     const remaining = Math.max(0, (session.nextOutputTime || 0) - session.audioContext.currentTime);
     session.turnDoneTimer = setTimeout(() => {
       if (isCurrentSession(session)) {
-        setVoiceState("listening", "Listening. Speak naturally; you can interrupt Gemini.");
+        setVoiceState("listening", gettext("Listening. Speak naturally; you can interrupt Gemini."));
       }
     }, remaining * 1000 + 80);
   }
@@ -481,12 +499,12 @@
       const raw = typeof event.data === "string" ? event.data : await event.data.text();
       message = JSON.parse(raw);
     } catch {
-      failLiveVoiceChat(session, "Gemini Live sent an unreadable response. Please reconnect.");
+      failLiveVoiceChat(session, gettext("Gemini Live sent an unreadable response. Please reconnect."));
       return;
     }
 
     if (message.error) {
-      failLiveVoiceChat(session, "Gemini Live reported a session error. Check API access and limits.");
+      failLiveVoiceChat(session, gettext("Gemini Live reported a session error. Check API access and limits."));
       return;
     }
     if (message.setupComplete) {
@@ -498,7 +516,7 @@
         failLiveVoiceChat(session, error.message);
         return;
       }
-      setVoiceState("listening", "Listening. Speak naturally; you can interrupt Gemini.");
+      setVoiceState("listening", gettext("Listening. Speak naturally; you can interrupt Gemini."));
       return;
     }
     const content = message.serverContent;
@@ -510,15 +528,15 @@
         content.interimInputTranscription.text,
         false,
       );
-      setVoiceState("listening", "Listening to you…");
+      setVoiceState("listening", gettext("Listening to you…"));
     }
     if (content && content.inputTranscription && content.inputTranscription.text) {
       finalizeVoiceTranscript(session, "assistant");
       updateVoiceTranscript(session, "user", content.inputTranscription.text, true);
-      setVoiceState("thinking", "Gemini is thinking.");
+      setVoiceState("thinking", gettext("Gemini is thinking."));
     }
     if (message.toolCall) {
-      setVoiceState("thinking", "Checking authorized CDVMS records.");
+      setVoiceState("thinking", gettext("Checking authorized CDVMS records."));
       sendToolResponses(session, message.toolCall.functionCalls || []);
     }
     if (message.toolCallCancellation) {
@@ -534,13 +552,13 @@
     if (content.interrupted) {
       finalizeVoiceTranscript(session, "assistant");
       stopOutputPlayback(session);
-      setVoiceState("listening", "Listening. Gemini was interrupted.");
+      setVoiceState("listening", gettext("Listening. Gemini was interrupted."));
     } else if (content.modelTurn && Array.isArray(content.modelTurn.parts)) {
       for (const part of content.modelTurn.parts) {
         if (part.inlineData && typeof part.inlineData.data === "string") {
           playLiveAudio(session, part.inlineData.data);
         } else if (part.text) {
-          setVoiceState("speaking", "Gemini is responding.");
+          setVoiceState("speaking", gettext("Gemini is responding."));
         }
       }
     }
@@ -561,7 +579,7 @@
     ) {
       setVoiceState(
         "error",
-        "Real-time voice requires a supported browser on HTTPS or localhost.",
+        gettext("Real-time voice requires a supported browser on HTTPS or localhost."),
         false,
       );
       return;
@@ -589,7 +607,7 @@
       turnDoneTimer: null,
     };
     voiceSession = session;
-    setVoiceState("connecting", "Requesting microphone permission…", true);
+    setVoiceState("connecting", gettext("Requesting microphone permission…"), true);
     try {
       session.audioContext = new AudioContextClass();
       await session.audioContext.resume();
@@ -623,7 +641,7 @@
       });
       const tokenResult = await tokenResponse.json();
       if (!tokenResponse.ok) {
-        throw new Error(tokenResult.error || "Could not start Gemini Live.");
+        throw new Error(tokenResult.error || gettext("Could not start Gemini Live."));
       }
       if (!isCurrentSession(session)) return;
 
@@ -633,31 +651,31 @@
         if (!isCurrentSession(session)) return;
         session.socket.send(JSON.stringify({ setup: tokenResult.setup }));
         session.connectTimer = setTimeout(() => {
-          failLiveVoiceChat(session, "Gemini Live setup timed out. Please try again.");
+          failLiveVoiceChat(session, gettext("Gemini Live setup timed out. Please try again."));
         }, 20000);
       };
       session.socket.onmessage = (event) => handleLiveMessage(session, event);
       session.socket.onerror = () => {
-        failLiveVoiceChat(session, "Could not connect to Gemini Live. Check your network and API access.");
+        failLiveVoiceChat(session, gettext("Could not connect to Gemini Live. Check your network and API access."));
       };
       session.socket.onclose = (event) => {
         if (!isCurrentSession(session)) return;
         const message = event.code === 1000
-          ? "Gemini Live session ended."
-          : "Gemini Live closed the session. Check API limits and try again.";
+          ? gettext("Gemini Live session ended.")
+          : gettext("Gemini Live closed the session. Check API limits and try again.");
         failLiveVoiceChat(session, message);
       };
     } catch (error) {
       if (!isCurrentSession(session)) return;
       const message = error.name === "NotAllowedError"
-        ? "Microphone permission was denied. Allow microphone access and try again."
+        ? gettext("Microphone permission was denied. Allow microphone access and try again.")
         : error.name === "NotFoundError"
-          ? "No microphone was found for this device."
+          ? gettext("No microphone was found for this device.")
           : error.name === "NotReadableError"
-            ? "The microphone is busy or unavailable."
+            ? gettext("The microphone is busy or unavailable.")
             : error.name === "AbortError"
-              ? "Voice chat was cancelled."
-              : error.message || "Could not start the live voice session.";
+              ? gettext("Voice chat was cancelled.")
+              : error.message || gettext("Could not start the live voice session.");
       failLiveVoiceChat(session, message);
     }
   }
@@ -675,7 +693,7 @@
     }));
     appendMessage("user", clean);
     const loader = addLoading();
-    setStatus("Connecting to secure operations services…");
+    setStatus(gettext("Connecting to secure operations services…"));
     form.querySelector(".assistant-send").disabled = true;
 
     try {
@@ -697,21 +715,21 @@
       const result = await response.json();
       loader.remove();
       if (!response.ok) {
-        throw new Error(result.error || "The assistant could not complete this request.");
+        throw new Error(result.error || gettext("The assistant could not complete this request."));
       }
       applyEventRegistration(result.action_result);
       appendMessage(
         "assistant",
-        result.response || "No response was returned.",
+        result.response || gettext("No response was returned."),
         true,
         result.actions,
         result.guide_step,
       );
-      setStatus(result.source === "database" ? "Verified CDVMS database response" : "Response received");
+      setStatus(result.source === "database" ? gettext("Verified CDVMS database response") : gettext("Response received"));
     } catch (error) {
       loader.remove();
       const messageText = error instanceof TypeError
-        ? "Connection unavailable. Check your connection and try again."
+        ? gettext("Connection unavailable. Check your connection and try again.")
         : error.message;
       appendMessage("assistant", messageText);
       setStatus(messageText, true);
@@ -753,7 +771,7 @@
   });
   endVoiceButton.addEventListener("click", () => endLiveVoiceChat());
   window.addEventListener("pagehide", () => {
-    if (voiceSession) endLiveVoiceChat("Voice chat ended because the page was closed.");
+    if (voiceSession) endLiveVoiceChat(gettext("Voice chat ended because the page was closed."));
   });
   renderHistory();
 })();

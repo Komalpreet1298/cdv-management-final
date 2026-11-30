@@ -14,6 +14,7 @@ from django.shortcuts import redirect, render
 from django.contrib.staticfiles import finders
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
+from django.utils.translation import gettext as _
 
 from accounts.models import VolunteerProfile
 from accounts.decorators import role_required
@@ -118,7 +119,7 @@ def enrol(request):
             application.save()
             messages.success(
                 request,
-                "Your application has been received. A Warden Head will review it soon.",
+                _("Your application has been received. A Warden Head will review it soon."),
             )
             return render(request, "enrolment/enrol_success.html", {"application": application})
     else:
@@ -164,12 +165,12 @@ def review_queue(request):
 def review_approve(request, application_id):
     profile = approve_application(request, application_id)
     if profile is None:
-        messages.warning(request, "That application was already handled by another reviewer.")
+        messages.warning(request, _("That application was already handled by another reviewer."))
     else:
         messages.success(
             request,
-            f"Approved — volunteer account created with ID {profile.volunteer_id_code}. "
-            "The volunteer can now log in with the password set during enrolment.",
+            _("Approved — volunteer account created with ID %(id)s. The volunteer can now log in with the password set during enrolment.")
+            % {"id": profile.volunteer_id_code},
         )
     return redirect("enrolment:review_queue")
 
@@ -178,7 +179,7 @@ def review_approve(request, application_id):
 @require_POST
 def review_reject(request, application_id):
     if reject_application(request, application_id):
-        messages.success(request, "Application rejected.")
+        messages.success(request, _("Application rejected."))
     else:
-        messages.warning(request, "That application was already handled by another reviewer.")
+        messages.warning(request, _("That application was already handled by another reviewer."))
     return redirect("enrolment:review_queue")

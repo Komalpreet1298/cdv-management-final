@@ -23,9 +23,11 @@ Civil Defence Volunteer Management System (CDVMS) — a Django web app for manag
 - **DB:** SQLite for local dev, Postgres for deployment.
 - **Frontend:** Django templates + Bootstrap. Server-rendered, no separate frontend build step.
 - **Styling:** Bootstrap theme, navy/maroon/white palette, emblem-style header bar, gov.in-style footer (Terms, Accessibility, Sitemap).
+- **Public information assistant:** An anonymous floating guide in the existing Django site. It uses Gemini with a generated local retrieval index built from explicitly approved government sources and the project's curated local knowledge base (`knowledge base/chandigarh_cdv_knowledge_base/`, PDF/TXT/CSV). It must cite verified source links and publication dates when available, retain PDF page numbers, identify uncitable local documents without inventing URLs, and abstain when the index has no relevant evidence. It must not access CDVMS user or operational records. Rebuild the index with `python manage.py rebuild_public_knowledge`; production requires shared Redis via `PUBLIC_ASSISTANT_REDIS_URL` for public request throttling.
+- **Public news dashboard:** A public notice board in the same site, implemented in the `news` domain app. It stores snapshots from verified official RSS feeds, keeps prior items when a feed is unavailable, and uses the existing server-side Gemini integration only with retrieved news. Responses cite source links and publication dates from server-side news records.
 
 ## Code organization
-- One Django app per domain: `accounts`, `enrolment`, `events`, `attendance`. Each app gets its own models/views/urls file — don't build one giant app.
+- One Django app per domain: `accounts`, `enrolment`, `events`, `attendance`, and the approved `news` public-information domain. Each app gets its own models/views/urls file — don't build one giant app.
 - Keep role-check logic in a single decorator/middleware, reused everywhere.
 - Comment the "why" on two specifically tricky bits: (1) slot-limit race handling on event opt-in, (2) the enrolment → account-creation step.
 
@@ -47,10 +49,13 @@ Civil Defence Volunteer Management System (CDVMS) — a Django web app for manag
 - `Attendance(id, event_id, volunteer_id, status, marked_at, source)`
 - `MediaItem(id, event_id, url, caption, uploaded_at)`
 
+## Approved public-news extension
+- `CivilDefenceNewsItem(id, source_key, source_name, title, description, category, published_at, url, fetched_at)` stores official feed snapshots for the public notice board. This table is limited to public news and does not add fields to volunteer or operations records.
 
 ## Ground rules for the agent
 - Don't invent new models/fields without flagging it first — check against this schema.
   - Decision update: the Volunteer Management feature explicitly adds `VolunteerSkill`, `VolunteerTraining`, and `VolunteerAvailability`, and a skills many-to-many field on `VolunteerProfile`; the existing `VolunteerProfile.status` and `User` contact fields remain the source of truth.
+  - Approved news-dashboard extension: `news.CivilDefenceNewsItem` is the only new public-news record; add only verified official feeds and keep the Gemini news assistant restricted to retrieved news records.
 - Don't add a permissions framework, DRF, or frontend build tooling unless explicitly asked.
 - Every phase should end in something runnable and demoable (`python manage.py runserver` should work).
 - Flag any assumption you make explicitly in your response, don't silently guess.

@@ -1,6 +1,7 @@
 """Forms for events and event media."""
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from .models import Event, MediaItem
 
@@ -19,7 +20,7 @@ class EventForm(forms.ModelForm):
                 attrs={
                     "type": "date",
                     "class": "js-event-date",
-                    "placeholder": "Select event date",
+                    "placeholder": _("Select event date"),
                     "autocomplete": "off",
                 },
             ),
@@ -28,6 +29,15 @@ class EventForm(forms.ModelForm):
                 attrs={"type": "time"},
             ),
             "description": forms.Textarea(attrs={"rows": 3}),
+        }
+        labels = {
+            "title": _("Title"),
+            "description": _("Description"),
+            "event_date": _("Event date"),
+            "event_time": _("Event time"),
+            "location": _("Location"),
+            "slots_total": _("Total volunteer slots"),
+            "status": _("Status"),
         }
 
     def clean_slots_total(self):
@@ -41,8 +51,8 @@ class EventForm(forms.ModelForm):
             filled = Event.objects.get(pk=self.instance.pk).slots_filled
             if total < filled:
                 raise forms.ValidationError(
-                    f"{filled} volunteers already confirmed — slots cannot be "
-                    f"reduced below {filled}. Move some to reserve first."
+                    _("%(filled)s volunteers already confirmed — slots cannot be reduced below %(filled)s. Move some to reserve first.")
+                    % {"filled": filled}
                 )
         return total
 
@@ -53,8 +63,9 @@ class MediaItemForm(forms.ModelForm):
     class Meta:
         model = MediaItem
         fields = ["image", "caption"]
+        labels = {"image": _("Photo"), "caption": _("Caption")}
         widgets = {
             "caption": forms.TextInput(
-                attrs={"placeholder": "e.g. Rescue drill at the river bank"}
+                attrs={"placeholder": _("e.g. Rescue drill at the river bank")}
             ),
         }

@@ -19,6 +19,7 @@ from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from .decorators import role_required
@@ -179,7 +180,10 @@ def volunteer_create(request):
                 },
                 contact_form.cleaned_data["password"],
             )
-        messages.success(request, f"Volunteer {profile_name(profile)} created.")
+        messages.success(
+            request,
+            _("Volunteer %(name)s created.") % {"name": profile_name(profile)},
+        )
         return redirect("accounts:volunteer_detail", profile_id=profile.pk)
 
     return render(
@@ -248,7 +252,10 @@ def volunteer_edit(request, profile_id):
                     f"Updated volunteer profile.{status_detail}",
                 )
             log_skill_changes(request.user, profile, old_skill_ids)
-        messages.success(request, f"Volunteer {profile_name(profile)} updated.")
+        messages.success(
+            request,
+            _("Volunteer %(name)s updated.") % {"name": profile_name(profile)},
+        )
         return redirect("accounts:volunteer_detail", profile_id=profile.pk)
 
     return render(
@@ -307,7 +314,10 @@ def volunteer_skills(request, profile_id):
                     [*skills, *profile.warden_assigned_skills.all()]
                 )
             log_skill_changes(request.user, profile, previous_skill_ids)
-        messages.success(request, f"Skills updated for {profile_name(profile)}.")
+        messages.success(
+            request,
+            _("Skills updated for %(name)s.") % {"name": profile_name(profile)},
+        )
         if staff_managed:
             return redirect("accounts:volunteer_detail", profile_id=profile.pk)
         return redirect("events:dashboard")
@@ -345,14 +355,14 @@ def my_volunteer_profile(request):
         if pending_request or monthly_request:
             messages.error(
                 request,
-                "You may submit one profile change request per calendar month. "
-                "A pending request must be reviewed first.",
+                _("You may submit one profile change request per calendar month. "
+                  "A pending request must be reviewed first."),
             )
             return redirect("accounts:my_volunteer_profile")
 
         if contact_form.is_valid() and profile_form.is_valid():
             if not contact_form.has_changed() and not profile_form.has_changed():
-                messages.info(request, "No profile changes were entered.")
+                messages.info(request, _("No profile changes were entered."))
                 return redirect("accounts:my_volunteer_profile")
 
             try:
@@ -392,11 +402,14 @@ def my_volunteer_profile(request):
             except IntegrityError:
                 messages.error(
                     request,
-                    "A profile change request has already been submitted for this month.",
+                    _("A profile change request has already been submitted for this month."),
                 )
                 return redirect("accounts:my_volunteer_profile")
 
-            messages.success(request, "Your profile change request was sent to your Warden for approval.")
+            messages.success(
+                request,
+                _("Your profile change request was sent to your Warden for approval."),
+            )
             return redirect("accounts:my_volunteer_profile")
 
     return render(
@@ -417,7 +430,7 @@ def my_volunteer_profile(request):
 def review_profile_change_request(request, request_id, decision):
     """Approve or reject one pending volunteer profile change request."""
     if decision not in {"approve", "reject"}:
-        messages.error(request, "That review action is not valid.")
+        messages.error(request, _("That review action is not valid."))
         return redirect("events:event_list")
 
     with transaction.atomic():
@@ -428,7 +441,7 @@ def review_profile_change_request(request, request_id, decision):
             pk=request_id,
         )
         if change_request.status != VolunteerProfileChangeRequest.Status.PENDING:
-            messages.warning(request, "This profile change request has already been reviewed.")
+            messages.warning(request, _("This profile change request has already been reviewed."))
             return redirect("events:event_list")
 
         profile = change_request.volunteer
@@ -468,9 +481,15 @@ def review_profile_change_request(request, request_id, decision):
         )
 
     if decision == "approve":
-        messages.success(request, f"Profile changes approved for {profile_name(profile)}.")
+        messages.success(
+            request,
+            _("Profile changes approved for %(name)s.") % {"name": profile_name(profile)},
+        )
     else:
-        messages.success(request, f"Profile change request rejected for {profile_name(profile)}.")
+        messages.success(
+            request,
+            _("Profile change request rejected for %(name)s.") % {"name": profile_name(profile)},
+        )
     return redirect("events:event_list")
 
 
@@ -507,7 +526,7 @@ def availability_manage(request, profile_id):
                 record.pk,
                 f"Added {'available' if record.is_available else 'unavailable'} time on {record.date}.",
             )
-        messages.success(request, "Availability period added.")
+        messages.success(request, _("Availability period added."))
         return redirect("accounts:availability_manage", profile_id=profile.pk)
     return render(
         request,
@@ -536,7 +555,7 @@ def availability_edit(request, availability_id):
                 record.pk,
                 f"Updated availability for {record.date}.",
             )
-        messages.success(request, "Availability period updated.")
+        messages.success(request, _("Availability period updated."))
         return redirect("accounts:availability_manage", profile_id=profile.pk)
     return render(
         request,
@@ -571,7 +590,7 @@ def availability_delete(request, availability_id):
             record_id,
             f"Removed availability for {record_date}.",
         )
-    messages.success(request, "Availability period removed.")
+    messages.success(request, _("Availability period removed."))
     return redirect("accounts:availability_manage", profile_id=profile.pk)
 
 
@@ -594,7 +613,7 @@ def training_create(request, profile_id):
                 training.pk,
                 f"Added training record for {profile_name(profile)}.",
             )
-        messages.success(request, "Training record added.")
+        messages.success(request, _("Training record added."))
         return redirect("accounts:volunteer_detail", profile_id=profile.pk)
     return render(
         request,
@@ -625,7 +644,7 @@ def training_edit(request, training_id):
                 training.pk,
                 f"Updated training record for {profile_name(training.volunteer)}.",
             )
-        messages.success(request, "Training record updated.")
+        messages.success(request, _("Training record updated."))
         return redirect("accounts:volunteer_detail", profile_id=training.volunteer_id)
     return render(
         request,
@@ -655,7 +674,7 @@ def training_delete(request, training_id):
         if training.certificate:
             training.certificate.delete(save=False)
         training.delete()
-    messages.success(request, "Training record removed.")
+    messages.success(request, _("Training record removed."))
     return redirect("accounts:volunteer_detail", profile_id=profile.pk)
 
 

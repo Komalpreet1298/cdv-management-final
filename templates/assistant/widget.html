@@ -1,3 +1,4 @@
+{% load i18n %}
 {% load static %}
 <div
   id="cdvms-assistant"
@@ -7,30 +8,30 @@
   data-live-tool-url="{% url 'accounts:command_assistant_live_tool' %}"
   data-history-key="cdvms-command-history-{{ request.user.pk }}"
 >
-  <button class="assistant-launcher" type="button" aria-label="Open CDVMS Command Assistant" title="Command Assistant">
+  <button class="assistant-launcher" type="button" aria-label="{% trans 'Open CDVMS Command Assistant' %}" title="{% trans 'Command Assistant' %}">
     <span class="assistant-launcher-orbit" aria-hidden="true"></span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 7v5.5c0 4.4 3.2 7.3 7.5 8.5 4.3-1.2 7.5-4.1 7.5-8.5V7L12 3Zm0 3.1 4.7 2.5v3.9c0 2.7-1.8 4.8-4.7 5.9-2.9-1.1-4.7-3.2-4.7-5.9V8.6L12 6.1Zm-.8 2.1v3.6l-2.1 2.1 1.2 1.2 3.3-3.3V8.2h-2.4Z"/></svg>
     <span class="assistant-launcher-dot"></span>
   </button>
 
-  <section class="assistant-panel" aria-label="CDVMS Command Assistant" hidden>
+  <section class="assistant-panel" aria-label="{% trans 'CDVMS Command Assistant' %}" hidden>
     <header class="assistant-header">
       <div class="assistant-brand">
         <div class="assistant-brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 2.5 4.5 6.4v5.7c0 4.2 2.9 7.5 7.5 9.4 4.6-1.9 7.5-5.2 7.5-9.4V6.4L12 2.5Zm0 3 4.8 2.5v4.1c0 2.9-1.8 5.3-4.8 6.8-3-1.5-4.8-3.9-4.8-6.8V8L12 5.5Zm-.9 2.3v4l-2 2 1.4 1.4 3.4-3.4V7.8h-2.8Z"/></svg>
         </div>
         <div>
-          <div class="assistant-eyebrow">CDVMS · OPERATIONS</div>
-          <h2>Command Assistant</h2>
+          <div class="assistant-eyebrow">{% trans "CDVMS · OPERATIONS" %}</div>
+          <h2>{% trans "Command Assistant" %}</h2>
         </div>
       </div>
       <div class="assistant-header-actions">
-        <button class="assistant-icon-button assistant-minimize" type="button" aria-label="Minimize assistant" title="Minimize">−</button>
-        <button class="assistant-icon-button assistant-close" type="button" aria-label="Close assistant" title="Close">×</button>
+        <button class="assistant-icon-button assistant-minimize" type="button" aria-label="{% trans 'Minimize assistant' %}" title="{% trans 'Minimize' %}">−</button>
+        <button class="assistant-icon-button assistant-close" type="button" aria-label="{% trans 'Close assistant' %}" title="{% trans 'Close' %}">×</button>
       </div>
-      <div class="assistant-status"><span></span> SECURE SESSION <label for="assistant-language">LANGUAGE</label>
-        <select id="assistant-language" aria-label="Voice and reply language">
-          <option value="en-IN">EN</option>
+      <div class="assistant-status"><span></span> {% trans "SECURE SESSION" %} <label for="assistant-language">{% trans "LANGUAGE" %}</label>
+        <select id="assistant-language" aria-label="{% trans 'Voice and reply language' %}">
+          <option value="en-IN">{% trans "EN" %}</option>
           <option value="hi-IN">हिं</option>
           <option value="pa-IN">ਪੰ</option>
         </select>
@@ -40,50 +41,51 @@
     <div class="assistant-body">
       <div class="assistant-scope">
         <span class="assistant-scope-icon" aria-hidden="true">⌁</span>
-        <span>Role-scoped CDVMS intelligence</span>
+        <span>{% trans "Role-scoped CDVMS intelligence" %}</span>
         <span class="assistant-scope-line"></span>
-        <span class="assistant-live"><i></i> LIVE</span>
+        <span class="assistant-live"><i></i> {% trans "LIVE" %}</span>
       </div>
       <div class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions text">
         <div class="assistant-message assistant-message-bot">
-          <span class="assistant-message-label">OPS ASSISTANT</span>
-          <p>Good day, {{ request.user.first_name|default:request.user.username }}. Ask about CDVMS operations, or use the microphone to speak.</p>
+          <span class="assistant-message-label">{% trans "OPS ASSISTANT" %}</span>
+          <p>{% trans "Good day," %} {{ request.user.first_name|default:request.user.username }}{% trans ". Ask about CDVMS operations, or use the microphone to speak." %}</p>
         </div>
       </div>
       <div class="assistant-quick-prompts">
         {% if request.user.role == "warden" or request.user.role == "sdm_dc" %}
-          <button type="button" data-prompt="Show pending applications">Pending applications</button>
-          <button type="button" data-prompt="Which events are coming up?">Upcoming events</button>
-          <button type="button" data-prompt="Summarise attendance at the latest event">Latest attendance</button>
+          <button type="button" data-prompt="Show pending applications">{% trans "Pending applications" %}</button>
+          <button type="button" data-prompt="Which events are coming up?">{% trans "Upcoming events" %}</button>
+          <button type="button" data-prompt="Summarise attendance at the latest event">{% trans "Latest attendance" %}</button>
         {% else %}
-          <button type="button" data-prompt="Which events are coming up?">Upcoming events</button>
-          <button type="button" data-prompt="Show my volunteer profile">My profile</button>
-          <button type="button" data-prompt="What is my attendance?">My attendance</button>
+          <button type="button" data-prompt="Which events are coming up?">{% trans "Upcoming events" %}</button>
+          <button type="button" data-prompt="Show my volunteer profile">{% trans "My profile" %}</button>
+          <button type="button" data-prompt="What is my attendance?">{% trans "My attendance" %}</button>
         {% endif %}
       </div>
       <div class="assistant-status-line" role="status" aria-live="polite"></div>
       <div class="assistant-composer-wrap">
         <div class="assistant-tools">
-          <button class="assistant-voice-toggle" type="button" aria-pressed="false" title="Start real-time Gemini voice chat">
+          <button class="assistant-voice-toggle" type="button" aria-pressed="false" title="{% trans 'Start real-time Gemini voice chat' %}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 6-6.9h-2Z"/></svg>
-            <span>VOICE</span>
+            <span>{% trans "VOICE" %}</span>
           </button>
-          <button class="assistant-end-voice" type="button" hidden>End Voice Chat</button>
+          <button class="assistant-end-voice" type="button" hidden>{% trans "End Voice Chat" %}</button>
           <div class="assistant-voice-state" data-state="idle" role="status" aria-live="polite">
-            <i></i><span>VOICE INACTIVE</span>
+            <i></i><span>{% trans "VOICE INACTIVE" %}</span>
           </div>
-          <span class="assistant-input-hint">SHIFT + ENTER FOR NEW LINE</span>
+          <span class="assistant-input-hint">{% trans "SHIFT + ENTER FOR NEW LINE" %}</span>
         </div>
         <form class="assistant-form">
-          <textarea name="message" rows="1" maxlength="2000" placeholder="Ask your operations question…" aria-label="Message to Command Assistant" required></textarea>
-          <button class="assistant-send" type="submit" aria-label="Send message" title="Send">
+          <textarea name="message" rows="1" maxlength="2000" placeholder="{% trans 'Ask your operations question…' %}" aria-label="{% trans 'Message to Command Assistant' %}" required></textarea>
+          <button class="assistant-send" type="submit" aria-label="{% trans 'Send message' %}" title="{% trans 'Send' %}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 20 18-8L3 4v6l12 2-12 2v6Z"/></svg>
           </button>
         </form>
-        <div class="assistant-disclaimer">Operational support · Responses respect your CDVMS access</div>
+        <div class="assistant-disclaimer">{% trans "Operational support · Responses respect your CDVMS access" %}</div>
       </div>
     </div>
   </section>
   <form class="assistant-csrf" hidden>{% csrf_token %}</form>
 </div>
-<script src="{% static 'js/command-assistant.js' %}?v=20261129-5" defer></script>
+<script src="{% url 'javascript_catalog' %}"></script>
+<script src="{% static 'js/command-assistant.js' %}?v=20261129-7" defer></script>

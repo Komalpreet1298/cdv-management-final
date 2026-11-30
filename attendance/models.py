@@ -2,6 +2,7 @@
 
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from events.models import Event
 
@@ -10,13 +11,13 @@ class Attendance(models.Model):
     """One volunteer's event attendance record."""
 
     class Status(models.TextChoices):
-        PRESENT = "present", "Present"
-        ABSENT = "absent", "Absent"
-        LATE = "late", "Late"
+        PRESENT = "present", _("Present")
+        ABSENT = "absent", _("Absent")
+        LATE = "late", _("Late")
 
     class SelectionSource(models.TextChoices):
-        AUTO_SELECTED = "auto_selected", "Auto Selected"
-        MANUAL_ADDED = "manual_added", "Manual Added"
+        AUTO_SELECTED = "auto_selected", _("Auto Selected")
+        MANUAL_ADDED = "manual_added", _("Manual Added")
 
     event = models.ForeignKey(
         Event,
@@ -37,7 +38,7 @@ class Attendance(models.Model):
         max_length=20,
         choices=SelectionSource.choices,
         default=SelectionSource.AUTO_SELECTED,
-        help_text="Whether the volunteer was picked automatically or added manually.",
+        help_text=_("Whether the volunteer was picked automatically or added manually."),
     )
     marked_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -45,7 +46,7 @@ class Attendance(models.Model):
         null=True,
         blank=True,
         related_name="attendance_markings",
-        help_text="Admin or warden who last changed this record.",
+        help_text=_("Admin or warden who last changed this record."),
     )
     marked_at = models.DateTimeField(auto_now_add=True)
     notes = models.TextField(blank=True, default="")

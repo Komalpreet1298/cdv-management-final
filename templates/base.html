@@ -1,17 +1,18 @@
 {# Base layout for EVERY page in CDVMS. #}
 {# The look follows Indian government websites: navy header bar with an emblem-style badge, a thin tricolour strip, and a gov.in-style footer (Terms / Accessibility / Sitemap). #}
-{% load static %}
+{% load i18n static %}
+{% get_current_language as CURRENT_LANGUAGE %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ CURRENT_LANGUAGE }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Civil Defence Volunteer Management System{% endblock %}</title>
+  <title>{% block title %}{% trans "Civil Defence Volunteer Management System" %}{% endblock %}</title>
 
   {# Bootstrap from CDN — no build step anywhere in this project. #}
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   {# Our small theme file defines the government colour palette. #}
-  <link rel="stylesheet" href="{% static 'css/cdvms.css' %}">
+  <link rel="stylesheet" href="{% static 'css/cdvms.css' %}?v=20261130-6">
   {% block extra_head %}{% endblock %}
 </head>
 <body class="d-flex flex-column min-vh-100">
@@ -19,7 +20,7 @@
   <!-- Government-style top ribbon -->
   <div class="gov-ribbon text-white small py-1">
     <div class="container">
-      Government of India &middot; Civil Defence &nbsp;|&nbsp; भारत सरकार &middot; नागरिक सुरक्षा
+      {% trans "Government of India · Civil Defence | भारत सरकार · नागरिक सुरक्षा" %}
     </div>
   </div>
 
@@ -27,10 +28,10 @@
   <header class="gov-header text-white py-3">
     <div class="container d-flex align-items-center gap-3">
       {# Placeholder emblem — swap the image later without touching any other page. #}
-      <img src="{% static 'img/emblem.svg' %}" alt="Civil Defence emblem" width="52" height="52">
+      <img src="{% static 'img/emblem.svg' %}" alt="{% trans 'Civil Defence emblem' %}" width="52" height="52">
       <div>
-        <h1 class="h4 mb-0 fw-bold">Civil Defence Volunteer Management System</h1>
-        <span class="small opacity-75">District Civil Defence Corps &middot; Enrolment &amp; Event Portal</span>
+        <h1 class="h4 mb-0 fw-bold">{% trans "Civil Defence Volunteer Management System" %}</h1>
+        <span class="small opacity-75">{% trans "District Civil Defence Corps · Enrolment & Event Portal" %}</span>
       </div>
     </div>
   </header>
@@ -58,41 +59,53 @@
         {% url 'attendance:audit_log' as audit_log_url %}
         {% url 'accounts:volunteer_list' as volunteer_list_url %}
         {% url 'accounts:login' as login_url %}
+        {% url 'news:dashboard' as news_dashboard_url %}
         <ul class="navbar-nav me-auto">
           {% if not user.is_authenticated %}
-            <li class="nav-item"><a class="nav-link {% if request.path == home_url %}active{% endif %}" href="{{ home_url }}">Home</a></li>
-            <li class="nav-item"><a class="nav-link {% if request.path == about_url %}active{% endif %}" href="{{ about_url }}">About</a></li>
-            <li class="nav-item"><a class="nav-link {% if request.path == enrol_url %}active{% endif %}" href="{{ enrol_url }}">Enrolment</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.path == home_url %}active{% endif %}" href="{{ home_url }}">{% trans "Home" %}</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.path == about_url %}active{% endif %}" href="{{ about_url }}">{% trans "About" %}</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.path == enrol_url %}active{% endif %}" href="{{ enrol_url }}">{% trans "Enrolment" %}</a></li>
           {% elif user.role == 'volunteer' %}
-            <li class="nav-item"><a class="nav-link {% if request.path == dashboard_url %}active{% endif %}" href="{{ dashboard_url }}">My Dashboard</a></li>
-            <li class="nav-item"><a class="nav-link {% if request.path == dashboard_events_url %}active{% endif %}" href="{{ dashboard_events_url }}">Events</a></li>
-            <li class="nav-item"><a class="nav-link {% if request.path == profile_url or request.path == volunteer_profile_url %}active{% endif %}" href="{{ volunteer_profile_url }}">My Profile</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.path == dashboard_url %}active{% endif %}" href="{{ dashboard_url }}">{% trans "My Dashboard" %}</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.path == dashboard_events_url %}active{% endif %}" href="{{ dashboard_events_url }}">{% trans "Events" %}</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.path == profile_url or request.path == volunteer_profile_url %}active{% endif %}" href="{{ volunteer_profile_url }}">{% trans "My Profile" %}</a></li>
           {% endif %}
+          <li class="nav-item"><a class="nav-link {% if request.path == news_dashboard_url %}active{% endif %}" href="{{ news_dashboard_url }}">{% trans "News & Updates" %}</a></li>
         </ul>
         <ul class="navbar-nav">
           {% if user.is_authenticated %}
             {# Staff links: visible only to reviewer roles #}
             {% if user.role == 'warden' or user.role == 'sdm_dc' %}
-              <li class="nav-item"><a class="nav-link {% if request.path == review_url %}active{% endif %}" href="{{ review_url }}">Review Enrolments</a></li>
-              <li class="nav-item"><a class="nav-link {% if request.path == event_list_url %}active{% endif %}" href="{{ event_list_url }}">Events</a></li>
-              <li class="nav-item"><a class="nav-link {% if request.path == volunteer_list_url %}active{% endif %}" href="{{ volunteer_list_url }}">Volunteer Management</a></li>
-              <li class="nav-item"><a class="nav-link {% if request.path == audit_log_url %}active{% endif %}" href="{{ audit_log_url }}">Activity Log</a></li>
+              <li class="nav-item"><a class="nav-link {% if request.path == review_url %}active{% endif %}" href="{{ review_url }}">{% trans "Review Enrolments" %}</a></li>
+              <li class="nav-item"><a class="nav-link {% if request.path == event_list_url %}active{% endif %}" href="{{ event_list_url }}">{% trans "Events" %}</a></li>
+              <li class="nav-item"><a class="nav-link {% if request.path == volunteer_list_url %}active{% endif %}" href="{{ volunteer_list_url }}">{% trans "Volunteer Management" %}</a></li>
+              <li class="nav-item"><a class="nav-link {% if request.path == audit_log_url %}active{% endif %}" href="{{ audit_log_url }}">{% trans "Activity Log" %}</a></li>
               {% if user.role == 'sdm_dc' %}
-                <li class="nav-item"><a class="nav-link {% if request.path == sdm_dashboard_url %}active{% endif %}" href="{{ sdm_dashboard_url }}">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path == sdm_dashboard_url %}active{% endif %}" href="{{ sdm_dashboard_url }}">{% trans "Dashboard" %}</a></li>
               {% endif %}
             {% endif %}
-            <li class="nav-item"><span class="nav-link nav-user">Hello, {{ user.username }}</span></li>
+            <li class="nav-item"><span class="nav-link nav-user">{% trans "Hello" %}, {{ user.username }}</span></li>
             {# Django 5 requires logout via POST (CSRF-protected) — hence a tiny form, not a link. #}
             <li class="nav-item">
               <form method="post" action="{% url 'accounts:logout' %}" class="nav-logout-form">
                 {% csrf_token %}
-                <button type="submit" class="nav-link nav-logout">Logout</button>
+                <button type="submit" class="nav-link nav-logout">{% trans "Logout" %}</button>
               </form>
             </li>
           {% else %}
-            <li class="nav-item"><a class="nav-link {% if request.path == login_url %}active{% endif %}" href="{{ login_url }}">Login</a></li>
+            <li class="nav-item"><a class="nav-link nav-login {% if request.path == login_url %}active{% endif %}" href="{{ login_url }}">{% trans "Login" %}</a></li>
           {% endif %}
         </ul>
+        <form action="{% url 'set_language' %}" method="post" class="d-flex align-items-center gap-2 ms-lg-3 my-2 my-lg-0">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <label class="visually-hidden" for="site-language">{% trans "Choose language" %}</label>
+          <select class="form-select form-select-sm" id="site-language" name="language" aria-label="{% trans 'Choose language' %}" onchange="this.form.requestSubmit()">
+            <option value="en-in" {% if CURRENT_LANGUAGE == "en-in" %}selected{% endif %}>{% trans "English" %}</option>
+            <option value="hi" {% if CURRENT_LANGUAGE == "hi" %}selected{% endif %}>हिन्दी</option>
+            <option value="pa" {% if CURRENT_LANGUAGE == "pa" %}selected{% endif %}>ਪੰਜਾਬੀ</option>
+          </select>
+        </form>
       </div>
     </div>
   </nav>
@@ -117,19 +130,18 @@
     <div class="container">
       <div class="row">
         <div class="col-md-6">
-          <h6 class="fw-bold">Civil Defence Volunteer Management System</h6>
+          <h6 class="fw-bold">{% trans "Civil Defence Volunteer Management System" %}</h6>
           <p class="small mb-0">
-            A district-level portal for volunteer enrolment, event participation
-            and attendance under the Civil Defence scheme.
+            {% trans "A district-level portal for volunteer enrolment, event participation and attendance under the Civil Defence scheme." %}
           </p>
         </div>
         <div class="col-md-6 text-md-end">
           <p class="mb-1">
-            <a href="#" class="footer-link">Terms &amp; Conditions</a> ·
-            <a href="#" class="footer-link">Accessibility Statement</a> ·
-            <a href="#" class="footer-link">Sitemap</a>
+            <a href="#" class="footer-link">{% trans "Terms & Conditions" %}</a> ·
+            <a href="#" class="footer-link">{% trans "Accessibility Statement" %}</a> ·
+            <a href="#" class="footer-link">{% trans "Sitemap" %}</a>
           </p>
-          <p class="small mb-0">© {% now "Y" %} District Civil Defence Corps. All rights reserved.</p>
+          <p class="small mb-0">© {% now "Y" %} {% trans "District Civil Defence Corps. All rights reserved." %}</p>
         </div>
       </div>
     </div>
@@ -138,6 +150,8 @@
   {% block extra_scripts %}{% endblock %}
   {% if user.is_authenticated %}
     {% include "assistant/widget.html" %}
+  {% else %}
+    {% include "assistant/public_widget.html" %}
   {% endif %}
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

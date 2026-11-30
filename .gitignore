@@ -15,6 +15,7 @@ venv/
 # Local dev database and uploaded/user files
 db.sqlite3
 staticfiles/
+enrolment/public_assistant/data/knowledge_index.json
 
 # Editor / OS noise
 .vscode/

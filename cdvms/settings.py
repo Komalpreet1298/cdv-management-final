@@ -27,6 +27,7 @@ env = environ.Env(
     DATABASE_URL=(str, f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
     ALLOWED_HOSTS=(list, []),
     CURRENT_BATCH=(int, 1),  # used later for volunteer ID codes (CDV-B<batch>-T<token>)
+    PUBLIC_ASSISTANT_REDIS_URL=(str, ""),
 )
 environ.Env.read_env(BASE_DIR / ".env", ignore_missing_file=True)
 
@@ -49,11 +50,13 @@ INSTALLED_APPS = [
     "enrolment.apps.EnrolmentConfig",
     "events.apps.EventsConfig",
     "attendance.apps.AttendanceConfig",
+    "news.apps.NewsConfig",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -90,6 +93,28 @@ DATABASES = {
     "default": env.db("DATABASE_URL"),
 }
 
+# Keep the existing default cache local, but use a separate shared cache for
+# public chatbot throttling when Redis is configured.
+PUBLIC_ASSISTANT_REDIS_URL = env("PUBLIC_ASSISTANT_REDIS_URL")
+PUBLIC_ASSISTANT_REDIS_CONFIGURED = bool(PUBLIC_ASSISTANT_REDIS_URL)
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "cdvms-default-cache",
+    },
+    "public_assistant": (
+        {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": PUBLIC_ASSISTANT_REDIS_URL,
+        }
+        if PUBLIC_ASSISTANT_REDIS_CONFIGURED
+        else {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+            "LOCATION": "cdvms-public-assistant-cache",
+        }
+    ),
+}
+
 # Password validation ----------------------------------------------------------
 # Default Django checkers — good production defaults, keep them.
 AUTH_PASSWORD_VALIDATORS = [
@@ -105,6 +130,12 @@ LANGUAGE_CODE = "en-in"
 TIME_ZONE = "Asia/Kolkata"
 USE_I18N = True
 USE_TZ = True
+LANGUAGES = [
+    ("en-in", "English"),
+    ("hi", "हिन्दी"),
+    ("pa", "ਪੰਜਾਬੀ"),
+]
+LOCALE_PATHS = [BASE_DIR / "locale"]
 
 # Static & media files ----------------------------------------------------------
 # Static & media files ----------------------------------------------------------
@@ -124,6 +155,12 @@ MEDIA_ROOT = BASE_DIR / "media"
 # painful — that's why we do it now, in Phase 0.
 AUTH_USER_MODEL = "accounts.User"
 CDVMS_ASSISTANT_TOOL_MODULES = ["accounts.assistant_builtin_tools"]
+PUBLIC_ASSISTANT_INDEX_PATH = (
+    BASE_DIR / "enrolment" / "public_assistant" / "data" / "knowledge_index.json"
+)
+PUBLIC_ASSISTANT_KNOWLEDGE_BASE_PATH = (
+    BASE_DIR / "knowledge base" / "chandigarh_cdv_knowledge_base"
+)
 
 # Auth URLs live inside the `accounts` app namespace (see accounts/urls.py),
 # so the names include the namespace prefix.

@@ -7,23 +7,24 @@ Volunteers opt in while slots remain; wardens can manage the final list.
 
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Event(models.Model):
     """A civil-defence activity volunteers can join."""
 
     class Status(models.TextChoices):
-        SCHEDULED = "scheduled", "Scheduled"
-        COMPLETED = "completed", "Completed"
-        CANCELLED = "cancelled", "Cancelled"
+        SCHEDULED = "scheduled", _("Scheduled")
+        COMPLETED = "completed", _("Completed")
+        CANCELLED = "cancelled", _("Cancelled")
 
     title = models.CharField(max_length=150)
     description = models.TextField(blank=True)
-    event_date = models.DateField(help_text="When the event takes place.")
+    event_date = models.DateField(help_text=_("When the event takes place."))
     event_time = models.TimeField(
         null=True,
         blank=True,
-        help_text="Optional start time for the event.",
+        help_text=_("Optional start time for the event."),
     )
     location = models.CharField(max_length=200)
 
@@ -68,9 +69,9 @@ class EventOptIn(models.Model):
     """
 
     class Status(models.TextChoices):
-        OPTED_IN = "opted_in", "Opted In"
-        RESERVE = "reserve", "Reserve"
-        CANCELLED = "cancelled", "Cancelled"
+        OPTED_IN = "opted_in", _("Opted In")
+        RESERVE = "reserve", _("Reserve")
+        CANCELLED = "cancelled", _("Cancelled")
 
     event = models.ForeignKey(
         Event,

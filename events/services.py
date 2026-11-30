@@ -7,6 +7,7 @@ sync with the actual opted-in rows.
 """
 
 from django.db import transaction
+from django.utils.translation import gettext_lazy as _
 
 from accounts.models import AuditLog
 from accounts.services import log_audit_action
@@ -108,17 +109,17 @@ def opt_in(volunteer, event_id):
     event = Event.objects.select_for_update().get(id=event_id)
 
     if event.status != Event.Status.SCHEDULED:
-        raise OptInError("This event is not open for opt-ins.")
+        raise OptInError(_("This event is not open for opt-ins."))
 
     if event.event_date < timezone_today():
-        raise OptInError("This event has already happened.")
+        raise OptInError(_("This event has already happened."))
 
     existing = EventOptIn.objects.filter(event=event, volunteer=volunteer).first()
     if existing:
         if existing.status == EventOptIn.Status.OPTED_IN:
-            raise OptInError("You have already opted in to this event.")
+            raise OptInError(_("You have already opted in to this event."))
         if existing.status == EventOptIn.Status.RESERVE:
-            raise OptInError("You are already on the reserve list for this event.")
+            raise OptInError(_("You are already on the reserve list for this event."))
         # previously cancelled: fall through and re-confirm below
 
     if event.slots_filled >= event.slots_total:

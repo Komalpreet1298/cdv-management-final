@@ -5,11 +5,32 @@ import re
 from django import forms
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth import get_user_model
+from django.utils.translation import gettext_lazy as _
 
 from .models import VolunteerAvailability, VolunteerProfile, VolunteerSkill, VolunteerTraining
 
 User = get_user_model()
 PHONE_RE = re.compile(r"^(?:\+91|0)?[6-9]\d{9}$")
+FORM_LABELS = {
+    "First name": _("First name"),
+    "Last name": _("Last name"),
+    "Email": _("Email"),
+    "Email address": _("Email address"),
+    "Phone": _("Phone"),
+    "Address": _("Address"),
+    "Blood group": _("Blood group"),
+    "Status": _("Status"),
+    "Name": _("Name"),
+    "Provider": _("Provider"),
+    "Completed on": _("Completed on"),
+    "Expires on": _("Expires on"),
+    "Certificate": _("Certificate"),
+    "Date": _("Date"),
+    "Start time": _("Start time"),
+    "End time": _("End time"),
+    "Is available": _("Is available"),
+    "Notes": _("Notes"),
+}
 
 
 class BootstrapFormMixin:
@@ -18,6 +39,7 @@ class BootstrapFormMixin:
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
+            field.label = FORM_LABELS.get(str(field.label), _(str(field.label)))
             class_name = "form-select" if isinstance(
                 field.widget, (forms.Select, forms.SelectMultiple)
             ) else "form-control"
@@ -45,7 +67,7 @@ class VolunteerContactForm(BootstrapFormMixin, forms.ModelForm):
             return ""
         compact_phone = raw_phone.replace(" ", "").replace("-", "")
         if not PHONE_RE.fullmatch(compact_phone):
-            raise forms.ValidationError("Enter a valid Indian mobile number.")
+            raise forms.ValidationError(_("Enter a valid Indian mobile number."))
         return re.sub(r"\D", "", raw_phone)[-10:]
 
 
@@ -53,8 +75,8 @@ class VolunteerCreateForm(VolunteerContactForm):
     """Create a volunteer account with a validated, hashed initial password."""
 
     email = forms.EmailField(required=True)
-    password = forms.CharField(widget=forms.PasswordInput, label="Initial password")
-    password_confirmation = forms.CharField(widget=forms.PasswordInput, label="Confirm password")
+    password = forms.CharField(widget=forms.PasswordInput, label=_("Initial password"))
+    password_confirmation = forms.CharField(widget=forms.PasswordInput, label=_("Confirm password"))
 
     class Meta(VolunteerContactForm.Meta):
         fields = ["username", "first_name", "last_name", "email", "phone"]
@@ -78,7 +100,7 @@ class VolunteerCreateForm(VolunteerContactForm):
         password = cleaned_data.get("password")
         confirmation = cleaned_data.get("password_confirmation")
         if password and confirmation and password != confirmation:
-            self.add_error("password_confirmation", "The passwords do not match.")
+            self.add_error("password_confirmation", _("The passwords do not match."))
         return cleaned_data
 
 
@@ -98,21 +120,21 @@ class VolunteerSkillsForm(forms.Form):
         queryset=VolunteerSkill.objects.none(),
         required=False,
         widget=forms.CheckboxSelectMultiple,
-        label="Assigned skills",
+        label=_("Assigned skills"),
     )
     new_skill = forms.CharField(
         required=False,
         max_length=80,
-        label="Add a new skill",
-        widget=forms.TextInput(attrs={"class": "form-control", "placeholder": "e.g. Radio Operations"}),
+        label=_("Add a new skill"),
+        widget=forms.TextInput(attrs={"class": "form-control", "placeholder": _("e.g. Radio Operations")}),
     )
 
     def __init__(self, *args, profile=None, staff_managed=False, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["skills"].queryset = VolunteerSkill.objects.order_by("name")
         if staff_managed:
-            self.fields["skills"].label = "Skills assigned by staff"
-            self.fields["new_skill"].label = "Add and assign a new skill"
+            self.fields["skills"].label = _("Skills assigned by staff")
+            self.fields["new_skill"].label = _("Add and assign a new skill")
             if profile is not None and not self.is_bound:
                 self.initial["skills"] = profile.warden_assigned_skills.values_list("pk", flat=True)
         elif profile is not None:
@@ -128,7 +150,7 @@ class VolunteerSkillsForm(forms.Form):
     def clean_new_skill(self):
         name = self.cleaned_data["new_skill"].strip()
         if name and VolunteerSkill.objects.filter(name__iexact=name).exists():
-            raise forms.ValidationError("That skill already exists. Select it from the list instead.")
+            raise forms.ValidationError(_("That skill already exists. Select it from the list instead."))
         return name
 
 
@@ -173,31 +195,31 @@ class VolunteerAvailabilityForm(BootstrapFormMixin, forms.ModelForm):
 class VolunteerFilterForm(BootstrapFormMixin, forms.Form):
     """Validate staff list filters, including a time-specific availability query."""
 
-    q = forms.CharField(required=False, label="Search", max_length=150)
+    q = forms.CharField(required=False, label=_("Search"), max_length=150)
     status = forms.ChoiceField(
         required=False,
-        choices=[("", "All statuses"), *VolunteerProfile.Status.choices],
+        choices=[("", _("All statuses")), *VolunteerProfile.Status.choices],
     )
     skill = forms.ModelChoiceField(
         required=False,
         queryset=VolunteerSkill.objects.none(),
-        empty_label="All skills",
+        empty_label=_("All skills"),
     )
-    training = forms.ChoiceField(required=False, choices=[("", "All training")])
+    training = forms.ChoiceField(required=False, choices=[("", _("All training"))])
     availability_date = forms.DateField(
         required=False,
         widget=forms.DateInput(attrs={"type": "date"}),
-        label="Available on",
+        label=_("Available on"),
     )
     availability_start = forms.TimeField(
         required=False,
         widget=forms.TimeInput(attrs={"type": "time"}),
-        label="From",
+        label=_("From"),
     )
     availability_end = forms.TimeField(
         required=False,
         widget=forms.TimeInput(attrs={"type": "time"}),
-        label="Until",
+        label=_("Until"),
     )
 
     def __init__(self, *args, **kwargs):
@@ -215,9 +237,9 @@ class VolunteerFilterForm(BootstrapFormMixin, forms.Form):
         start = cleaned_data.get("availability_start")
         end = cleaned_data.get("availability_end")
         if bool(start) != bool(end):
-            raise forms.ValidationError("Choose both availability start and end times.")
+            raise forms.ValidationError(_("Choose both availability start and end times."))
         if start and end and start >= end:
-            self.add_error("availability_end", "End time must be later than start time.")
+            self.add_error("availability_end", _("End time must be later than start time."))
         if (start or end) and not cleaned_data.get("availability_date"):
-            self.add_error("availability_date", "Choose a date when filtering by time.")
+            self.add_error("availability_date", _("Choose a date when filtering by time."))
         return cleaned_data

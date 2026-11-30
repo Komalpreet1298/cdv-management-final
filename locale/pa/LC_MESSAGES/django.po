@@ -1,0 +1,2325 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 19:30+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: pa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\accounts\forms.py:15
+msgid "First name"
+msgstr "ਪਹਿਲਾ ਨਾਮ"
+
+#: .\accounts\forms.py:16
+msgid "Last name"
+msgstr "ਆਖਰੀ ਨਾਮ"
+
+#: .\accounts\forms.py:17
+#: .\accounts\templates\accounts\volunteer_detail.html:27
+#: .\enrolment\templates\enrolment\review_queue.html:36
+#: .\events\templates\events\profile.html:17
+msgid "Email"
+msgstr "ਈਮੇਲ"
+
+#: .\accounts\forms.py:18
+msgid "Email address"
+msgstr "ਈਮੇਲ ਪਤਾ"
+
+#: .\accounts\forms.py:19
+#: .\accounts\templates\accounts\volunteer_detail.html:28
+#: .\enrolment\templates\enrolment\review_queue.html:36
+#: .\events\templates\events\event_optins.html:42
+#: .\events\templates\events\profile.html:18
+msgid "Phone"
+msgstr "ਫ਼ੋਨ"
+
+#: .\accounts\forms.py:20
+#: .\accounts\templates\accounts\volunteer_detail.html:29
+#: .\events\templates\events\profile.html:21
+msgid "Address"
+msgstr "ਪਤਾ"
+
+#: .\accounts\forms.py:21
+#: .\accounts\templates\accounts\volunteer_detail.html:30
+msgid "Blood group"
+msgstr "ਖੂਨ ਦਾ समूह"
+
+#: .\accounts\forms.py:22
+#: .\accounts\templates\accounts\availability_manage.html:29
+#: .\accounts\templates\accounts\volunteer_list.html:23
+#: .\accounts\templates\accounts\volunteer_list.html:65
+#: .\attendance\templates\attendance\sdm_dashboard.html:90
+#: .\events\forms.py:40 .\events\templates\events\event_list.html:55
+#: .\events\templates\events\event_optins.html:42
+#: .\events\templates\events\profile.html:22
+msgid "Status"
+msgstr "ਸਥਿਤੀ"
+
+#: .\accounts\forms.py:23 .\enrolment\templates\enrolment\review_queue.html:36
+#: .\events\templates\events\event_optins.html:42
+#: .\events\templates\events\profile.html:16
+msgid "Name"
+msgstr "नाम"
+
+#: .\accounts\forms.py:24
+msgid "Provider"
+msgstr "ਪ੍ਰਦਾਤਾ"
+
+#: .\accounts\forms.py:25
+msgid "Completed on"
+msgstr "ਪੂਰਾ ਕਰਨ ਦੀ ਮਿਤੀ"
+
+#: .\accounts\forms.py:26
+msgid "Expires on"
+msgstr "ਮਿਆਦ ਪੁੱਗਣ ਦੀ ਮਿਤੀ"
+
+#: .\accounts\forms.py:27
+msgid "Certificate"
+msgstr "ਸਰਟੀਫਿਕੇਟ"
+
+#: .\accounts\forms.py:28
+#: .\accounts\templates\accounts\availability_manage.html:29
+#: .\accounts\templates\accounts\my_volunteer_profile.html:88
+#: .\accounts\templates\accounts\volunteer_detail.html:105
+#: .\attendance\templates\attendance\sdm_dashboard.html:85
+msgid "Date"
+msgstr "ਮਿਤੀ"
+
+#: .\accounts\forms.py:29
+msgid "Start time"
+msgstr "ਸ਼ੁਰੂਆਤੀ ਸਮਾਂ"
+
+#: .\accounts\forms.py:30
+msgid "End time"
+msgstr "ਸਮਾਪਤੀ ਸਮਾਂ"
+
+#: .\accounts\forms.py:31
+msgid "Is available"
+msgstr "ਉਪਲਬਧ ਹੈ"
+
+#: .\accounts\forms.py:32
+#: .\attendance\templates\attendance\event_attendance.html:39
+#: .\attendance\templates\attendance\event_attendance.html:57
+#: .\events\templates\events\event_optins.html:28
+msgid "Notes"
+msgstr "ਨੋਟ"
+
+#: .\accounts\forms.py:70
+msgid "Enter a valid Indian mobile number."
+msgstr "ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਭਾਰਤੀ ਮੋਬਾਈਲ ਨੰਬਰ ਦਰਜ ਕਰੋ।"
+
+#: .\accounts\forms.py:78
+msgid "Initial password"
+msgstr "ਸ਼ੁਰੂਆਤੀ ਪਾਸਵਰਡ"
+
+#: .\accounts\forms.py:79 .\enrolment\forms.py:35
+msgid "Confirm password"
+msgstr "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ"
+
+#: .\accounts\forms.py:103 .\enrolment\forms.py:55
+msgid "The passwords do not match."
+msgstr "ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।"
+
+#: .\accounts\forms.py:123
+msgid "Assigned skills"
+msgstr "ਨਿਰਧਾਰਤ ਹੁਨਰ"
+
+#: .\accounts\forms.py:128
+msgid "Add a new skill"
+msgstr "ਨਵਾਂ ਹੁਨਰ ਸ਼ਾਮਲ ਕਰੋ"
+
+#: .\accounts\forms.py:129
+msgid "e.g. Radio Operations"
+msgstr "ਜਿਵੇਂ ਕਿ ਰੇਡੀਓ ਸੰਚਾਲਨ"
+
+#: .\accounts\forms.py:136
+msgid "Skills assigned by staff"
+msgstr "ਸਟਾਫ਼ ਵੱਲੋਂ ਨਿਰਧਾਰਤ ਹੁਨਰ"
+
+#: .\accounts\forms.py:137
+msgid "Add and assign a new skill"
+msgstr "ਨਵਾਂ ਹੁਨਰ ਸ਼ਾਮਲ ਕਰਕੇ ਨਿਰਧਾਰਤ ਕਰੋ"
+
+#: .\accounts\forms.py:153
+msgid "That skill already exists. Select it from the list instead."
+msgstr "ਇਹ ਹੁਨਰ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਇਸਨੂੰ ਸੂਚੀ ਵਿੱਚੋਂ ਚੁਣੋ।"
+
+#: .\accounts\forms.py:198
+msgid "Search"
+msgstr "ਖੋਜੋ"
+
+#: .\accounts\forms.py:201
+msgid "All statuses"
+msgstr "ਸਾਰੀਆਂ ਸਥਿਤੀਆਂ"
+
+#: .\accounts\forms.py:206
+msgid "All skills"
+msgstr "ਸਾਰੇ ਹੁਨਰ"
+
+#: .\accounts\forms.py:208
+msgid "All training"
+msgstr "ਸਾਰੀ ਸਿਖਲਾਈ"
+
+#: .\accounts\forms.py:212
+#: .\accounts\templates\accounts\volunteer_list.html:35
+msgid "Available on"
+msgstr "ਇਸ ਮਿਤੀ ਨੂੰ ਉਪਲਬਧ"
+
+#: .\accounts\forms.py:217
+#: .\accounts\templates\accounts\volunteer_list.html:39
+msgid "From"
+msgstr "ਤੋਂ"
+
+#: .\accounts\forms.py:222
+#: .\accounts\templates\accounts\volunteer_list.html:43
+msgid "Until"
+msgstr "ਤੱਕ"
+
+#: .\accounts\forms.py:240
+msgid "Choose both availability start and end times."
+msgstr "ਉਪਲਬਧਤਾ ਦਾ ਸ਼ੁਰੂਆਤੀ ਅਤੇ ਸਮਾਪਤੀ ਸਮਾਂ ਦੋਵੇਂ ਚੁਣੋ।"
+
+#: .\accounts\forms.py:242 .\accounts\models.py:250
+msgid "End time must be later than start time."
+msgstr "ਸਮਾਪਤੀ ਸਮਾਂ ਸ਼ੁਰੂਆਤੀ ਸਮੇਂ ਤੋਂ ਬਾਅਦ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।"
+
+#: .\accounts\forms.py:244
+msgid "Choose a date when filtering by time."
+msgstr "ਸਮੇਂ ਅਨੁਸਾਰ ਫਿਲਟਰ ਕਰਦੇ ਸਮੇਂ ਮਿਤੀ ਚੁਣੋ।"
+
+#: .\accounts\models.py:40
+#: .\accounts\templates\accounts\volunteer_list.html:62
+#: .\attendance\templates\attendance\event_attendance.html:26
+#: .\attendance\templates\attendance\event_attendance.html:54
+#: .\events\templates\events\event_list.html:20
+#: .\events\templates\events\event_optins.html:19
+msgid "Volunteer"
+msgstr "ਵਲੰਟੀਅਰ"
+
+#: .\accounts\models.py:41
+msgid "Warden Head"
+msgstr "ਵਾਰਡਨ ਮੁਖੀ"
+
+#: .\accounts\models.py:42
+msgid "SDM / DC"
+msgstr "ਐਸ.ਡੀ.ਐਮ. / ਡੀ.ਸੀ."
+
+#: .\accounts\models.py:43
+msgid "Govt Official"
+msgstr "ਸਰਕਾਰੀ ਅਧਿਕਾਰੀ"
+
+#: .\accounts\models.py:50
+msgid "Controls which portal/routes this account can access."
+msgstr "ਇਹ ਨਿਰਧਾਰਤ ਕਰਦਾ ਹੈ ਕਿ ਇਹ ਖਾਤਾ ਕਿਹੜੇ ਪੋਰਟਲਾਂ ਅਤੇ ਪੰਨਿਆਂ ਤੱਕ ਪਹੁੰਚ ਸਕਦਾ ਹੈ।"
+
+#: .\accounts\models.py:79
+msgid "Active"
+msgstr "ਸਰਗਰਮ"
+
+#: .\accounts\models.py:80
+msgid "Inactive"
+msgstr "ਨਿਸ਼ਕਿਰਿਆ"
+
+#: .\accounts\models.py:138 .\enrolment\models.py:18
+msgid "Pending"
+msgstr "ਬਕਾਇਆ"
+
+#: .\accounts\models.py:139 .\accounts\models.py:264 .\enrolment\models.py:19
+msgid "Approved"
+msgstr "ਮਨਜ਼ੂਰ"
+
+#: .\accounts\models.py:140 .\accounts\models.py:265 .\enrolment\models.py:20
+msgid "Rejected"
+msgstr "ਰੱਦ"
+
+#: .\accounts\models.py:210
+msgid "Expiry date cannot be before completion date."
+msgstr "ਮਿਆਦ ਪੁੱਗਣ ਦੀ ਮਿਤੀ ਪੂਰਾ ਕਰਨ ਦੀ ਮਿਤੀ ਤੋਂ ਪਹਿਲਾਂ ਨਹੀਂ ਹੋ ਸਕਦੀ।"
+
+#: .\accounts\models.py:218
+msgid "Expired"
+msgstr "ਮਿਆਦ ਪੁੱਗੀ"
+
+#: .\accounts\models.py:219
+msgid "Valid"
+msgstr "ਵੈਧ"
+
+#: .\accounts\models.py:253
+#: .\accounts\templates\accounts\availability_manage.html:31
+#: .\accounts\templates\accounts\my_volunteer_profile.html:81
+#: .\accounts\templates\accounts\volunteer_detail.html:93
+msgid "Available"
+msgstr "ਉਪਲਬਧ"
+
+#: .\accounts\models.py:253
+#: .\accounts\templates\accounts\availability_manage.html:31
+#: .\accounts\templates\accounts\my_volunteer_profile.html:81
+#: .\accounts\templates\accounts\volunteer_detail.html:93
+msgid "Unavailable"
+msgstr "ਉਪਲਬਧ ਨਹੀਂ"
+
+#: .\accounts\models.py:261
+msgid "Created"
+msgstr "ਬਣਾਇਆ ਗਿਆ"
+
+#: .\accounts\models.py:262
+msgid "Updated"
+msgstr "ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ"
+
+#: .\accounts\models.py:263
+msgid "Deleted"
+msgstr "ਮਿਟਾਇਆ ਗਿਆ"
+
+#: .\accounts\models.py:266
+#: .\accounts\templates\accounts\my_volunteer_profile.html:57
+#: .\accounts\templates\accounts\volunteer_detail.html:40
+msgid "Assigned"
+msgstr "ਨਿਰਧਾਰਤ"
+
+#: .\accounts\models.py:267 .\events\models.py:72
+msgid "Opted In"
+msgstr "ਸ਼ਾਮਲ ਹੋਣ ਦੀ ਪੁਸ਼ਟੀ"
+
+#: .\accounts\models.py:268 .\events\models.py:73
+msgid "Reserve"
+msgstr "ਰਾਖਵੀਂ ਸੂਚੀ"
+
+#: .\accounts\models.py:269 .\events\models.py:19 .\events\models.py:74
+msgid "Cancelled"
+msgstr "ਰੱਦ ਕੀਤਾ"
+
+#: .\accounts\models.py:270
+msgid "Uploaded"
+msgstr "ਅੱਪਲੋਡ ਕੀਤਾ ਗਿਆ"
+
+#: .\accounts\models.py:271
+msgid "Marked"
+msgstr "ਨਿਸ਼ਾਨ ਲਗਾਇਆ"
+
+#: .\accounts\models.py:281
+msgid "Domain/module affected."
+msgstr "ਪ੍ਰਭਾਵਿਤ ਖੇਤਰ/ਮੋਡੀਊਲ।"
+
+#: .\accounts\models.py:282
+msgid "Human-readable name of the object."
+msgstr "ਰਿਕਾਰਡ ਦਾ ਪੜ੍ਹਨਯੋਗ ਨਾਮ।"
+
+#: .\accounts\templates\accounts\availability_manage.html:4
+msgid "Availability —"
+msgstr "ਉਪਲਬਧਤਾ —"
+
+#: .\accounts\templates\accounts\availability_manage.html:8
+msgid "Volunteer Availability"
+msgstr "ਵਲੰਟੀਅਰ ਦੀ ਉਪਲਬਧਤਾ"
+
+#: .\accounts\templates\accounts\availability_manage.html:10
+msgid "Add date-specific available or unavailable time ranges."
+msgstr "ਕਿਸੇ ਖਾਸ ਮਿਤੀ ਲਈ ਉਪਲਬਧ ਜਾਂ ਅਣਉਪਲਬਧ ਸਮਾਂ-ਅਵਧੀ ਜੋੜੋ।"
+
+#: .\accounts\templates\accounts\availability_manage.html:18
+msgid "Edit period"
+msgstr "ਸਮਾਂ-ਅਵਧੀ ਸੋਧੋ"
+
+#: .\accounts\templates\accounts\availability_manage.html:18
+msgid "Add period"
+msgstr "ਸਮਾਂ-ਅਵਧੀ ਸ਼ਾਮਲ ਕਰੋ"
+
+#: .\accounts\templates\accounts\availability_manage.html:21
+msgid "Save Availability"
+msgstr "ਉਪਲਬਧਤਾ ਸੰਭਾਲੋ"
+
+#: .\accounts\templates\accounts\availability_manage.html:22
+#: .\accounts\templates\accounts\training_form.html:15
+#: .\accounts\templates\accounts\volunteer_form.html:38
+#: .\accounts\templates\accounts\volunteer_skills.html:54
+#: .\accounts\templates\accounts\volunteer_skills.html:56
+#: .\events\templates\events\event_form.html:58
+msgid "Cancel"
+msgstr "ਰੱਦ ਕਰੋ"
+
+#: .\accounts\templates\accounts\availability_manage.html:28
+msgid "Recorded Availability"
+msgstr "ਦਰਜ ਕੀਤੀ ਉਪਲਬਧਤਾ"
+
+#: .\accounts\templates\accounts\availability_manage.html:29
+msgid "Time"
+msgstr "ਸਮਾਂ"
+
+#: .\accounts\templates\accounts\availability_manage.html:29
+#: .\attendance\templates\attendance\event_attendance.html:59
+#: .\events\templates\events\event_optins.html:42
+msgid "Actions"
+msgstr "ਕਾਰਵਾਈਆਂ"
+
+#: .\accounts\templates\accounts\availability_manage.html:31
+#: .\accounts\templates\accounts\volunteer_detail.html:75
+#: .\events\templates\events\event_list.html:69
+msgid "Edit"
+msgstr "ਸੋਧੋ"
+
+#: .\accounts\templates\accounts\availability_manage.html:31
+#: .\accounts\templates\accounts\volunteer_detail.html:77
+#: .\events\templates\events\event_optins.html:66
+msgid "Remove"
+msgstr "ਹਟਾਓ"
+
+#: .\accounts\templates\accounts\availability_manage.html:32
+msgid "No availability records yet."
+msgstr "ਹਾਲੇ ਤੱਕ ਉਪਲਬਧਤਾ ਦਾ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:4
+#: .\events\templates\events\profile.html:9
+msgid "My Volunteer Profile"
+msgstr "ਮੇਰੀ ਵਲੰਟੀਅਰ ਪ੍ਰੋਫ਼ਾਈਲ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:8
+#: .\events\templates\events\profile.html:29
+msgid "No volunteer profile is linked to this account."
+msgstr "ਇਸ ਖਾਤੇ ਨਾਲ ਕੋਈ ਵਲੰਟੀਅਰ ਪ੍ਰੋਫ਼ਾਈਲ ਨਹੀਂ ਜੁੜੀ।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:12
+#: .\accounts\templates\accounts\volunteer_detail.html:9
+msgid "Volunteer Profile"
+msgstr "ਵਲੰਟੀਅਰ ਪ੍ਰੋਫ਼ਾਈਲ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:14
+#: .\accounts\templates\accounts\volunteer_detail.html:11
+msgid "Volunteer ID:"
+msgstr "ਵਲੰਟੀਅਰ ਆਈ.ਡੀ.:"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:18
+#: .\accounts\templates\accounts\volunteer_detail.html:15
+msgid "Manage Skills"
+msgstr "ਹੁਨਰ ਪ੍ਰਬੰਧਿਤ ਕਰੋ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:19
+#: .\accounts\templates\accounts\volunteer_detail.html:17
+msgid "Manage Availability"
+msgstr "ਉਪਲਬਧਤਾ ਪ੍ਰਬੰਧਿਤ ਕਰੋ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:26
+msgid "Contact & Profile"
+msgstr "ਸੰਪਰਕ ਅਤੇ ਪ੍ਰੋਫ਼ਾਈਲ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:28
+msgid ""
+"Profile changes need Warden approval. You may submit one request per "
+"calendar month."
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਲਈ ਵਾਰਡਨ ਦੀ ਮਨਜ਼ੂਰੀ ਲੋੜੀਂਦੀ ਹੈ। ਤੁਸੀਂ ਹਰ ਮਹੀਨੇ ਇੱਕ ਬੇਨਤੀ ਭੇਜ ਸਕਦੇ ਹੋ।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:30
+msgid "Your request from"
+msgstr "ਤੁਹਾਡੀ ਬੇਨਤੀ ਮਿਤੀ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:30
+msgid "is waiting for Warden review."
+msgstr "ਵਾਰਡਨ ਦੀ ਸਮੀਖਿਆ ਦੀ ਉਡੀਕ ਕਰ ਰਹੀ ਹੈ।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:33
+msgid ""
+"Your profile change request has been approved. You can submit another "
+"request next month."
+msgstr "ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ ਤਬਦੀਲੀ ਦੀ ਬੇਨਤੀ ਮਨਜ਼ੂਰ ਹੋ ਗਈ ਹੈ। ਤੁਸੀਂ ਅਗਲੇ ਮਹੀਨੇ ਦੁਬਾਰਾ ਬੇਨਤੀ ਕਰ ਸਕਦੇ ਹੋ।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:35
+msgid ""
+"Your profile change request was not approved. You can submit another request "
+"next month."
+msgstr "ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ ਤਬਦੀਲੀ ਦੀ ਬੇਨਤੀ ਮਨਜ਼ੂਰ ਨਹੀਂ ਹੋਈ। ਤੁਸੀਂ ਅਗਲੇ ਮਹੀਨੇ ਦੁਬਾਰਾ ਬੇਨਤੀ ਕਰ ਸਕਦੇ ਹੋ।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:46
+msgid "Submit Change Request"
+msgstr "ਤਬਦੀਲੀ ਦੀ ਬੇਨਤੀ ਭੇਜੋ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:54
+#: .\accounts\templates\accounts\volunteer_detail.html:37
+msgid "Attendance Summary"
+msgstr "ਹਾਜ਼ਰੀ ਦਾ ਸਾਰ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:58
+#: .\accounts\templates\accounts\volunteer_detail.html:41
+msgid "Attended"
+msgstr "ਹਾਜ਼ਰ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:59
+#: .\accounts\templates\accounts\volunteer_detail.html:42
+msgid "Missed"
+msgstr "ਗੈਰਹਾਜ਼ਰ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:60
+#: .\accounts\templates\accounts\my_volunteer_profile.html:88
+#: .\accounts\templates\accounts\volunteer_detail.html:43
+#: .\accounts\templates\accounts\volunteer_detail.html:105
+#: .\accounts\templates\accounts\volunteer_list.html:64
+#: .\events\templates\events\event_list.html:67
+msgid "Attendance"
+msgstr "ਹਾਜ਼ਰੀ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:65
+msgid "Skills & Training"
+msgstr "ਹੁਨਰ ਅਤੇ ਸਿਖਲਾਈ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:67
+#: .\accounts\templates\accounts\volunteer_detail.html:56
+msgid "No skills listed."
+msgstr "ਕੋਈ ਹੁਨਰ ਦਰਜ ਨਹੀਂ ਹੈ।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:69
+msgid "· Expires"
+msgstr "· ਮਿਆਦ ਪੁੱਗਦੀ ਹੈ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:69
+#: .\accounts\templates\accounts\volunteer_detail.html:72
+msgid "Download certificate"
+msgstr "ਸਰਟੀਫਿਕੇਟ ਡਾਊਨਲੋਡ ਕਰੋ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:70
+#: .\accounts\templates\accounts\volunteer_detail.html:82
+msgid "No training records."
+msgstr "ਸਿਖਲਾਈ ਦਾ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:79
+#: .\accounts\templates\accounts\volunteer_detail.html:88
+msgid "Availability"
+msgstr "ਉਪਲਬਧਤਾ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:81
+#: .\accounts\templates\accounts\volunteer_detail.html:95
+msgid "No availability recorded."
+msgstr "ਉਪਲਬਧਤਾ ਦਰਜ ਨਹੀਂ ਹੈ।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:87
+#: .\accounts\templates\accounts\volunteer_detail.html:102
+msgid "Deployment History"
+msgstr "ਤਾਇਨਾਤੀ ਦਾ ਇਤਿਹਾਸ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:88
+#: .\accounts\templates\accounts\volunteer_detail.html:105
+#: .\attendance\templates\attendance\sdm_dashboard.html:84
+#: .\events\templates\events\event_list.html:55
+msgid "Event"
+msgstr "ਸਮਾਗਮ"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:89
+msgid "No deployment records yet."
+msgstr "ਹਾਲੇ ਤੱਕ ਤਾਇਨਾਤੀ ਦਾ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ।"
+
+#: .\accounts\templates\accounts\training_form.html:4
+#: .\accounts\templates\accounts\training_form.html:7
+msgid "Add Training"
+msgstr "ਸਿਖਲਾਈ ਸ਼ਾਮਲ ਕਰੋ"
+
+#: .\accounts\templates\accounts\training_form.html:4
+#: .\accounts\templates\accounts\training_form.html:7
+msgid "Edit Training"
+msgstr "ਸਿਖਲਾਈ ਸੋਧੋ"
+
+#: .\accounts\templates\accounts\training_form.html:8
+msgid "For"
+msgstr "ਲਈ"
+
+#: .\accounts\templates\accounts\training_form.html:8
+msgid ""
+". Certificate uploads accept PDF files up to 10 MB and are stored privately."
+msgstr "। ਸਰਟੀਫਿਕੇਟ ਲਈ 10 MB ਤੱਕ ਦੀਆਂ PDF ਫਾਈਲਾਂ ਸਵੀਕਾਰ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਅਤੇ ਨਿੱਜੀ ਤੌਰ 'ਤੇ ਸੰਭਾਲੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।"
+
+#: .\accounts\templates\accounts\training_form.html:14
+msgid "Save Training"
+msgstr "ਸਿਖਲਾਈ ਸੰਭਾਲੋ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:4
+msgid "— Volunteer"
+msgstr "— ਵਲੰਟੀਅਰ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:16
+msgid "Edit Profile"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਸੋਧੋ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:18
+msgid "Back to Volunteers"
+msgstr "ਵਲੰਟੀਅਰਾਂ ਵੱਲ ਵਾਪਸ ਜਾਓ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:25
+msgid "Contact"
+msgstr "ਸੰਪਰਕ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:31
+#: .\events\templates\events\profile.html:19
+msgid "Batch / Token"
+msgstr "ਬੈਚ / ਟੋਕਨ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:31
+#: .\events\templates\events\profile.html:19
+msgid "B"
+msgstr "B"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:31
+#: .\events\templates\events\profile.html:19
+msgid "· T"
+msgstr "· T"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:45
+msgid "Late attendance:"
+msgstr "ਦੇਰੀ ਨਾਲ ਹਾਜ਼ਰੀ:"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:54
+#: .\accounts\templates\accounts\volunteer_list.html:63
+msgid "Skills"
+msgstr "ਹੁਨਰ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:63
+#: .\accounts\templates\accounts\volunteer_list.html:31
+msgid "Training"
+msgstr "ਸਿਖਲਾਈ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:64
+msgid "Add"
+msgstr "ਸ਼ਾਮਲ ਕਰੋ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:70
+msgid "· Completed"
+msgstr "· ਪੂਰਾ ਕੀਤਾ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:71
+msgid "Expires"
+msgstr "ਮਿਆਦ ਪੁੱਗਦੀ ਹੈ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:105
+#: .\attendance\templates\attendance\sdm_dashboard.html:86
+#: .\events\forms.py:38 .\events\templates\events\event_list.html:55
+msgid "Location"
+msgstr "ਸਥਾਨ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:109
+msgid "No attendance or deployment records yet."
+msgstr "ਹਾਜ਼ਰੀ ਜਾਂ ਤਾਇਨਾਤੀ ਦਾ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ।"
+
+#: .\accounts\templates\accounts\volunteer_form.html:4
+#: .\accounts\templates\accounts\volunteer_form.html:8
+#: .\accounts\templates\accounts\volunteer_list.html:12
+msgid "Add Volunteer"
+msgstr "ਵਲੰਟੀਅਰ ਸ਼ਾਮਲ ਕਰੋ"
+
+#: .\accounts\templates\accounts\volunteer_form.html:4
+#: .\accounts\templates\accounts\volunteer_form.html:8
+msgid "Edit Volunteer"
+msgstr "ਵਲੰਟੀਅर ਸੋਧੋ"
+
+#: .\accounts\templates\accounts\volunteer_form.html:9
+msgid "Account contact details are stored on the existing user record."
+msgstr "ਖਾਤੇ ਦੀ ਸੰਪਰਕ ਜਾਣਕਾਰੀ ਮੌਜੂਦਾ ਵਰਤੋਂਕਾਰ ਰਿਕਾਰਡ ਵਿੱਚ ਸੰਭਾਲੀ ਜਾਂਦੀ ਹੈ।"
+
+#: .\accounts\templates\accounts\volunteer_form.html:26
+msgid "Volunteer profile"
+msgstr "ਵਲੰਟੀਅਰ ਪ੍ਰੋਫ਼ਾਈਲ"
+
+#: .\accounts\templates\accounts\volunteer_form.html:37
+msgid "Create Volunteer"
+msgstr "ਵਲੰਟੀਅਰ ਬਣਾਓ"
+
+#: .\accounts\templates\accounts\volunteer_form.html:37
+msgid "Save Changes"
+msgstr "ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੋ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:4
+#: .\accounts\templates\accounts\volunteer_list.html:9
+#: .\templates\base.html:79
+msgid "Volunteer Management"
+msgstr "ਵਲੰਟੀਅਰ ਪ੍ਰਬੰਧਨ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:10
+msgid "Search volunteer records, skills, training, and availability."
+msgstr "ਵਲੰਟੀਅਰ ਰਿਕਾਰਡ, ਹੁਨਰ, ਸਿਖਲਾਈ ਅਤੇ ਉਪਲਬਧਤਾ ਖੋਜੋ।"
+
+#: .\accounts\templates\accounts\volunteer_list.html:19
+msgid "Search volunteers"
+msgstr "ਵਲੰਟੀਅਰ ਖੋਜੋ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:27
+msgid "Skill"
+msgstr "ਹੁਨਰ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:47
+msgid "Search / Filter"
+msgstr "ਖੋਜੋ / ਫਿਲਟਰ ਕਰੋ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:48
+#: .\attendance\templates\attendance\audit_log.html:46
+msgid "Clear"
+msgstr "ਸਾਫ਼ ਕਰੋ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:66
+#: .\attendance\templates\attendance\audit_log.html:58
+msgid "Action"
+msgstr "ਕਾਰਵਾਈ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:78
+msgid "No skills listed"
+msgstr "ਕੋਈ ਹੁਨਰ ਦਰਜ ਨਹੀਂ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:81
+msgid "attended"
+msgstr "ਹਾਜ਼ਰ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:81
+msgid "No records"
+msgstr "ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:84
+msgid "View"
+msgstr "ਵੇਖੋ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:87
+msgid "No volunteers match these filters."
+msgstr "ਇਨ੍ਹਾਂ ਫਿਲਟਰਾਂ ਨਾਲ ਕੋਈ ਵਲੰਟੀਅਰ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।"
+
+#: .\accounts\templates\accounts\volunteer_list.html:97
+#: .\attendance\templates\attendance\audit_log.html:87
+#: .\attendance\templates\attendance\audit_log.html:89
+msgid "Previous"
+msgstr "ਪਿਛਲਾ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:98
+#: .\attendance\templates\attendance\audit_log.html:91
+msgid "Page"
+msgstr "ਸਫ਼ਾ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:98
+#: .\attendance\templates\attendance\audit_log.html:91
+msgid "of"
+msgstr "ਵਿੱਚੋਂ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:99
+#: .\attendance\templates\attendance\audit_log.html:93
+#: .\attendance\templates\attendance\audit_log.html:95
+msgid "Next"
+msgstr "ਅਗਲਾ"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:4
+msgid "Manage Skills —"
+msgstr "ਹੁਨਰ ਪ੍ਰਬੰਧਿਤ ਕਰੋ —"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:8
+msgid "Volunteer Skills"
+msgstr "ਵਲੰਟੀਅਰ ਦੇ ਹੁਨਰ"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:11
+msgid "Assign skills that the volunteer cannot remove."
+msgstr "ਅਜਿਹੇ ਹੁਨਰ ਨਿਰਧਾਰਤ ਕਰੋ ਜਿਨ੍ਹਾਂ ਨੂੰ ਵਲੰਟੀਅਰ ਹਟਾ ਨਹੀਂ ਸਕਦਾ।"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:13
+msgid "Manage your skills or add a new catalog skill."
+msgstr "ਆਪਣੇ ਹੁਨਰ ਪ੍ਰਬੰਧਿਤ ਕਰੋ ਜਾਂ ਸੂਚੀ ਵਿੱਚ ਨਵਾਂ ਹੁਨਰ ਸ਼ਾਮਲ ਕਰੋ।"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:22
+msgid "Skills assigned by your Warden"
+msgstr "ਤੁਹਾਡੇ ਵਾਰਡਨ ਵੱਲੋਂ ਨਿਰਧਾਰਤ ਹੁਨਰ"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:28
+msgid "Selected skills are locked and cannot be removed by the volunteer."
+msgstr "ਚੁਣੇ ਹੋਏ ਹੁਨਰ ਲੌਕ ਹਨ ਅਤੇ ਵਲੰਟੀਅਰ ਉਨ੍ਹਾਂ ਨੂੰ ਹਟਾ ਨਹੀਂ ਸਕਦਾ।"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:35
+msgid "No catalog skills are available yet. Add the first one below."
+msgstr "ਹਾਲੇ ਸੂਚੀ ਵਿੱਚ ਕੋਈ ਹੁਨਰ ਨਹੀਂ ਹੈ। ਹੇਠਾਂ ਪਹਿਲਾ ਹੁਨਰ ਸ਼ਾਮਲ ਕਰੋ।"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:44
+msgid "A new skill will be added to the catalog and locked to this volunteer."
+msgstr "ਨਵਾਂ ਹੁਨਰ ਸੂਚੀ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਕੇ ਇਸ ਵਲੰਟੀਅਰ ਲਈ ਲੌਕ ਹੋ ਜਾਵੇਗਾ।"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:46
+msgid "A new skill will be added to the shared catalog and assigned to you."
+msgstr "ਨਵਾਂ ਹੁਨਰ ਸਾਂਝੀ ਸੂਚੀ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰਕੇ ਤੁਹਾਨੂੰ ਨਿਰਧਾਰਤ ਕੀਤਾ ਜਾਵੇਗਾ।"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:52
+msgid "Save Assignments"
+msgstr "ਨਿਰਧਾਰਨ ਸੰਭਾਲੋ"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:52
+msgid "Save Skills"
+msgstr "ਹੁਨਰ ਸੰਭਾਲੋ"
+
+#: .\accounts\views.py:185
+#, python-format
+msgid "Volunteer %(name)s created."
+msgstr "ਵਲੰਟੀਅਰ %(name)s ਬਣਾਇਆ ਗਿਆ।"
+
+#: .\accounts\views.py:257
+#, python-format
+msgid "Volunteer %(name)s updated."
+msgstr "ਵਲੰਟੀਅਰ %(name)s ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ।"
+
+#: .\accounts\views.py:319
+#, python-format
+msgid "Skills updated for %(name)s."
+msgstr "%(name)s ਦੇ ਹੁਨਰ ਅੱਪਡੇਟ ਕੀਤੇ ਗਏ।"
+
+#: .\accounts\views.py:358
+msgid ""
+"You may submit one profile change request per calendar month. A pending "
+"request must be reviewed first."
+msgstr "ਤੁਸੀਂ ਹਰ ਕੈਲੰਡਰ ਮਹੀਨੇ ਵਿੱਚ ਪ੍ਰੋਫ਼ਾਈਲ ਤਬਦੀਲੀ ਲਈ ਇੱਕ ਬੇਨਤੀ ਭੇਜ ਸਕਦੇ ਹੋ। ਪਹਿਲਾਂ ਬਕਾਇਆ ਬੇਨਤੀ ਦੀ ਸਮੀਖਿਆ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।"
+
+#: .\accounts\views.py:365
+msgid "No profile changes were entered."
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਵਿੱਚ ਕੋਈ ਤਬਦੀਲੀ ਦਰਜ ਨਹੀਂ ਕੀਤੀ ਗਈ।"
+
+#: .\accounts\views.py:405
+msgid "A profile change request has already been submitted for this month."
+msgstr "ਇਸ ਮਹੀਨੇ ਲਈ ਪ੍ਰੋਫ਼ਾਈਲ ਤਬਦੀਲੀ ਦੀ ਬੇਨਤੀ ਪਹਿਲਾਂ ਹੀ ਭੇਜੀ ਜਾ ਚੁੱਕੀ ਹੈ।"
+
+#: .\accounts\views.py:411
+msgid "Your profile change request was sent to your Warden for approval."
+msgstr "ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ ਤਬਦੀਲੀ ਦੀ ਬੇਨਤੀ ਮਨਜ਼ੂਰੀ ਲਈ ਵਾਰਡਨ ਨੂੰ ਭੇਜ ਦਿੱਤੀ ਗਈ ਹੈ।"
+
+#: .\accounts\views.py:433
+msgid "That review action is not valid."
+msgstr "ਸਮੀਖਿਆ ਦੀ ਇਹ ਕਾਰਵਾਈ ਵੈਧ ਨਹੀਂ ਹੈ।"
+
+#: .\accounts\views.py:444
+msgid "This profile change request has already been reviewed."
+msgstr "ਇਸ ਪ੍ਰੋਫ਼ਾਈਲ ਤਬਦੀਲੀ ਦੀ ਬੇਨਤੀ ਦੀ ਪਹਿਲਾਂ ਹੀ ਸਮੀਖਿਆ ਹੋ ਚੁੱਕੀ ਹੈ।"
+
+#: .\accounts\views.py:486
+#, python-format
+msgid "Profile changes approved for %(name)s."
+msgstr "%(name)s ਲਈ ਪ੍ਰੋਫ਼ਾਈਲ ਤਬਦੀਲੀਆਂ ਮਨਜ਼ੂਰ ਕੀਤੀਆਂ ਗਈਆਂ।"
+
+#: .\accounts\views.py:491
+#, python-format
+msgid "Profile change request rejected for %(name)s."
+msgstr "%(name)s ਦੀ ਪ੍ਰੋਫ਼ਾਈਲ ਤਬਦੀਲੀ ਦੀ ਬੇਨਤੀ ਰੱਦ ਕੀਤੀ ਗਈ।"
+
+#: .\accounts\views.py:529
+msgid "Availability period added."
+msgstr "ਉਪਲਬਧਤਾ ਦੀ ਮਿਆਦ ਸ਼ਾਮਲ ਕੀਤੀ ਗਈ।"
+
+#: .\accounts\views.py:558
+msgid "Availability period updated."
+msgstr "ਉਪਲਬਧਤਾ ਦੀ ਮਿਆਦ ਅੱਪਡੇਟ ਕੀਤੀ ਗਈ।"
+
+#: .\accounts\views.py:593
+msgid "Availability period removed."
+msgstr "ਉਪਲਬਧਤਾ ਦੀ ਮਿਆਦ ਹਟਾਈ ਗਈ।"
+
+#: .\accounts\views.py:616
+msgid "Training record added."
+msgstr "ਸਿਖਲਾਈ ਰਿਕਾਰਡ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ।"
+
+#: .\accounts\views.py:647
+msgid "Training record updated."
+msgstr "ਸਿਖਲਾਈ ਰਿਕਾਰਡ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ।"
+
+#: .\accounts\views.py:677
+msgid "Training record removed."
+msgstr "ਸਿਖਲਾਈ ਰਿਕਾਰਡ ਹਟਾਇਆ ਗਿਆ।"
+
+#: .\attendance\models.py:14
+#: .\attendance\templates\attendance\sdm_dashboard.html:53
+#: .\attendance\templates\attendance\sdm_dashboard.html:87
+msgid "Present"
+msgstr "ਹਾਜ਼ਰ"
+
+#: .\attendance\models.py:15
+#: .\attendance\templates\attendance\sdm_dashboard.html:61
+#: .\attendance\templates\attendance\sdm_dashboard.html:88
+msgid "Absent"
+msgstr "ਗੈਰਹਾਜ਼ਰ"
+
+#: .\attendance\models.py:16
+#: .\attendance\templates\attendance\sdm_dashboard.html:69
+#: .\attendance\templates\attendance\sdm_dashboard.html:89
+msgid "Late"
+msgstr "ਦੇਰੀ ਨਾਲ"
+
+#: .\attendance\models.py:19
+msgid "Auto Selected"
+msgstr "ਆਪਣੇ ਆਪ ਚੁਣਿਆ ਗਿਆ"
+
+#: .\attendance\models.py:20
+msgid "Manual Added"
+msgstr "ਹੱਥੀਂ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ"
+
+#: .\attendance\models.py:41
+msgid "Whether the volunteer was picked automatically or added manually."
+msgstr "ਵਲੰਟੀਅਰ ਆਪਣੇ ਆਪ ਚੁਣਿਆ ਗਿਆ ਸੀ ਜਾਂ ਹੱਥੀਂ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ ਸੀ।"
+
+#: .\attendance\models.py:49
+msgid "Admin or warden who last changed this record."
+msgstr "ਇਸ ਰਿਕਾਰਡ ਵਿੱਚ ਆਖ਼ਰੀ ਤਬਦੀਲੀ ਕਰਨ ਵਾਲਾ ਐਡਮਿਨ ਜਾਂ ਵਾਰਡਨ।"
+
+#: .\attendance\templates\attendance\audit_log.html:4
+#: .\attendance\templates\attendance\audit_log.html:9 .\templates\base.html:80
+msgid "Activity Log"
+msgstr "ਗਤੀਵਿਧੀ ਲੌਗ"
+
+#: .\attendance\templates\attendance\audit_log.html:10
+msgid "Recorded actions across enrolment, events, and attendance."
+msgstr "ਦਾਖ਼ਲੇ, ਸਮਾਗਮਾਂ ਅਤੇ ਹਾਜ਼ਰੀ ਵਿੱਚ ਦਰਜ ਕਾਰਵਾਈਆਂ।"
+
+#: .\attendance\templates\attendance\audit_log.html:18
+msgid "User role"
+msgstr "ਵਰਤੋਂਕਾਰ ਦੀ ਭੂਮਿਕਾ"
+
+#: .\attendance\templates\attendance\audit_log.html:20
+msgid "All roles"
+msgstr "ਸਾਰੀਆਂ ਭੂਮਿਕਾਵਾਂ"
+
+#: .\attendance\templates\attendance\audit_log.html:27
+#: .\attendance\templates\attendance\audit_log.html:59
+msgid "Module"
+msgstr "ਮੋਡੀਊਲ"
+
+#: .\attendance\templates\attendance\audit_log.html:29
+msgid "All modules"
+msgstr "ਸਾਰੇ ਮੋਡੀਊਲ"
+
+#: .\attendance\templates\attendance\audit_log.html:36
+msgid "Object type"
+msgstr "ਰਿਕਾਰਡ ਦੀ ਕਿਸਮ"
+
+#: .\attendance\templates\attendance\audit_log.html:38
+msgid "All object types"
+msgstr "ਸਾਰੀਆਂ ਰਿਕਾਰਡ ਕਿਸਮਾਂ"
+
+#: .\attendance\templates\attendance\audit_log.html:45
+msgid "Filter"
+msgstr "ਫਿਲਟਰ ਕਰੋ"
+
+#: .\attendance\templates\attendance\audit_log.html:57
+msgid "User"
+msgstr "ਵਰਤੋਂਕਾਰ"
+
+#: .\attendance\templates\attendance\audit_log.html:60
+msgid "Object"
+msgstr "ਰਿਕਾਰਡ"
+
+#: .\attendance\templates\attendance\audit_log.html:61
+msgid "Details"
+msgstr "ਵੇਰਵੇ"
+
+#: .\attendance\templates\attendance\audit_log.html:62
+#: .\events\templates\events\event_list.html:55
+msgid "Date / Time"
+msgstr "ਮਿਤੀ / ਸਮਾਂ"
+
+#: .\attendance\templates\attendance\audit_log.html:76
+msgid "No activity has been recorded yet."
+msgstr "ਹਾਲੇ ਤੱਕ ਕੋਈ ਗਤੀਵਿਧੀ ਦਰਜ ਨਹੀਂ ਕੀਤੀ ਗਈ।"
+
+#: .\attendance\templates\attendance\event_attendance.html:4
+msgid "Attendance:"
+msgstr "ਹਾਜ਼ਰੀ:"
+
+#: .\attendance\templates\attendance\event_attendance.html:4
+#: .\events\templates\events\event_form.html:4
+#: .\events\templates\events\event_media.html:4
+#: .\events\templates\events\event_optins.html:4
+msgid "— Warden Portal"
+msgstr "— ਵਾਰਡਨ ਪੋਰਟਲ"
+
+#: .\attendance\templates\attendance\event_attendance.html:15
+msgid "Export Excel"
+msgstr "Excel ਐਕਸਪੋਰਟ ਕਰੋ"
+
+#: .\attendance\templates\attendance\event_attendance.html:16
+msgid "Back to volunteer list"
+msgstr "ਵਲੰਟੀਅਰ ਸੂਚੀ ਵੱਲ ਵਾਪਸ ਜਾਓ"
+
+#: .\attendance\templates\attendance\event_attendance.html:22
+msgid "Add extra volunteer"
+msgstr "ਵਾਧੂ ਵਲੰਟੀਅਰ ਸ਼ਾਮਲ ਕਰੋ"
+
+#: .\attendance\templates\attendance\event_attendance.html:28
+msgid "Select a volunteer"
+msgstr "ਵਲੰਟੀਅਰ ਚੁਣੋ"
+
+#: .\attendance\templates\attendance\event_attendance.html:34
+msgid "No additional volunteers available"
+msgstr "ਕੋਈ ਹੋਰ ਵਲੰਟੀਅਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ"
+
+#: .\attendance\templates\attendance\event_attendance.html:43
+#: .\events\templates\events\event_optins.html:32
+msgid "Add volunteer"
+msgstr "ਵਲੰਟੀਅਰ ਸ਼ਾਮਲ ਕਰੋ"
+
+#: .\attendance\templates\attendance\event_attendance.html:55
+msgid "Selection"
+msgstr "ਚੋਣ"
+
+#: .\attendance\templates\attendance\event_attendance.html:56
+msgid "Current Status"
+msgstr "ਮੌਜੂਦਾ ਸਥਿਤੀ"
+
+#: .\attendance\templates\attendance\event_attendance.html:58
+msgid "Marked By"
+msgstr "ਨਿਸ਼ਾਨ ਲਗਾਉਣ ਵਾਲਾ"
+
+#: .\attendance\templates\attendance\event_attendance.html:84
+msgid "Not marked yet"
+msgstr "ਹਾਲੇ ਨਿਸ਼ਾਨ ਨਹੀਂ ਲਗਾਇਆ"
+
+#: .\attendance\templates\attendance\event_attendance.html:104
+msgid "No attendance records yet for this event."
+msgstr "ਇਸ ਸਮਾਗਮ ਲਈ ਹਾਲੇ ਹਾਜ਼ਰੀ ਦਾ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ।"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:4
+msgid "District Overview"
+msgstr "ਜ਼ਿਲ੍ਹਾ ਸੰਖੇਪ"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:9
+msgid "District overview"
+msgstr "ਜ਼ਿਲ੍ਹੇ ਦਾ ਸੰਖੇਪ"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:10
+msgid ""
+"Live staffing and attendance snapshot for the district civil defence network."
+msgstr "ਜ਼ਿਲ੍ਹਾ ਸਿਵਲ ਡਿਫੈਂਸ ਨੈੱਟਵਰਕ ਵਿੱਚ ਸਟਾਫ਼ ਅਤੇ ਹਾਜ਼ਰੀ ਦੀ ਤਾਜ਼ਾ ਸਥਿਤੀ।"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:18
+#: .\enrolment\templates\enrolment\landing.html:84
+msgid "Active volunteers"
+msgstr "ਸਰਗਰਮ ਵਲੰਟੀਅਰ"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:26
+msgid "Total events"
+msgstr "ਕੁੱਲ ਸਮਾਗਮ"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:34
+#: .\events\models.py:17
+msgid "Scheduled"
+msgstr "ਨਿਰਧਾਰਤ"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:42
+msgid "Attendance rows"
+msgstr "ਹਾਜ਼ਰੀ ਰਿਕਾਰਡ"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:78
+msgid "Recent event attendance"
+msgstr "ਹਾਲੀਆ ਸਮਾਗਮਾਂ ਦੀ ਹਾਜ਼ਰੀ"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:110
+msgid "No district event data has been captured yet."
+msgstr "ਜ਼ਿਲ੍ਹੇ ਦੇ ਸਮਾਗਮਾਂ ਦਾ ਡਾਟਾ ਹਾਲੇ ਦਰਜ ਨਹੀਂ ਕੀਤਾ ਗਿਆ।"
+
+#: .\attendance\views.py:170
+#, python-format
+msgid "%(volunteer)s added to attendance."
+msgstr "%(volunteer)s ਨੂੰ ਹਾਜ਼ਰੀ ਸੂਚੀ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ।"
+
+#: .\attendance\views.py:184
+msgid "Invalid attendance status."
+msgstr "ਹਾਜ਼ਰੀ ਦੀ ਸਥਿਤੀ ਵੈਧ ਨਹੀਂ ਹੈ।"
+
+#: .\attendance\views.py:201
+#, python-format
+msgid "Attendance marked as %(status)s."
+msgstr "ਹਾਜ਼ਰੀ %(status)s ਵਜੋਂ ਦਰਜ ਕੀਤੀ ਗਈ।"
+
+#: .\enrolment\forms.py:26 .\templates\registration\login.html:20
+msgid "Username"
+msgstr "ਵਰਤੋਂਕਾਰ ਨਾਮ"
+
+#: .\enrolment\forms.py:27
+msgid "This exact value will be used to log in after approval."
+msgstr "ਮਨਜ਼ੂਰੀ ਤੋਂ ਬਾਅਦ ਇਸੇ ਨਾਮ ਨਾਲ ਲੌਗਇਨ ਕੀਤਾ ਜਾਵੇਗਾ।"
+
+#: .\enrolment\forms.py:30
+msgid "Create password"
+msgstr "ਪਾਸਵਰਡ ਬਣਾਓ"
+
+#: .\enrolment\forms.py:32
+msgid ""
+"Use at least 8 characters. You will use this password to log in after "
+"approval."
+msgstr "ਘੱਟੋ-ਘੱਟ 8 ਅੱਖਰਾਂ ਦਾ ਪਾਸਵਰਡ ਵਰਤੋ। ਮਨਜ਼ੂਰੀ ਤੋਂ ਬਾਅਦ ਇਸ ਨਾਲ ਲੌਗਇਨ ਕਰੋਗੇ।"
+
+#: .\enrolment\forms.py:70
+msgid "Enter a valid 10-digit Indian mobile number (e.g. 9876543210)."
+msgstr "ਸਹੀ 10 ਅੰਕਾਂ ਦਾ ਭਾਰਤੀ ਮੋਬਾਈਲ ਨੰਬਰ ਦਰਜ ਕਰੋ (ਜਿਵੇਂ 9876543210)।"
+
+#: .\enrolment\forms.py:81
+msgid "That username is already in use. Choose another one."
+msgstr "ਇਹ ਵਰਤੋਂਕਾਰ ਨਾਮ ਪਹਿਲਾਂ ਹੀ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਕੋਈ ਹੋਰ ਨਾਮ ਚੁਣੋ।"
+
+#: .\enrolment\forms.py:87
+msgid "That username already has a pending application. Choose another one."
+msgstr "ਇਸ ਵਰਤੋਂਕਾਰ ਨਾਮ ਲਈ ਅਰਜ਼ੀ ਪਹਿਲਾਂ ਹੀ ਬਕਾਇਆ ਹੈ। ਹੋਰ ਨਾਮ ਚੁਣੋ।"
+
+#: .\enrolment\models.py:35
+msgid "Reviewed by a Warden Head or SDM/DC (see Phase 2)."
+msgstr "ਵਾਰਡਨ ਮੁਖੀ ਜਾਂ ਐਸ.ਡੀ.ਐਮ./ਡੀ.ਸੀ. ਵੱਲੋਂ ਸਮੀਖਿਆ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।"
+
+#: .\enrolment\models.py:76
+msgid "Smaller numbers appear closer to the top of the directory."
+msgstr "ਛੋਟੇ ਅੰਕਾਂ ਵਾਲੇ ਨਾਮ ਸੂਚੀ ਵਿੱਚ ਉੱਪਰ ਦਿਖਾਈ ਦਿੰਦੇ ਹਨ।"
+
+#: .\enrolment\models.py:80
+msgid "Turn this off when the person no longer holds this position."
+msgstr "ਜਦੋਂ ਵਿਅਕਤੀ ਇਹ ਅਹੁਦਾ ਛੱਡ ਦੇਵੇ ਤਾਂ ਇਸਨੂੰ ਬੰਦ ਕਰੋ।"
+
+#: .\enrolment\templates\enrolment\about.html:5
+msgid "About Civil Defence — CDVMS Chandigarh"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਬਾਰੇ — CDVMS ਚੰਡੀਗੜ੍ਹ"
+
+#: .\enrolment\templates\enrolment\about.html:13
+#: .\enrolment\templates\enrolment\landing.html:71
+#: .\enrolment\templates\enrolment\leadership.html:8
+msgid "Chandigarh Civil Defence"
+msgstr "ਚੰਡੀਗੜ੍ਹ ਸਿਵਲ ਡਿਫੈਂਸ"
+
+#: .\enrolment\templates\enrolment\about.html:14
+#: .\enrolment\templates\enrolment\about.html:79
+#: .\enrolment\templates\enrolment\landing.html:77
+#: .\enrolment\templates\enrolment\landing.html:98
+msgid "About Civil Defence"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਬਾਰੇ"
+
+#: .\enrolment\templates\enrolment\about.html:15
+msgid ""
+"Preparedness and community service before, during, and after emergencies."
+msgstr "ਐਮਰਜੈਂਸੀ ਤੋਂ ਪਹਿਲਾਂ, ਦੌਰਾਨ ਅਤੇ ਬਾਅਦ ਤਿਆਰੀ ਅਤੇ ਭਾਈਚਾਰਕ ਸੇਵਾ।"
+
+#: .\enrolment\templates\enrolment\about.html:20
+msgid "Government and Civil Defence logos"
+msgstr "ਸਰਕਾਰ ਅਤੇ ਸਿਵਲ ਡਿਫੈਂਸ ਦੇ ਲੋਗੋ"
+
+#: .\enrolment\templates\enrolment\about.html:34
+msgid "Background"
+msgstr "ਪਿਛੋਕੜ"
+
+#: .\enrolment\templates\enrolment\about.html:35
+msgid "How Civil Defence developed"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਦਾ ਵਿਕਾਸ"
+
+#: .\enrolment\templates\enrolment\about.html:37
+msgid ""
+"Civil Defence in India grew from the need to prepare communities for "
+"emergencies and protect people and essential services. The Ministry of Home "
+"Affairs established its Directorate General for Civil Defence in 1962. The "
+"Civil Defence Act, 1968 provides the legal basis for protective measures and "
+"for organizing Civil Defence Corps across the country."
+msgstr "ਭਾਰਤ ਵਿੱਚ ਸਿਵਲ ਡਿਫੈਂਸ ਦੀ ਸ਼ੁਰੂਆਤ ਭਾਈਚਾਰਿਆਂ ਨੂੰ ਐਮਰਜੈਂਸੀ ਲਈ ਤਿਆਰ ਕਰਨ ਅਤੇ ਲੋਕਾਂ ਤੇ ਜ਼ਰੂਰੀ ਸੇਵਾਵਾਂ ਦੀ ਰੱਖਿਆ ਕਰਨ ਦੀ ਲੋੜ ਤੋਂ ਹੋਈ। ਗ੍ਰਹਿ ਮੰਤਰਾਲੇ ਨੇ 1962 ਵਿੱਚ ਸਿਵਲ ਡਿਫੈਂਸ ਡਾਇਰੈਕਟੋਰੇਟ ਜਨਰਲ ਸਥਾਪਤ ਕੀਤਾ। ਸਿਵਲ ਡਿਫੈਂਸ ਐਕਟ, 1968 ਸੁਰੱਖਿਆ ਉਪਾਵਾਂ ਅਤੇ ਦੇਸ਼ ਭਰ ਵਿੱਚ ਸਿਵਲ ਡਿਫੈਂਸ ਕੋਰ ਦੇ ਗਠਨ ਲਈ ਕਾਨੂੰਨੀ ਆਧਾਰ ਦਿੰਦਾ ਹੈ।"
+
+#: .\enrolment\templates\enrolment\about.html:42
+msgid "Law and policy"
+msgstr "ਕਾਨੂੰਨ ਅਤੇ ਨੀਤੀ"
+
+#: .\enrolment\templates\enrolment\about.html:43
+msgid "A framework for public protection"
+msgstr "ਜਨਤਕ ਸੁਰੱਖਿਆ ਲਈ ਢਾਂਚਾ"
+
+#: .\enrolment\templates\enrolment\about.html:45
+msgid ""
+"The Act and its rules set out how Civil Defence measures may be organized. "
+"Later amendments added disaster management to the Corps’ responsibilities "
+"while retaining its core protective role. Current rules, notifications and "
+"policy documents are published by the Government of India and should be "
+"checked at their source."
+msgstr "ਐਕਟ ਅਤੇ ਇਸਦੇ ਨਿਯਮ ਦੱਸਦੇ ਹਨ ਕਿ ਸਿਵਲ ਡਿਫੈਂਸ ਦੇ ਉਪਾਵਾਂ ਨੂੰ ਕਿਵੇਂ ਸੰਗਠਿਤ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਬਾਅਦ ਦੀਆਂ ਸੋਧਾਂ ਨੇ ਕੋਰ ਦੀ ਮੁੱਖ ਸੁਰੱਖਿਆ ਭੂਮਿਕਾ ਕਾਇਮ ਰੱਖਦਿਆਂ ਆਫ਼ਤ ਪ੍ਰਬੰਧਨ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਜੋੜੀ। ਮੌਜੂਦਾ ਨਿਯਮ, ਨੋਟੀਫਿਕੇਸ਼ਨ ਅਤੇ ਨੀਤੀ ਦਸਤਾਵੇਜ਼ ਭਾਰਤ ਸਰਕਾਰ ਵੱਲੋਂ ਜਾਰੀ ਕੀਤੇ ਜਾਂਦੇ ਹਨ; ਉਨ੍ਹਾਂ ਦੀ ਅਧਿਕਾਰਕ ਸਰੋਤ ਤੋਂ ਜਾਂਚ ਕਰੋ।"
+
+#: .\enrolment\templates\enrolment\about.html:50
+msgid "Purpose and role"
+msgstr "ਉਦੇਸ਼ ਅਤੇ ਭੂਮਿਕਾ"
+
+#: .\enrolment\templates\enrolment\about.html:51
+msgid "Protecting people and supporting response"
+msgstr "ਲੋਕਾਂ ਦੀ ਰੱਖਿਆ ਅਤੇ ਐਮਰਜੈਂਸੀ ਕਾਰਵਾਈ ਵਿੱਚ ਸਹਾਇਤਾ"
+
+#: .\enrolment\templates\enrolment\about.html:53
+msgid ""
+"Civil Defence works to save lives, reduce harm to property and essential "
+"services, and help communities remain prepared. Its work includes public "
+"awareness, local exercises, support to the administration, and assistance "
+"during response and recovery from natural or human-caused emergencies. In "
+"wartime, the Corps also supports civil protection and the administration’s "
+"emergency work."
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਦਾ ਕੰਮ ਜਾਨਾਂ ਬਚਾਉਣਾ, ਸੰਪਤੀ ਅਤੇ ਜ਼ਰੂਰੀ ਸੇਵਾਵਾਂ ਨੂੰ ਨੁਕਸਾਨ ਘਟਾਉਣਾ ਅਤੇ ਭਾਈਚਾਰਿਆਂ ਨੂੰ ਤਿਆਰ ਰੱਖਣਾ ਹੈ। ਇਸ ਵਿੱਚ ਜਨ-ਜਾਗਰੂਕਤਾ, ਸਥਾਨਕ ਅਭਿਆਸ, ਪ੍ਰਸ਼ਾਸਨ ਦੀ ਸਹਾਇਤਾ ਅਤੇ ਕੁਦਰਤੀ ਜਾਂ ਮਨੁੱਖ-ਨਿਰਮਿਤ ਐਮਰਜੈਂਸੀ ਵਿੱਚ ਕਾਰਵਾਈ ਤੇ ਮੁੜ-ਸੰਭਾਲ ਸ਼ਾਮਲ ਹਨ। ਜੰਗ ਦੇ ਸਮੇਂ ਕੋਰ ਨਾਗਰਿਕ ਸੁਰੱਖਿਆ ਅਤੇ ਪ੍ਰਸ਼ਾਸਨ ਦੇ ਐਮਰਜੈਂਸੀ ਕੰਮਾਂ ਵਿੱਚ ਵੀ ਸਹਾਇਤਾ ਕਰਦਾ ਹੈ।"
+
+#: .\enrolment\templates\enrolment\about.html:58
+msgid "Organization"
+msgstr "ਸੰਗਠਨ"
+
+#: .\enrolment\templates\enrolment\about.html:59
+msgid "A trained volunteer service"
+msgstr "ਸਿਖਲਾਈ ਪ੍ਰਾਪਤ ਵਲੰਟੀਅਰ ਸੇਵਾ"
+
+#: .\enrolment\templates\enrolment\about.html:61
+msgid ""
+"Civil Defence is organized mainly around volunteers, supported by a smaller "
+"paid staff. State and Union Territory administrations raise, organize and "
+"train their Corps. Local wardens and other trained personnel help coordinate "
+"community-level preparedness and activities."
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਮੁੱਖ ਤੌਰ 'ਤੇ ਵਲੰਟੀਅਰਾਂ 'ਤੇ ਆਧਾਰਿਤ ਹੈ ਅਤੇ ਥੋੜ੍ਹਾ ਜਿਹਾ ਤਨਖਾਹਦਾਰ ਸਟਾਫ਼ ਉਨ੍ਹਾਂ ਦੀ ਸਹਾਇਤਾ ਕਰਦਾ ਹੈ। ਰਾਜ ਅਤੇ ਕੇਂਦਰ ਸ਼ਾਸਿਤ ਪ੍ਰਦੇਸ਼ ਆਪਣੇ ਕੋਰ ਬਣਾਉਂਦੇ, ਸੰਗਠਿਤ ਕਰਦੇ ਅਤੇ ਸਿਖਲਾਈ ਦਿੰਦੇ ਹਨ। ਸਥਾਨਕ ਵਾਰਡਨ ਅਤੇ ਹੋਰ ਸਿਖਲਾਈ ਪ੍ਰਾਪਤ ਕਰਮਚਾਰੀ ਭਾਈਚਾਰਕ ਤਿਆਰੀ ਅਤੇ ਗਤੀਵਿਧੀਆਂ ਦਾ ਤਾਲਮੇਲ ਕਰਦੇ ਹਨ।"
+
+#: .\enrolment\templates\enrolment\about.html:66
+msgid "Training and support"
+msgstr "ਸਿਖਲਾਈ ਅਤੇ ਸਹਾਇਤਾ"
+
+#: .\enrolment\templates\enrolment\about.html:67
+msgid "Building readiness through practice"
+msgstr "ਅਭਿਆਸ ਰਾਹੀਂ ਤਿਆਰੀ ਵਧਾਉਣਾ"
+
+#: .\enrolment\templates\enrolment\about.html:69
+msgid ""
+"Training and exercises help volunteers learn how to assist safely and work "
+"with response agencies. Training is delivered at local, state and national "
+"levels. Government assistance and programmes are governed by current "
+"notifications; historical scheme amounts and time periods are not presented "
+"here as current policy."
+msgstr "ਸਿਖਲਾਈ ਅਤੇ ਅਭਿਆਸ ਵਲੰਟੀਅਰਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਮਦਦ ਕਰਨਾ ਅਤੇ ਕਾਰਵਾਈ ਏਜੰਸੀਆਂ ਨਾਲ ਕੰਮ ਕਰਨਾ ਸਿਖਾਉਂਦੇ ਹਨ। ਸਿਖਲਾਈ ਸਥਾਨਕ, ਰਾਜ ਅਤੇ ਰਾਸ਼ਟਰੀ ਪੱਧਰ 'ਤੇ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ। ਸਰਕਾਰੀ ਸਹਾਇਤਾ ਅਤੇ ਪ੍ਰੋਗਰਾਮ ਮੌਜੂਦਾ ਨੋਟੀਫਿਕੇਸ਼ਨਾਂ ਅਨੁਸਾਰ ਚਲਦੇ ਹਨ; ਪੁਰਾਣੀਆਂ ਯੋਜਨਾਵਾਂ ਦੀਆਂ ਰਕਮਾਂ ਅਤੇ ਮਿਆਦਾਂ ਨੂੰ ਇੱਥੇ ਮੌਜੂਦਾ ਨੀਤੀ ਵਜੋਂ ਨਹੀਂ ਦਿਖਾਇਆ ਗਿਆ।"
+
+#: .\enrolment\templates\enrolment\about.html:76
+msgid "Official information"
+msgstr "ਅਧਿਕਾਰਕ ਜਾਣਕਾਰੀ"
+
+#: .\enrolment\templates\enrolment\about.html:77
+msgid ""
+"For the full official text, current rules, policy documents and programme "
+"notices, use these Government of India sources."
+msgstr "ਪੂਰੇ ਅਧਿਕਾਰਕ ਪਾਠ, ਮੌਜੂਦਾ ਨਿਯਮਾਂ, ਨੀਤੀ ਦਸਤਾਵੇਜ਼ਾਂ ਅਤੇ ਪ੍ਰੋਗਰਾਮ ਨੋਟਿਸਾਂ ਲਈ ਭਾਰਤ ਸਰਕਾਰ ਦੇ ਇਹ ਸਰੋਤ ਵਰਤੋ।"
+
+#: .\enrolment\templates\enrolment\about.html:80
+msgid "Acts & Rules"
+msgstr "ਐਕਟ ਅਤੇ ਨਿਯਮ"
+
+#: .\enrolment\templates\enrolment\about.html:81
+msgid "Policies & Guidelines"
+msgstr "ਨੀਤੀਆਂ ਅਤੇ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼"
+
+#: .\enrolment\templates\enrolment\about.html:82
+msgid "Schemes and Civil Defence information"
+msgstr "ਯੋਜਨਾਵਾਂ ਅਤੇ ਸਿਵਲ ਡਿਫੈਂਸ ਜਾਣਕਾਰੀ"
+
+#: .\enrolment\templates\enrolment\about.html:83
+msgid "Civil Defence training institutes"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਸਿਖਲਾਈ ਸੰਸਥਾਵਾਂ"
+
+#: .\enrolment\templates\enrolment\about.html:88
+msgid "Chandigarh administration"
+msgstr "ਚੰਡੀਗੜ੍ਹ ਪ੍ਰਸ਼ਾਸਨ"
+
+#: .\enrolment\templates\enrolment\about.html:89
+msgid ""
+"The district administration coordinates Civil Defence and disaster-"
+"management responsibilities in Chandigarh."
+msgstr "ਜ਼ਿਲ੍ਹਾ ਪ੍ਰਸ਼ਾਸਨ ਚੰਡੀਗੜ੍ਹ ਵਿੱਚ ਸਿਵਲ ਡਿਫੈਂਸ ਅਤੇ ਆਫ਼ਤ ਪ੍ਰਬੰਧਨ ਦੀਆਂ ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਦਾ ਤਾਲਮੇਲ ਕਰਦਾ ਹੈ।"
+
+#: .\enrolment\templates\enrolment\about.html:90
+msgid "Chandigarh State Disaster Management Authority"
+msgstr "ਚੰਡੀਗੜ੍ਹ ਰਾਜ ਆਫ਼ਤ ਪ੍ਰਬੰਧਨ ਅਥਾਰਟੀ"
+
+#: .\enrolment\templates\enrolment\about.html:91
+msgid "View local leadership contacts"
+msgstr "ਸਥਾਨਕ ਅਗਵਾਈ ਦੇ ਸੰਪਰਕ ਵੇਖੋ"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:4
+msgid "Volunteer Enrolment — Civil Defence"
+msgstr "ਵਲੰਟੀਅਰ ਦਾਖ਼ਲਾ — ਸਿਵਲ ਡਿਫੈਂਸ"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:9
+msgid "Civil Defence | Volunteer Services"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ | ਵਲੰਟੀਅਰ ਸੇਵਾਵਾਂ"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:10
+msgid "Volunteer enrolment"
+msgstr "ਵਲੰਟੀਅਰ ਦਾਖ਼ਲਾ"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:12
+msgid ""
+"Submit your details to apply for membership. A Warden Head will review your "
+"application; your volunteer ID will be issued if it is approved."
+msgstr "ਮੈਂਬਰਸ਼ਿਪ ਲਈ ਅਰਜ਼ੀ ਦੇਣ ਵਾਸਤੇ ਆਪਣੇ ਵੇਰਵੇ ਜਮ੍ਹਾਂ ਕਰੋ। ਵਾਰਡਨ ਮੁਖੀ ਤੁਹਾਡੀ ਅਰਜ਼ੀ ਦੀ ਸਮੀਖਿਆ ਕਰਨਗੇ; ਮਨਜ਼ੂਰੀ ਮਿਲਣ 'ਤੇ ਵਲੰਟੀਅਰ ਆਈ.ਡੀ. ਜਾਰੀ ਕੀਤੀ ਜਾਵੇਗੀ।"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:15
+msgid "Application process"
+msgstr "ਅਰਜ਼ੀ ਪ੍ਰਕਿਰਿਆ"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:16
+msgid "Your details"
+msgstr "ਤੁਹਾਡੇ ਵੇਰਵੇ"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:17
+msgid "Warden review"
+msgstr "ਵਾਰਡਨ ਦੀ ਸਮੀਖਿਆ"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:18
+#: .\events\templates\events\event_optins.html:42
+#: .\events\templates\events\profile.html:15
+msgid "Volunteer ID"
+msgstr "ਵਲੰਟੀਅਰ ਆਈ.ਡੀ."
+
+#: .\enrolment\templates\enrolment\enrol_form.html:29
+msgid "Applicant details"
+msgstr "ਬਿਨੈਕਾਰ ਦੇ ਵੇਰਵੇ"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:36
+msgid "Login details"
+msgstr "ਲੌਗਇਨ ਵੇਰਵੇ"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:52
+msgid "Submit application"
+msgstr "ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਕਰੋ"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:4
+msgid "Application Received — Civil Defence"
+msgstr "ਅਰਜ਼ੀ ਪ੍ਰਾਪਤ — ਸਿਵਲ ਡਿਫੈਂਸ"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:11
+msgid "Application Received ✓"
+msgstr "ਅਰਜ਼ੀ ਪ੍ਰਾਪਤ ਹੋਈ ✓"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:13
+msgid "Thank you,"
+msgstr "ਧੰਨਵਾਦ,"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:13
+msgid ". Your enrolment application has been submitted successfully."
+msgstr "। ਤੁਹਾਡੀ ਦਾਖ਼ਲਾ ਅਰਜ਼ੀ ਸਫਲਤਾਪੂਰਵਕ ਜਮ੍ਹਾਂ ਹੋ ਗਈ ਹੈ।"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:16
+msgid ""
+"A Warden Head of the District Civil Defence Corps will review it. If "
+"approved, log in using"
+msgstr "ਜ਼ਿਲ੍ਹਾ ਸਿਵਲ ਡਿਫੈਂਸ ਕੋਰ ਦੇ ਵਾਰਡਨ ਮੁਖੀ ਇਸਦੀ ਸਮੀਖਿਆ ਕਰਨਗੇ। ਮਨਜ਼ੂਰੀ ਮਿਲਣ 'ਤੇ ਲੌਗਇਨ ਲਈ ਵਰਤੋ"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:17
+msgid "as your username and the password you set during enrolment."
+msgstr "ਨੂੰ ਆਪਣੇ ਵਰਤੋਂਕਾਰ ਨਾਮ ਵਜੋਂ ਅਤੇ ਦਾਖ਼ਲੇ ਸਮੇਂ ਬਣਾਇਆ ਪਾਸਵਰਡ ਵਰਤੋ।"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:19
+#: .\templates\403.html:14
+#: .\templates\registration\password_reset_confirm.html:28
+msgid "Back to Home"
+msgstr "ਮੁੱਖ ਪੰਨੇ 'ਤੇ ਵਾਪਸ ਜਾਓ"
+
+#: .\enrolment\templates\enrolment\landing.html:5
+msgid "Civil Defence Chandigarh — Volunteer Portal"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਚੰਡੀਗੜ੍ਹ — ਵਲੰਟੀਅਰ ਪੋਰਟਲ"
+
+#: .\enrolment\templates\enrolment\landing.html:11
+msgid "Civil Defence activities"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਗਤੀਵਿਧੀਆਂ"
+
+#: .\enrolment\templates\enrolment\landing.html:18
+#, python-format
+msgid "Show activity photo %(number)s"
+msgstr "ਗਤੀਵਿਧੀ ਦੀ ਤਸਵੀਰ %(number)s ਦਿਖਾਓ"
+
+#: .\enrolment\templates\enrolment\landing.html:32
+msgid "Previous activity photo"
+msgstr "ਪਿਛਲੀ ਗਤੀਵਿਧੀ ਦੀ ਤਸਵੀਰ"
+
+#: .\enrolment\templates\enrolment\landing.html:35
+msgid "Next activity photo"
+msgstr "ਅਗਲੀ ਗਤੀਵਿਧੀ ਦੀ ਤਸਵੀਰ"
+
+#: .\enrolment\templates\enrolment\landing.html:45
+#, python-format
+msgid "Show illustration %(number)s"
+msgstr "ਚਿੱਤਰ %(number)s ਵਿਖਾਓ"
+
+#: .\enrolment\templates\enrolment\landing.html:53
+msgid "Illustration:"
+msgstr "ਚਿੱਤਰ:"
+
+#: .\enrolment\templates\enrolment\landing.html:54
+msgid "Sample artwork"
+msgstr "ਨਮੂਨਾ ਚਿੱਤਰ"
+
+#: .\enrolment\templates\enrolment\landing.html:59
+msgid "Previous illustration"
+msgstr "ਪਿਛਲਾ ਚਿੱਤਰ"
+
+#: .\enrolment\templates\enrolment\landing.html:62
+msgid "Next illustration"
+msgstr "ਅਗਲਾ ਚਿੱਤਰ"
+
+#: .\enrolment\templates\enrolment\landing.html:72
+msgid "Serve Chandigarh. Be prepared."
+msgstr "ਚੰਡੀਗੜ੍ਹ ਦੀ ਸੇਵਾ ਕਰੋ। ਤਿਆਰ ਰਹੋ।"
+
+#: .\enrolment\templates\enrolment\landing.html:73
+msgid "Join local training, preparedness and community response."
+msgstr "ਸਥਾਨਕ ਸਿਖਲਾਈ, ਤਿਆਰੀ ਅਤੇ ਭਾਈਚਾਰਕ ਕਾਰਵਾਈ ਨਾਲ ਜੁੜੋ।"
+
+#: .\enrolment\templates\enrolment\landing.html:76
+msgid "Enrol as a volunteer"
+msgstr "ਵਲੰਟੀਅਰ ਵਜੋਂ ਦਾਖ਼ਲਾ ਲਵੋ"
+
+#: .\enrolment\templates\enrolment\landing.html:81
+msgid "CDVMS at a glance"
+msgstr "CDVMS ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ"
+
+#: .\enrolment\templates\enrolment\landing.html:85
+#: .\templates\assistant\widget.html:57 .\templates\assistant\widget.html:60
+msgid "Upcoming events"
+msgstr "ਆਉਣ ਵਾਲੇ ਸਮਾਗਮ"
+
+#: .\enrolment\templates\enrolment\landing.html:86
+msgid "Activity photos"
+msgstr "ਗਤੀਵਿਧੀ ਦੀਆਂ ਤਸਵੀਰਾਂ"
+
+#: .\enrolment\templates\enrolment\landing.html:93
+msgid "Information & contacts"
+msgstr "ਜਾਣਕਾਰੀ ਅਤੇ ਸੰਪਰਕ"
+
+#: .\enrolment\templates\enrolment\landing.html:94
+msgid "Explore Civil Defence"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਬਾਰੇ ਜਾਣੋ"
+
+#: .\enrolment\templates\enrolment\landing.html:98
+msgid "Its role, history and training"
+msgstr "ਇਸਦੀ ਭੂਮਿਕਾ, ਇਤਿਹਾਸ ਅਤੇ ਸਿਖਲਾਈ"
+
+#: .\enrolment\templates\enrolment\landing.html:101
+msgid "District contacts"
+msgstr "ਜ਼ਿਲ੍ਹਾ ਸੰਪਰਕ"
+
+#: .\enrolment\templates\enrolment\landing.html:101
+msgid "Chandigarh leadership directory"
+msgstr "ਚੰਡੀਗੜ੍ਹ ਅਗਵਾਈ ਡਾਇਰੈਕਟਰੀ"
+
+#: .\enrolment\templates\enrolment\landing.html:104
+msgid "Official guidance"
+msgstr "ਅਧਿਕਾਰਕ ਮਾਰਗਦਰਸ਼ਨ"
+
+#: .\enrolment\templates\enrolment\landing.html:104
+msgid "Policies and Civil Defence resources"
+msgstr "ਨੀਤੀਆਂ ਅਤੇ ਸਿਵਲ ਡਿਫੈਂਸ ਸਰੋਤ"
+
+#: .\enrolment\templates\enrolment\leadership.html:4
+msgid "Civil Defence Leadership — CDVMS Chandigarh"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਅਗਵਾਈ — CDVMS ਚੰਡੀਗੜ੍ਹ"
+
+#: .\enrolment\templates\enrolment\leadership.html:9
+msgid "District leadership and contacts"
+msgstr "ਜ਼ਿਲ੍ਹਾ ਅਗਵਾਈ ਅਤੇ ਸੰਪਰਕ"
+
+#: .\enrolment\templates\enrolment\leadership.html:10
+msgid ""
+"Current office holders and official contact details maintained by the "
+"district administration."
+msgstr "ਜ਼ਿਲ੍ਹਾ ਪ੍ਰਸ਼ਾਸਨ ਵੱਲੋਂ ਸੰਭਾਲੇ ਮੌਜੂਦਾ ਅਹੁਦੇਦਾਰਾਂ ਅਤੇ ਅਧਿਕਾਰਕ ਸੰਪਰਕ ਵੇਰਵੇ।"
+
+#: .\enrolment\templates\enrolment\leadership.html:34
+msgid "The directory is being updated"
+msgstr "ਡਾਇਰੈਕਟਰੀ ਅੱਪਡੇਟ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ"
+
+#: .\enrolment\templates\enrolment\leadership.html:35
+msgid ""
+"Current names and official contact details will appear here after they are "
+"verified and added by an administrator."
+msgstr "ਤਸਦੀਕ ਅਤੇ ਐਡਮਿਨ ਵੱਲੋਂ ਸ਼ਾਮਲ ਕੀਤੇ ਜਾਣ ਤੋਂ ਬਾਅਦ ਮੌਜੂਦਾ ਨਾਮ ਅਤੇ ਅਧਿਕਾਰਕ ਸੰਪਰਕ ਵੇਰਵੇ ਇੱਥੇ ਦਿਖਣਗੇ।"
+
+#: .\enrolment\templates\enrolment\review_queue.html:4
+msgid "Review Enrolments — Warden Portal"
+msgstr "ਦਾਖ਼ਲਿਆਂ ਦੀ ਸਮੀਖਿਆ — ਵਾਰਡਨ ਪੋਰਟਲ"
+
+#: .\enrolment\templates\enrolment\review_queue.html:7
+msgid "Enrolment Review Queue"
+msgstr "ਦਾਖ਼ਲਾ ਸਮੀਖਿਆ ਕਤਾਰ"
+
+#: .\enrolment\templates\enrolment\review_queue.html:8
+msgid "Applications submitted by citizens awaiting a decision."
+msgstr "ਨਾਗਰਿਕਾਂ ਵੱਲੋਂ ਜਮ੍ਹਾਂ ਕੀਤੀਆਂ ਅਰਜ਼ੀਆਂ ਫ਼ੈਸਲੇ ਦੀ ਉਡੀਕ ਵਿੱਚ ਹਨ।"
+
+#: .\enrolment\templates\enrolment\review_queue.html:15
+msgid "Pending ("
+msgstr "ਬਕਾਇਆ ("
+
+#: .\enrolment\templates\enrolment\review_queue.html:20
+msgid "Approved ("
+msgstr "ਮਨਜ਼ੂਰ ("
+
+#: .\enrolment\templates\enrolment\review_queue.html:25
+msgid "Rejected ("
+msgstr "ਰੱਦ ("
+
+#: .\enrolment\templates\enrolment\review_queue.html:36
+msgid "Applied On"
+msgstr "ਅਰਜ਼ੀ ਦੀ ਮਿਤੀ"
+
+#: .\enrolment\templates\enrolment\review_queue.html:37
+msgid "Reviewed By"
+msgstr "ਸਮੀਖਿਆਕਾਰ"
+
+#: .\enrolment\templates\enrolment\review_queue.html:38
+msgid "Decision"
+msgstr "ਫ਼ੈਸਲਾ"
+
+#: .\enrolment\templates\enrolment\review_queue.html:56
+#: .\events\templates\events\event_list.html:36
+msgid "Approve"
+msgstr "ਮਨਜ਼ੂਰ ਕਰੋ"
+
+#: .\enrolment\templates\enrolment\review_queue.html:60
+#: .\events\templates\events\event_list.html:39
+msgid "Reject"
+msgstr "ਰੱਦ ਕਰੋ"
+
+#: .\enrolment\templates\enrolment\review_queue.html:66
+msgid "No applications in this state."
+msgstr "ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਕੋਈ ਅਰਜ਼ੀ ਨਹੀਂ ਹੈ।"
+
+#: .\enrolment\views.py:122
+msgid "Your application has been received. A Warden Head will review it soon."
+msgstr "ਤੁਹਾਡੀ ਅਰਜ਼ੀ ਪ੍ਰਾਪਤ ਹੋ ਗਈ ਹੈ। ਵਾਰਡਨ ਮੁਖੀ ਜਲਦੀ ਇਸਦੀ ਸਮੀਖਿਆ ਕਰਨਗੇ।"
+
+#: .\enrolment\views.py:168 .\enrolment\views.py:184
+msgid "That application was already handled by another reviewer."
+msgstr "ਉਸ ਅਰਜ਼ੀ 'ਤੇ ਕਿਸੇ ਹੋਰ ਸਮੀਖਿਆਕਾਰ ਨੇ ਪਹਿਲਾਂ ਹੀ ਕਾਰਵਾਈ ਕੀਤੀ ਹੈ।"
+
+#: .\enrolment\views.py:172
+#, python-format
+msgid ""
+"Approved — volunteer account created with ID %(id)s. The volunteer can now "
+"log in with the password set during enrolment."
+msgstr "ਮਨਜ਼ੂਰ — %(id)s ਆਈ.ਡੀ. ਵਾਲਾ ਵਲੰਟੀਅਰ ਖਾਤਾ ਬਣਾਇਆ ਗਿਆ। ਹੁਣ ਵਲੰਟੀਅਰ ਦਾਖ਼ਲੇ ਸਮੇਂ ਬਣਾਏ ਪਾਸਵਰਡ ਨਾਲ ਲੌਗਇਨ ਕਰ ਸਕਦਾ ਹੈ।"
+
+#: .\enrolment\views.py:182
+msgid "Application rejected."
+msgstr "ਅਰਜ਼ੀ ਰੱਦ ਕੀਤੀ ਗਈ।"
+
+#: .\events\forms.py:23
+msgid "Select event date"
+msgstr "ਸਮਾਗਮ ਦੀ ਮਿਤੀ ਚੁਣੋ"
+
+#: .\events\forms.py:34
+msgid "Title"
+msgstr "ਸਿਰਲੇਖ"
+
+#: .\events\forms.py:35
+msgid "Description"
+msgstr "ਵੇਰਵਾ"
+
+#: .\events\forms.py:36
+msgid "Event date"
+msgstr "ਸਮਾਗਮ ਦੀ ਮਿਤੀ"
+
+#: .\events\forms.py:37
+msgid "Event time"
+msgstr "ਸਮਾਗਮ ਦਾ ਸਮਾਂ"
+
+#: .\events\forms.py:39
+msgid "Total volunteer slots"
+msgstr "ਵਲੰਟੀਅਰਾਂ ਲਈ ਕੁੱਲ ਥਾਵਾਂ"
+
+#: .\events\forms.py:54
+#, python-format
+msgid ""
+"%(filled)s volunteers already confirmed — slots cannot be reduced below "
+"%(filled)s. Move some to reserve first."
+msgstr "%(filled)s ਵਲੰਟੀਅਰਾਂ ਦੀ ਪੁਸ਼ਟੀ ਹੋ ਚੁੱਕੀ ਹੈ — ਥਾਵਾਂ ਦੀ ਗਿਣਤੀ %(filled)s ਤੋਂ ਘੱਟ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ। ਪਹਿਲਾਂ ਕੁਝ ਨੂੰ ਰਾਖਵੀਂ ਸੂਚੀ ਵਿੱਚ ਭੇਜੋ।"
+
+#: .\events\forms.py:66
+msgid "Photo"
+msgstr "ਤਸਵੀਰ"
+
+#: .\events\forms.py:66 .\events\templates\events\event_media.html:21
+msgid "Caption"
+msgstr "ਸਿਰਲੇਖ"
+
+#: .\events\forms.py:69
+msgid "e.g. Rescue drill at the river bank"
+msgstr "ਜਿਵੇਂ ਕਿ ਦਰਿਆ ਕੰਢੇ ਬਚਾਅ ਅਭਿਆਸ"
+
+#: .\events\models.py:18
+msgid "Completed"
+msgstr "ਮੁਕੰਮਲ"
+
+#: .\events\models.py:23
+msgid "When the event takes place."
+msgstr "ਸਮਾਗਮ ਕਦੋਂ ਹੋਵੇਗਾ।"
+
+#: .\events\models.py:27
+msgid "Optional start time for the event."
+msgstr "ਸਮਾਗਮ ਦਾ ਵਿਕਲਪਿਕ ਸ਼ੁਰੂਆਤੀ ਸਮਾਂ।"
+
+#: .\events\services.py:112
+msgid "This event is not open for opt-ins."
+msgstr "ਇਸ ਸਮਾਗਮ ਲਈ ਸ਼ਾਮਲ ਹੋਣ ਦੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਖੁੱਲ੍ਹੀ ਨਹੀਂ ਹੈ।"
+
+#: .\events\services.py:115
+msgid "This event has already happened."
+msgstr "ਇਹ ਸਮਾਗਮ ਪਹਿਲਾਂ ਹੀ ਹੋ ਚੁੱਕਾ ਹੈ।"
+
+#: .\events\services.py:120
+msgid "You have already opted in to this event."
+msgstr "ਤੁਸੀਂ ਇਸ ਸਮਾਗਮ ਲਈ ਪਹਿਲਾਂ ਹੀ ਨਾਮ ਦਰਜ ਕਰਵਾ ਚੁੱਕੇ ਹੋ।"
+
+#: .\events\services.py:122
+msgid "You are already on the reserve list for this event."
+msgstr "ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਸ ਸਮਾਗਮ ਦੀ ਰਾਖਵੀਂ ਸੂਚੀ ਵਿੱਚ ਹੋ।"
+
+#: .\events\templates\events\dashboard.html:4
+msgid "My Dashboard — Volunteer Portal"
+msgstr "ਮੇਰਾ ਡੈਸ਼ਬੋਰਡ — ਵਲੰਟੀਅਰ ਪੋਰਟਲ"
+
+#: .\events\templates\events\dashboard.html:9
+msgid "Volunteer Dashboard"
+msgstr "ਵਲੰਟੀਅਰ ਡੈਸ਼ਬੋਰਡ"
+
+#: .\events\templates\events\dashboard.html:10
+msgid "Your events, participation, and attendance in one place."
+msgstr "ਤੁਹਾਡੇ ਸਮਾਗਮ, ਭਾਗੀਦਾਰੀ ਅਤੇ ਹਾਜ਼ਰੀ ਇੱਕੋ ਥਾਂ।"
+
+#: .\events\templates\events\dashboard.html:13
+msgid "Browse Events"
+msgstr "ਸਮਾਗਮ ਵੇਖੋ"
+
+#: .\events\templates\events\dashboard.html:14 .\templates\base.html:70
+msgid "My Profile"
+msgstr "ਮੇਰੀ ਪ੍ਰੋਫ਼ਾਈਲ"
+
+#: .\events\templates\events\dashboard.html:21
+msgid ""
+"Your profile change request was approved by the Warden. Your updated details "
+"are now active."
+msgstr "ਵਾਰਡਨ ਨੇ ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ ਤਬਦੀਲੀ ਦੀ ਬੇਨਤੀ ਮਨਜ਼ੂਰ ਕਰ ਦਿੱਤੀ ਹੈ। ਤੁਹਾਡੇ ਅੱਪਡੇਟ ਕੀਤੇ ਵੇਰਵੇ ਹੁਣ ਲਾਗੂ ਹਨ।"
+
+#: .\events\templates\events\dashboard.html:23
+msgid "Your profile change request was not approved by the Warden."
+msgstr "ਵਾਰਡਨ ਨੇ ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ ਤਬਦੀਲੀ ਦੀ ਬੇਨਤੀ ਮਨਜ਼ੂਰ ਨਹੀਂ ਕੀਤੀ।"
+
+#: .\events\templates\events\dashboard.html:32
+msgid "My Upcoming Events"
+msgstr "ਮੇਰੇ ਆਉਣ ਵਾਲੇ ਸਮਾਗਮ"
+
+#: .\events\templates\events\dashboard.html:43
+msgid "You have no upcoming event registrations."
+msgstr "ਤੁਸੀਂ ਆਉਣ ਵਾਲੇ ਕਿਸੇ ਸਮਾਗਮ ਲਈ ਨਾਮ ਦਰਜ ਨਹੀਂ ਕਰਵਾਇਆ।"
+
+#: .\events\templates\events\dashboard.html:51
+msgid "Past Events"
+msgstr "ਪਿਛਲੇ ਸਮਾਗਮ"
+
+#: .\events\templates\events\dashboard.html:59
+msgid "No past events yet."
+msgstr "ਹਾਲੇ ਤੱਕ ਕੋਈ ਪਿਛਲਾ ਸਮਾਗਮ ਨਹੀਂ ਹੈ।"
+
+#: .\events\templates\events\dashboard.html:70
+msgid "Open for Opt-in"
+msgstr "ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਲਈ ਖੁੱਲ੍ਹੇ ਸਮਾਗਮ"
+
+#: .\events\templates\events\dashboard.html:71
+msgid "Upcoming events you have not joined yet."
+msgstr "ਆਉਣ ਵਾਲੇ ਸਮਾਗਮ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਤੁਸੀਂ ਹਾਲੇ ਸ਼ਾਮਲ ਨਹੀਂ ਹੋਏ।"
+
+#: .\events\templates\events\dashboard.html:80
+msgid "slots left"
+msgstr "ਥਾਵਾਂ ਬਾਕੀ"
+
+#: .\events\templates\events\dashboard.html:84
+msgid "Join Reserve List"
+msgstr "ਰਾਖਵੀਂ ਸੂਚੀ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ"
+
+#: .\events\templates\events\dashboard.html:84
+#: .\events\templates\events\volunteer_events.html:35
+msgid "Opt In"
+msgstr "ਸ਼ਾਮਲ ਹੋਵੋ"
+
+#: .\events\templates\events\dashboard.html:98
+msgid "Event Media"
+msgstr "ਸਮਾਗਮ ਮੀਡੀਆ"
+
+#: .\events\templates\events\dashboard.html:107
+msgid "No event photos are available yet."
+msgstr "ਹਾਲੇ ਸਮਾਗਮ ਦੀ ਕੋਈ ਤਸਵੀਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+
+#: .\events\templates\events\dashboard.html:116
+msgid "My Attendance Record"
+msgstr "ਮੇਰੀ ਹਾਜ਼ਰੀ ਦਾ ਰਿਕਾਰਡ"
+
+#: .\events\templates\events\dashboard.html:127
+msgid ""
+"No attendance records yet. Your record will appear here after attendance is "
+"updated."
+msgstr "ਹਾਲੇ ਹਾਜ਼ਰੀ ਦਾ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ। ਹਾਜ਼ਰੀ ਅੱਪਡੇਟ ਹੋਣ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡਾ ਰਿਕਾਰਡ ਇੱਥੇ ਦਿਖੇਗਾ।"
+
+#: .\events\templates\events\event_form.html:4
+msgid "New Event"
+msgstr "ਨਵਾਂ ਸਮਾਗਮ"
+
+#: .\events\templates\events\event_form.html:4
+msgid "Edit Event"
+msgstr "ਸਮਾਗਮ ਸੋਧੋ"
+
+#: .\events\templates\events\event_form.html:13
+msgid "Warden portal | Event management"
+msgstr "ਵਾਰਡਨ ਪੋਰਟਲ | ਸਮਾਗਮ ਪ੍ਰਬੰਧਨ"
+
+#: .\events\templates\events\event_form.html:14
+msgid "Create an event"
+msgstr "ਸਮਾਗਮ ਬਣਾਓ"
+
+#: .\events\templates\events\event_form.html:14
+msgid "Edit event"
+msgstr "ਸਮਾਗਮ ਸੋਧੋ"
+
+#: .\events\templates\events\event_form.html:17
+msgid ""
+"Add an event for Civil Defence volunteers. Set the schedule, venue, and "
+"number of available places."
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਵਲੰਟੀਅਰਾਂ ਲਈ ਸਮਾਗਮ ਸ਼ਾਮਲ ਕਰੋ। ਸਮਾਂ-ਸੂਚੀ, ਥਾਂ ਅਤੇ ਉਪਲਬਧ ਥਾਵਾਂ ਦੀ ਗਿਣਤੀ ਨਿਰਧਾਰਤ ਕਰੋ।"
+
+#: .\events\templates\events\event_form.html:19
+msgid "Update the event details, volunteer places, or publication status."
+msgstr "ਸਮਾਗਮ ਦੇ ਵੇਰਵੇ, ਵਲੰਟੀਅਰਾਂ ਦੀਆਂ ਥਾਵਾਂ ਜਾਂ ਪ੍ਰਕਾਸ਼ਨ ਸਥਿਤੀ ਅੱਪਡੇਟ ਕਰੋ।"
+
+#: .\events\templates\events\event_form.html:31
+msgid "Event details"
+msgstr "ਸਮਾਗਮ ਦੇ ਵੇਰਵੇ"
+
+#: .\events\templates\events\event_form.html:32
+msgid "Provide the information volunteers need to take part."
+msgstr "ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਵਲੰਟੀਅਰਾਂ ਨੂੰ ਲੋੜੀਂਦੀ ਜਾਣਕਾਰੀ ਦਿਓ।"
+
+#: .\events\templates\events\event_form.html:41
+msgid "Volunteer arrangements"
+msgstr "ਵਲੰਟੀਅਰ ਪ੍ਰਬੰਧ"
+
+#: .\events\templates\events\event_form.html:42
+msgid "Set the available places and event status."
+msgstr "ਉਪਲਬਧ ਥਾਵਾਂ ਅਤੇ ਸਮਾਗਮ ਦੀ ਸਥਿਤੀ ਨਿਰਧਾਰਤ ਕਰੋ।"
+
+#: .\events\templates\events\event_form.html:57
+msgid "Create event"
+msgstr "ਸਮਾਗਮ ਬਣਾਓ"
+
+#: .\events\templates\events\event_form.html:57
+msgid "Save changes"
+msgstr "ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੋ"
+
+#: .\events\templates\events\event_list.html:4
+msgid "Events — Warden Portal"
+msgstr "ਸਮਾਗਮ — ਵਾਰਡਨ ਪੋਰਟਲ"
+
+#: .\events\templates\events\event_list.html:8 .\templates\base.html:69
+#: .\templates\base.html:78
+msgid "Events"
+msgstr "ਸਮਾਗਮ"
+
+#: .\events\templates\events\event_list.html:9
+msgid "+ New Event"
+msgstr "+ ਨਵਾਂ ਸਮਾਗਮ"
+
+#: .\events\templates\events\event_list.html:14
+msgid "Volunteer Profile Change Requests"
+msgstr "ਵਲੰਟੀਅਰ ਪ੍ਰੋਫ਼ਾਈਲ ਤਬਦੀਲੀ ਦੀਆਂ ਬੇਨਤੀਆਂ"
+
+#: .\events\templates\events\event_list.html:15
+msgid "pending"
+msgstr "ਬਕਾਇਆ"
+
+#: .\events\templates\events\event_list.html:20
+msgid "Requested changes"
+msgstr "ਮੰਗੀਆਂ ਤਬਦੀਲੀਆਂ"
+
+#: .\events\templates\events\event_list.html:20
+msgid "Submitted"
+msgstr "ਜਮ੍ਹਾਂ ਕੀਤਾ"
+
+#: .\events\templates\events\event_list.html:20
+msgid "Review"
+msgstr "ਸਮੀਖਿਆ"
+
+#: .\events\templates\events\event_list.html:27
+msgid "Name:"
+msgstr "ਨਾਮ:"
+
+#: .\events\templates\events\event_list.html:28
+msgid "Email:"
+msgstr "ਈਮੇਲ:"
+
+#: .\events\templates\events\event_list.html:29
+msgid "Phone:"
+msgstr "ਫ਼ੋਨ:"
+
+#: .\events\templates\events\event_list.html:30
+msgid "Address:"
+msgstr "ਪਤਾ:"
+
+#: .\events\templates\events\event_list.html:31
+msgid "Blood group:"
+msgstr "ਖੂਨ ਦਾ ਸਮੂਹ:"
+
+#: .\events\templates\events\event_list.html:44
+msgid "No profile change requests need review."
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਤਬਦੀਲੀ ਦੀ ਕੋਈ ਬੇਨਤੀ ਸਮੀਖਿਆ ਲਈ ਬਕਾਇਆ ਨਹੀਂ ਹੈ।"
+
+#: .\events\templates\events\event_list.html:55
+msgid "Slots"
+msgstr "ਥਾਵਾਂ"
+
+#: .\events\templates\events\event_list.html:55
+msgid "Manage"
+msgstr "ਪ੍ਰਬੰਧਿਤ ਕਰੋ"
+
+#: .\events\templates\events\event_list.html:66
+msgid "Volunteer list"
+msgstr "ਵਲੰਟੀਅਰ ਸੂਚੀ"
+
+#: .\events\templates\events\event_list.html:68
+msgid "Media"
+msgstr "ਮੀਡੀਆ"
+
+#: .\events\templates\events\event_list.html:73
+msgid "No events yet — create the first one."
+msgstr "ਹਾਲੇ ਕੋਈ ਸਮਾਗਮ ਨਹੀਂ — ਪਹਿਲਾ ਬਣਾਓ।"
+
+#: .\events\templates\events\event_media.html:4
+msgid "Media:"
+msgstr "ਮੀਡੀਆ:"
+
+#: .\events\templates\events\event_media.html:7
+msgid "Event Media —"
+msgstr "ਸਮਾਗਮ ਮੀਡੀਆ —"
+
+#: .\events\templates\events\event_media.html:8
+msgid "Photos show on the public landing banner and in volunteers' galleries."
+msgstr "ਤਸਵੀਰਾਂ ਜਨਤਕ ਮੁੱਖ ਪੰਨੇ ਦੇ ਬੈਨਰ ਅਤੇ ਵਲੰਟੀਅਰਾਂ ਦੀਆਂ ਗੈਲਰੀਆਂ ਵਿੱਚ ਦਿਖਾਈ ਦਿੰਦੀਆਂ ਹਨ।"
+
+#: .\events\templates\events\event_media.html:16
+msgid "Photo *"
+msgstr "ਤਸਵੀਰ *"
+
+#: .\events\templates\events\event_media.html:26
+msgid "Upload"
+msgstr "ਅੱਪਲੋਡ ਕਰੋ"
+
+#: .\events\templates\events\event_media.html:41
+msgid "Delete"
+msgstr "ਮਿਟਾਓ"
+
+#: .\events\templates\events\event_media.html:47
+msgid "No photos uploaded for this event yet."
+msgstr "ਇਸ ਸਮਾਗਮ ਲਈ ਹਾਲੇ ਕੋਈ ਤਸਵੀਰ ਅੱਪਲੋਡ ਨਹੀਂ ਕੀਤੀ ਗਈ।"
+
+#: .\events\templates\events\event_media.html:51
+#: .\events\templates\events\event_optins.html:78
+msgid "← Back to Events"
+msgstr "← ਸਮਾਗਮਾਂ ਵੱਲ ਵਾਪਸ ਜਾਓ"
+
+#: .\events\templates\events\event_optins.html:4
+msgid "Volunteer List:"
+msgstr "ਵਲੰਟੀਅਰ ਸੂਚੀ:"
+
+#: .\events\templates\events\event_optins.html:9
+msgid "· Slots filled:"
+msgstr "· ਭਰੀਆਂ ਥਾਵਾਂ:"
+
+#: .\events\templates\events\event_optins.html:15
+msgid "Add volunteer to attendance sheet"
+msgstr "ਹਾਜ਼ਰੀ ਸ਼ੀਟ ਵਿੱਚ ਵਲੰਟੀਅਰ ਸ਼ਾਮਲ ਕਰੋ"
+
+#: .\events\templates\events\event_optins.html:21
+msgid "Choose a volunteer"
+msgstr "ਵਲੰਟੀਅਰ ਚੁਣੋ"
+
+#: .\events\templates\events\event_optins.html:58
+msgid "Confirm"
+msgstr "ਪੁਸ਼ਟੀ ਕਰੋ"
+
+#: .\events\templates\events\event_optins.html:62
+msgid "Mark reserve"
+msgstr "ਰਾਖਵੀਂ ਸੂਚੀ ਵਿੱਚ ਰੱਖੋ"
+
+#: .\events\templates\events\event_optins.html:71
+msgid "No volunteers have opted in yet."
+msgstr "ਹਾਲੇ ਕਿਸੇ ਵਲੰਟੀਅਰ ਨੇ ਸ਼ਾਮਲ ਹੋਣ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕੀਤੀ।"
+
+#: .\events\templates\events\profile.html:4
+msgid "My Profile — Volunteer Portal"
+msgstr "ਮੇਰੀ ਪ੍ਰੋਫ਼ਾਈਲ — ਵਲੰਟੀਅਰ ਪੋਰਟਲ"
+
+#: .\events\templates\events\profile.html:13
+msgid "Identity Card Details"
+msgstr "ਪਛਾਣ ਪੱਤਰ ਦੇ ਵੇਰਵੇ"
+
+#: .\events\templates\events\profile.html:20
+msgid "Blood Group"
+msgstr "ਖੂਨ ਦਾ ਸਮੂਹ"
+
+#: .\events\templates\events\profile.html:26
+msgid ""
+"Details are read-only for now. To correct something, contact your Warden "
+"Head."
+msgstr "ਫਿਲਹਾਲ ਵੇਰਵੇ ਸਿਰਫ਼ ਵੇਖਣ ਲਈ ਹਨ। ਸੋਧ ਲਈ ਆਪਣੇ ਵਾਰਡਨ ਮੁਖੀ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।"
+
+#: .\events\templates\events\volunteer_events.html:4
+msgid "Upcoming Events — Volunteer Portal"
+msgstr "ਆਉਣ ਵਾਲੇ ਸਮਾਗਮ — ਵਲੰਟੀਅਰ ਪੋਰਟਲ"
+
+#: .\events\templates\events\volunteer_events.html:7
+msgid "Upcoming Events"
+msgstr "ਆਉਣ ਵਾਲੇ ਸਮਾਗਮ"
+
+#: .\events\templates\events\volunteer_events.html:8
+msgid ""
+"Opt in to the events you can serve at. When slots are full, you join the "
+"reserve list."
+msgstr "ਜਿਨ੍ਹਾਂ ਸਮਾਗਮਾਂ ਵਿੱਚ ਤੁਸੀਂ ਸੇਵਾ ਕਰ ਸਕਦੇ ਹੋ ਉਨ੍ਹਾਂ ਲਈ ਨਾਮ ਦਰਜ ਕਰੋ। ਥਾਵਾਂ ਭਰਨ 'ਤੇ ਤੁਸੀਂ ਰਾਖਵੀਂ ਸੂਚੀ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋਗੇ।"
+
+#: .\events\templates\events\volunteer_events.html:17
+msgid "left"
+msgstr "ਬਾਕੀ"
+
+#: .\events\templates\events\volunteer_events.html:26
+msgid "✓ Opted In"
+msgstr "✓ ਸ਼ਾਮਲ ਹੋਣ ਦੀ ਪੁਸ਼ਟੀ"
+
+#: .\events\templates\events\volunteer_events.html:28
+msgid "On Reserve List"
+msgstr "ਰਾਖਵੀਂ ਸੂਚੀ ਵਿੱਚ"
+
+#: .\events\templates\events\volunteer_events.html:35
+msgid "Slots Full — Join Reserve"
+msgstr "ਸਾਰੀਆਂ ਥਾਵਾਂ ਭਰ ਗਈਆਂ — ਰਾਖਵੀਂ ਸੂਚੀ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ"
+
+#: .\events\templates\events\volunteer_events.html:44
+msgid "No upcoming events right now — check back soon."
+msgstr "ਇਸ ਵੇਲੇ ਕੋਈ ਆਉਣ ਵਾਲਾ ਸਮਾਗਮ ਨਹੀਂ — ਜਲਦੀ ਦੁਬਾਰਾ ਵੇਖੋ।"
+
+#: .\events\views.py:51
+#, python-format
+msgid "Event '%(title)s' created."
+msgstr "ਸਮਾਗਮ '%(title)s' ਬਣਾਇਆ ਗਿਆ।"
+
+#: .\events\views.py:71
+#, python-format
+msgid "Event '%(title)s' updated."
+msgstr "ਸਮਾਗਮ '%(title)s' ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ।"
+
+#: .\events\views.py:116
+#, python-format
+msgid "Entry updated (%(status)s)."
+msgstr "ਐਂਟਰੀ ਅੱਪਡੇਟ ਕੀਤੀ ਗਈ (%(status)s)।"
+
+#: .\events\views.py:129
+msgid "Please choose a volunteer to add."
+msgstr "ਸ਼ਾਮਲ ਕਰਨ ਲਈ ਵਲੰਟੀਅਰ ਚੁਣੋ।"
+
+#: .\events\views.py:143
+#, python-format
+msgid "Could not add volunteer: %(error)s"
+msgstr "ਵਲੰਟੀਅਰ ਸ਼ਾਮਲ ਨਹੀਂ ਹੋ ਸਕਿਆ: %(error)s"
+
+#: .\events\views.py:157
+#, python-format
+msgid "%(volunteer)s added to the attendance sheet."
+msgstr "%(volunteer)s ਨੂੰ ਹਾਜ਼ਰੀ ਸ਼ੀਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ।"
+
+#: .\events\views.py:205
+msgid "Slots are full — you are on the reserve list."
+msgstr "ਸਾਰੀਆਂ ਥਾਵਾਂ ਭਰ ਗਈਆਂ ਹਨ — ਤੁਸੀਂ ਰਾਖਵੀਂ ਸੂਚੀ ਵਿੱਚ ਹੋ।"
+
+#: .\events\views.py:207
+msgid "You have opted in successfully!"
+msgstr "ਤੁਹਾਡੀ ਭਾਗੀਦਾਰੀ ਸਫਲਤਾਪੂਰਵਕ ਦਰਜ ਹੋ ਗਈ ਹੈ!"
+
+#: .\events\views.py:310
+msgid "Photo uploaded."
+msgstr "ਤਸਵੀਰ ਅੱਪਲੋਡ ਕੀਤੀ ਗਈ।"
+
+#: .\events\views.py:326
+msgid "Photo deleted."
+msgstr "ਤਸਵੀਰ ਮਿਟਾਈ ਗਈ।"
+
+#: .\templates\403.html:4
+msgid "Access Denied — Civil Defence"
+msgstr "ਪਹੁੰਚ ਰੱਦ — ਸਿਵਲ ਡਿਫੈਂਸ"
+
+#: .\templates\403.html:10
+msgid "Access Denied"
+msgstr "ਪਹੁੰਚ ਰੱਦ"
+
+#: .\templates\403.html:12
+msgid ""
+"Your account does not have permission to open this page. If you believe this "
+"is a mistake, contact your Warden Head."
+msgstr "ਤੁਹਾਡੇ ਖਾਤੇ ਨੂੰ ਇਹ ਪੰਨਾ ਖੋਲ੍ਹਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ। ਜੇ ਇਹ ਗਲਤੀ ਲੱਗਦੀ ਹੈ, ਤਾਂ ਆਪਣੇ ਵਾਰਡਨ ਮੁਖੀ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।"
+
+#: .\templates\assistant\widget.html:11
+msgid "Open CDVMS Command Assistant"
+msgstr "CDVMS ਕਮਾਂਡ ਸਹਾਇਕ ਖੋਲ੍ਹੋ"
+
+#: .\templates\assistant\widget.html:11 .\templates\assistant\widget.html:25
+msgid "Command Assistant"
+msgstr "ਕਮਾਂਡ ਸਹਾਇਕ"
+
+#: .\templates\assistant\widget.html:17
+msgid "CDVMS Command Assistant"
+msgstr "CDVMS ਕਮਾਂਡ ਸਹਾਇਕ"
+
+#: .\templates\assistant\widget.html:24
+msgid "CDVMS · OPERATIONS"
+msgstr "CDVMS · ਕਾਰਜ"
+
+#: .\templates\assistant\widget.html:29
+msgid "Minimize assistant"
+msgstr "ਸਹਾਇਕ ਛੋਟਾ ਕਰੋ"
+
+#: .\templates\assistant\widget.html:29
+msgid "Minimize"
+msgstr "ਛੋਟਾ ਕਰੋ"
+
+#: .\templates\assistant\widget.html:30
+msgid "Close assistant"
+msgstr "ਸਹਾਇਕ ਬੰਦ ਕਰੋ"
+
+#: .\templates\assistant\widget.html:30
+msgid "Close"
+msgstr "ਬੰਦ ਕਰੋ"
+
+#: .\templates\assistant\widget.html:32
+msgid "SECURE SESSION"
+msgstr "ਸੁਰੱਖਿਅਤ ਸੈਸ਼ਨ"
+
+#: .\templates\assistant\widget.html:32
+msgid "LANGUAGE"
+msgstr "ਭਾਸ਼ਾ"
+
+#: .\templates\assistant\widget.html:33
+msgid "Voice and reply language"
+msgstr "ਆਵਾਜ਼ ਅਤੇ ਜਵਾਬ ਦੀ ਭਾਸ਼ਾ"
+
+#: .\templates\assistant\widget.html:34
+msgid "EN"
+msgstr "ਅੰਗਰੇਜ਼ੀ"
+
+#: .\templates\assistant\widget.html:44
+msgid "Role-scoped CDVMS intelligence"
+msgstr "ਭੂਮਿਕਾ-ਅਧਾਰਿਤ CDVMS ਸਹਾਇਤਾ"
+
+#: .\templates\assistant\widget.html:46
+msgid "LIVE"
+msgstr "ਲਾਈਵ"
+
+#: .\templates\assistant\widget.html:50
+msgid "OPS ASSISTANT"
+msgstr "ਕਾਰਜ ਸਹਾਇਕ"
+
+#: .\templates\assistant\widget.html:51
+msgid "Good day,"
+msgstr "ਸਤ ਸ੍ਰੀ ਅਕਾਲ,"
+
+#: .\templates\assistant\widget.html:51
+msgid ". Ask about CDVMS operations, or use the microphone to speak."
+msgstr "। CDVMS ਦੇ ਕੰਮਕਾਜ ਬਾਰੇ ਪੁੱਛੋ ਜਾਂ ਬੋਲਣ ਲਈ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਵਰਤੋ।"
+
+#: .\templates\assistant\widget.html:56
+msgid "Pending applications"
+msgstr "ਬਕਾਇਆ ਅਰਜ਼ੀਆਂ"
+
+#: .\templates\assistant\widget.html:58
+msgid "Latest attendance"
+msgstr "ਤਾਜ਼ਾ ਹਾਜ਼ਰੀ"
+
+#: .\templates\assistant\widget.html:61
+msgid "My profile"
+msgstr "ਮੇਰੀ ਪ੍ਰੋਫ਼ਾਈਲ"
+
+#: .\templates\assistant\widget.html:62
+msgid "My attendance"
+msgstr "ਮੇਰੀ ਹਾਜ਼ਰੀ"
+
+#: .\templates\assistant\widget.html:68
+msgid "Start real-time Gemini voice chat"
+msgstr "Gemini ਨਾਲ ਰੀਅਲ-ਟਾਈਮ ਵੌਇਸ ਚੈਟ ਸ਼ੁਰੂ ਕਰੋ"
+
+#: .\templates\assistant\widget.html:70
+msgid "VOICE"
+msgstr "ਆਵਾਜ਼"
+
+#: .\templates\assistant\widget.html:72
+msgid "End Voice Chat"
+msgstr "ਵੌਇਸ ਚੈਟ ਸਮਾਪਤ ਕਰੋ"
+
+#: .\templates\assistant\widget.html:74
+msgid "VOICE INACTIVE"
+msgstr "ਆਵਾਜ਼ ਬੰਦ ਹੈ"
+
+#: .\templates\assistant\widget.html:76
+msgid "SHIFT + ENTER FOR NEW LINE"
+msgstr "ਨਵੀਂ ਲਾਈਨ ਲਈ SHIFT + ENTER ਦਬਾਓ"
+
+#: .\templates\assistant\widget.html:79
+msgid "Ask your operations question…"
+msgstr "ਆਪਣੇ ਕੰਮਕਾਜ ਬਾਰੇ ਸਵਾਲ ਪੁੱਛੋ…"
+
+#: .\templates\assistant\widget.html:79
+msgid "Message to Command Assistant"
+msgstr "ਕਮਾਂਡ ਸਹਾਇਕ ਨੂੰ ਸੁਨੇਹਾ"
+
+#: .\templates\assistant\widget.html:80
+msgid "Send message"
+msgstr "ਸੁਨੇਹਾ ਭੇਜੋ"
+
+#: .\templates\assistant\widget.html:80
+msgid "Send"
+msgstr "ਭੇਜੋ"
+
+#: .\templates\assistant\widget.html:84
+msgid "Operational support · Responses respect your CDVMS access"
+msgstr "ਕਾਰਜ ਸਹਾਇਤਾ · ਜਵਾਬ ਤੁਹਾਡੀ CDVMS ਪਹੁੰਚ ਅਨੁਸਾਰ ਹਨ"
+
+#: .\templates\base.html:10 .\templates\base.html:33 .\templates\base.html:132
+msgid "Civil Defence Volunteer Management System"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਵਲੰਟੀਅਰ ਪ੍ਰਬੰਧਨ ਪ੍ਰਣਾਲੀ"
+
+#: .\templates\base.html:23
+msgid "Government of India · Civil Defence | भारत सरकार · नागरिक सुरक्षा"
+msgstr "ਭਾਰਤ ਸਰਕਾਰ · ਸਿਵਲ ਡਿਫੈਂਸ"
+
+#: .\templates\base.html:31
+msgid "Civil Defence emblem"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਦਾ ਚਿੰਨ੍ਹ"
+
+#: .\templates\base.html:34
+msgid "District Civil Defence Corps · Enrolment & Event Portal"
+msgstr "ਜ਼ਿਲ੍ਹਾ ਸਿਵਲ ਡਿਫੈਂਸ ਕੋਰ · ਦਾਖ਼ਲਾ ਅਤੇ ਸਮਾਗਮ ਪੋਰਟਲ"
+
+#: .\templates\base.html:64
+msgid "Home"
+msgstr "ਮੁੱਖ ਪੰਨਾ"
+
+#: .\templates\base.html:65
+msgid "About"
+msgstr "ਜਾਣ-ਪਛਾਣ"
+
+#: .\templates\base.html:66
+msgid "Enrolment"
+msgstr "ਦਾਖ਼ਲਾ"
+
+#: .\templates\base.html:68
+msgid "My Dashboard"
+msgstr "ਮੇਰਾ ਡੈਸ਼ਬੋਰਡ"
+
+#: .\templates\base.html:77
+msgid "Review Enrolments"
+msgstr "ਦਾਖ਼ਲਿਆਂ ਦੀ ਸਮੀਖਿਆ"
+
+#: .\templates\base.html:82
+msgid "Dashboard"
+msgstr "ਡੈਸ਼ਬੋਰਡ"
+
+#: .\templates\base.html:85
+msgid "Hello"
+msgstr "ਸਤ ਸ੍ਰੀ ਅਕਾਲ"
+
+#: .\templates\base.html:90
+msgid "Logout"
+msgstr "ਲੌਗ ਆਉਟ"
+
+#: .\templates\base.html:94
+msgid "Login"
+msgstr "ਲੌਗਇਨ"
+
+#: .\templates\base.html:100 .\templates\base.html:101
+msgid "Choose language"
+msgstr "ਭਾਸ਼ਾ ਚੁਣੋ"
+
+#: .\templates\base.html:102
+msgid "English"
+msgstr "ਅੰਗਰੇਜ਼ੀ"
+
+#: .\templates\base.html:106
+msgid "Apply"
+msgstr "ਲਾਗੂ ਕਰੋ"
+
+#: .\templates\base.html:134
+msgid ""
+"A district-level portal for volunteer enrolment, event participation and "
+"attendance under the Civil Defence scheme."
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਯੋਜਨਾ ਅਧੀਨ ਵਲੰਟੀਅਰ ਦਾਖ਼ਲੇ, ਸਮਾਗਮਾਂ ਵਿੱਚ ਭਾਗੀਦਾਰੀ ਅਤੇ ਹਾਜ਼ਰੀ ਲਈ ਜ਼ਿਲ੍ਹਾ ਪੱਧਰੀ ਪੋਰਟਲ।"
+
+#: .\templates\base.html:139
+msgid "Terms & Conditions"
+msgstr "ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ"
+
+#: .\templates\base.html:140
+msgid "Accessibility Statement"
+msgstr "ਪਹੁੰਚਯੋਗਤਾ ਬਿਆਨ"
+
+#: .\templates\base.html:141
+msgid "Sitemap"
+msgstr "ਸਾਈਟਮੈਪ"
+
+#: .\templates\base.html:143
+msgid "District Civil Defence Corps. All rights reserved."
+msgstr "ਜ਼ਿਲ੍ਹਾ ਸਿਵਲ ਡਿਫੈਂਸ ਕੋਰ। ਸਾਰੇ ਅਧਿਕਾਰ ਰਾਖਵੇਂ ਹਨ।"
+
+#: .\templates\registration\login.html:4
+msgid "Login — Civil Defence"
+msgstr "ਲੌਗਇਨ — ਸਿਵਲ ਡਿਫੈਂਸ"
+
+#: .\templates\registration\login.html:10
+msgid "Portal Login"
+msgstr "ਪੋਰਟਲ ਲੌਗਇਨ"
+
+#: .\templates\registration\login.html:14
+msgid "Invalid username or password."
+msgstr "ਵਰਤੋਂਕਾਰ ਨਾਮ ਜਾਂ ਪਾਸਵਰਡ ਗਲਤ ਹੈ।"
+
+#: .\templates\registration\login.html:24
+msgid "Password"
+msgstr "ਪਾਸਵਰਡ"
+
+#: .\templates\registration\login.html:27
+msgid "Log in"
+msgstr "ਲੌਗਇਨ ਕਰੋ"
+
+#: .\templates\registration\password_reset_complete.html:4
+msgid "Password Set — Civil Defence"
+msgstr "ਪਾਸਵਰਡ ਸੈੱਟ — ਸਿਵਲ ਡਿਫੈਂਸ"
+
+#: .\templates\registration\password_reset_complete.html:9
+msgid "Password Set Successfully ✓"
+msgstr "ਪਾਸਵਰਡ ਸਫਲਤਾਪੂਰਵਕ ਸੈੱਟ ਹੋ ਗਿਆ ✓"
+
+#: .\templates\registration\password_reset_complete.html:10
+msgid "Your account is ready. You can now log in to the volunteer portal."
+msgstr "ਤੁਹਾਡਾ ਖਾਤਾ ਤਿਆਰ ਹੈ। ਹੁਣ ਵਲੰਟੀਅਰ ਪੋਰਟਲ ਵਿੱਚ ਲੌਗਇਨ ਕਰ ਸਕਦੇ ਹੋ।"
+
+#: .\templates\registration\password_reset_complete.html:11
+msgid "Go to Login"
+msgstr "ਲੌਗਇਨ ਵੱਲ ਜਾਓ"
+
+#: .\templates\registration\password_reset_confirm.html:4
+msgid "Set Your Password — Civil Defence"
+msgstr "ਆਪਣਾ ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ — ਸਿਵਲ ਡਿਫੈਂਸ"
+
+#: .\templates\registration\password_reset_confirm.html:10
+msgid "Choose Your Password"
+msgstr "ਆਪਣਾ ਪਾਸਵਰਡ ਚੁਣੋ"
+
+#: .\templates\registration\password_reset_confirm.html:13
+msgid ""
+"Welcome to the Civil Defence Corps! Please choose a password for your "
+"account."
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਕੋਰ ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ! ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੇ ਖਾਤੇ ਲਈ ਪਾਸਵਰਡ ਚੁਣੋ।"
+
+#: .\templates\registration\password_reset_confirm.html:23
+msgid "Set Password"
+msgstr "ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ"
+
+#: .\templates\registration\password_reset_confirm.html:27
+msgid "This password link is invalid or has already been used."
+msgstr "ਇਹ ਪਾਸਵਰਡ ਲਿੰਕ ਗਲਤ ਹੈ ਜਾਂ ਪਹਿਲਾਂ ਹੀ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ।"
+
+msgid "Civil Defence Guide"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਮਾਰਗਦਰਸ਼ਕ"
+
+msgid "You"
+msgstr "ਤੁਸੀਂ"
+
+msgid "Searching approved government sources…"
+msgstr "ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਸਰਕਾਰੀ ਸਰੋਤਾਂ ਵਿੱਚ ਖੋਜ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ…"
+
+msgid "Official sources"
+msgstr "ਅਧਿਕਾਰਤ ਸਰੋਤ"
+
+msgid "The chat service could not be reached. Please try again."
+msgstr "ਚੈਟ ਸੇਵਾ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+msgid "The assistant did not return an answer. Please try again."
+msgstr "ਸਹਾਇਕ ਨੇ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+msgid "Enter a question before sending."
+msgstr "ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਕੋਈ ਸਵਾਲ ਲਿਖੋ।"
+
+msgid "Open public Civil Defence chatbot"
+msgstr "ਜਨਤਕ ਸਿਵਲ ਡਿਫੈਂਸ ਚੈਟਬੋਟ ਖੋਲ੍ਹੋ"
+
+msgid "PUBLIC INFORMATION"
+msgstr "ਜਨਤਕ ਜਾਣਕਾਰੀ"
+
+msgid "OFFICIAL SOURCES"
+msgstr "ਅਧਿਕਾਰਤ ਸਰੋਤ"
+
+msgid "Civil Defence and disaster preparedness"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਅਤੇ ਆਫ਼ਤ ਦੀ ਤਿਆਰੀ"
+
+msgid "GOVERNMENT"
+msgstr "ਸਰਕਾਰ"
+
+msgid "Ask about Civil Defence or disaster preparedness. Answers are based on approved government sources and include source links."
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਜਾਂ ਆਫ਼ਤ ਦੀ ਤਿਆਰੀ ਬਾਰੇ ਪੁੱਛੋ। ਜਵਾਬ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਸਰਕਾਰੀ ਸਰੋਤਾਂ 'ਤੇ ਆਧਾਰਿਤ ਹਨ ਅਤੇ ਸਰੋਤਾਂ ਦੇ ਲਿੰਕ ਦਿੰਦੇ ਹਨ।"
+
+msgid "Ask a Civil Defence question…"
+msgstr "ਸਿਵਲ ਡਿਫੈਂਸ ਬਾਰੇ ਸਵਾਲ ਪੁੱਛੋ…"
+
+msgid "Question for the public Civil Defence assistant"
+msgstr "ਜਨਤਕ ਸਿਵਲ ਡਿਫੈਂਸ ਸਹਾਇਕ ਲਈ ਸਵਾਲ"
+
+msgid "Send question"
+msgstr "ਸਵਾਲ ਭੇਜੋ"
+
+msgid "Public information only · Do not share personal or emergency details"
+msgstr "ਸਿਰਫ਼ ਜਨਤਕ ਜਾਣਕਾਰੀ · ਨਿੱਜੀ ਜਾਂ ਐਮਰਜੈਂਸੀ ਵੇਰਵੇ ਸਾਂਝੇ ਨਾ ਕਰੋ"
+
+msgid "The public chatbot is unavailable until its shared rate-limit cache is configured."
+msgstr "ਸਾਂਝੀ ਬੇਨਤੀ-ਸੀਮਾ ਕੈਸ਼ ਸੈੱਟ ਹੋਣ ਤੱਕ ਜਨਤਕ ਚੈਟਬੋਟ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+
+msgid "Please wait a moment before asking another question."
+msgstr "ਅਗਲਾ ਸਵਾਲ ਪੁੱਛਣ ਤੋਂ ਪਹਿਲਾਂ ਕਿਰਪਾ ਕਰਕੇ ਥੋੜ੍ਹਾ ਇੰਤਜ਼ਾਰ ਕਰੋ।"
+
+msgid "The public chatbot is temporarily unavailable. Please try again later."
+msgstr "ਜਨਤਕ ਚੈਟਬੋਟ ਇਸ ਵੇਲੇ ਅਸਥਾਈ ਤੌਰ 'ਤੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+msgid "The chat request must use JSON."
+msgstr "ਚੈਟ ਬੇਨਤੀ JSON ਰੂਪ ਵਿੱਚ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।"
+
+msgid "The chat request is too large."
+msgstr "ਚੈਟ ਬੇਨਤੀ ਬਹੁਤ ਵੱਡੀ ਹੈ।"
+
+msgid "Enter a question of 1 to 2,000 characters in valid JSON."
+msgstr "ਵੈਧ JSON ਵਿੱਚ 1 ਤੋਂ 2,000 ਅੱਖਰਾਂ ਦਾ ਸਵਾਲ ਲਿਖੋ।"
+
+msgid "The public knowledge service is temporarily unavailable. Please try again later."
+msgstr "ਜਨਤਕ ਜਾਣਕਾਰੀ ਸੇਵਾ ਇਸ ਵੇਲੇ ਅਸਥਾਈ ਤੌਰ 'ਤੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+msgid "I couldn't find reliable information about that in the approved Civil Defence sources. Try a Civil Defence topic or use the official links below."
+msgstr "ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਸਿਵਲ ਡਿਫੈਂਸ ਸਰੋਤਾਂ ਵਿੱਚ ਇਸ ਬਾਰੇ ਭਰੋਸੇਯੋਗ ਜਾਣਕਾਰੀ ਨਹੀਂ ਮਿਲੀ। ਸਿਵਲ ਡਿਫੈਂਸ ਨਾਲ ਸਬੰਧਤ ਕੋਈ ਹੋਰ ਵਿਸ਼ਾ ਪੁੱਛੋ ਜਾਂ ਹੇਠਾਂ ਦਿੱਤੇ ਅਧਿਕਾਰਤ ਲਿੰਕ ਵਰਤੋ।"
+
+msgid "LISTENING"
+msgstr "ਸੁਣ ਰਿਹਾ ਹੈ"
+
+msgid "Voice input and spoken replies are not available in this browser."
+msgstr "ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਆਵਾਜ਼ ਰਾਹੀਂ ਸਵਾਲ ਪੁੱਛਣਾ ਅਤੇ ਜਵਾਬ ਸੁਣਨਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+
+msgid "Microphone access was denied. Allow it in your browser settings and try again."
+msgstr "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਮਿਲੀ। ਬ੍ਰਾਊਜ਼ਰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਜਾਜ਼ਤ ਦਿਓ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+msgid "No speech was detected. Please try again."
+msgstr "ਕੋਈ ਆਵਾਜ਼ ਪਛਾਣੀ ਨਹੀਂ ਗਈ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+msgid "Voice input failed. Please try again."
+msgstr "ਆਵਾਜ਼ ਰਾਹੀਂ ਸਵਾਲ ਦਰਜ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+msgid "Start voice input"
+msgstr "ਆਵਾਜ਼ ਰਾਹੀਂ ਸਵਾਲ ਪੁੱਛਣਾ ਸ਼ੁਰੂ ਕਰੋ"
+
+msgid "Stop voice input"
+msgstr "ਆਵਾਜ਼ ਸੁਣਨੀ ਬੰਦ ਕਰੋ"
+
+msgid "Review your transcription, then send your question."
+msgstr "ਪਛਾਣੇ ਗਏ ਸਵਾਲ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਫਿਰ ਭੇਜੋ।"
+
+msgid "Voice transcription is handled by your browser and may use its speech service. Microphone permission is required."
+msgstr "ਆਵਾਜ਼ ਦੀ ਪਛਾਣ ਤੁਹਾਡਾ ਬ੍ਰਾਊਜ਼ਰ ਕਰਦਾ ਹੈ ਅਤੇ ਇਸ ਲਈ ਉਸਦੀ ਬੋਲੀ ਸੇਵਾ ਵਰਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਲੋੜੀਂਦੀ ਹੈ।"
+
+msgid "Enter a question of 1 to 2,000 characters in valid JSON and, if selecting a language, choose English, Hindi, or Punjabi."
+msgstr "ਵੈਧ JSON ਵਿੱਚ 1 ਤੋਂ 2,000 ਅੱਖਰਾਂ ਦਾ ਸਵਾਲ ਲਿਖੋ ਅਤੇ ਭਾਸ਼ਾ ਚੁਣਦੇ ਸਮੇਂ ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ ਜਾਂ ਪੰਜਾਬੀ ਚੁਣੋ।"

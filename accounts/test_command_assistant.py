@@ -680,11 +680,13 @@ class CommandAssistantApiTests(TestCase):
     def test_authenticated_pages_include_the_assistant_but_public_pages_do_not(self):
         response = self.client.get(reverse("events:dashboard"), follow=True)
         self.assertNotContains(response, 'id="cdvms-assistant"')
+        self.assertContains(response, 'id="cdvms-public-assistant"')
 
         self.client.force_login(self.volunteer)
         response = self.client.get(reverse("events:dashboard"))
 
         self.assertContains(response, 'id="cdvms-assistant"')
+        self.assertNotContains(response, 'id="cdvms-public-assistant"')
         self.assertContains(response, "command-assistant.js")
 
 

@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Civil Defence News & Updates" %}{% endblock %}
+{% block main_container_class %}container-fluid news-dashboard-container{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/news-dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="news-dashboard" aria-labelledby="news-heading">
+  <div class="news-hero">
+    <div>
+      <p class="news-eyebrow">{% trans "OFFICIAL INFORMATION BOARD" %}</p>
+      <h2 id="news-heading">{% trans "Civil Defence News & Updates" %}</h2>
+      <p>{% trans "Government announcements, disaster management updates, training programmes and public notices from official sources." %}</p>
+    </div>
+    <div class="news-refresh" aria-live="polite">
+      <span class="news-live-dot" aria-hidden="true"></span>
+      {% if last_refreshed %}
+        {% trans "Feed last refreshed" %}: <time datetime="{{ last_refreshed|date:'c' }}">{{ last_refreshed|date:"d M Y, H:i" }}</time>
+      {% else %}
+        {% trans "Waiting for the first official feed refresh" %}
+      {% endif %}
+      <span class="news-refresh-note">{% trans "Page refreshes every hour" %}</span>
+    </div>
+  </div>
+
+  <div class="news-layout">
+    <div class="news-board">
+      <form method="get" class="news-filters" role="search" aria-label="{% trans 'Filter Civil Defence news' %}">
+        <label class="news-search">
+          <span class="visually-hidden">{% trans "Search news" %}</span>
+          <input type="search" name="q" value="{{ query }}" placeholder="{% trans 'Search announcements, topics or sources' %}" maxlength="100">
+        </label>
+        <label>
+          <span class="visually-hidden">{% trans "Filter by category" %}</span>
+          <select name="category" class="form-select">
+            <option value="">{% trans "All categories" %}</option>
+            {% for value, label in categories %}
+              <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          <span class="visually-hidden">{% trans "Sort news" %}</span>
+          <select name="sort" class="form-select">
+            <option value="latest" {% if selected_sort == "latest" %}selected{% endif %}>{% trans "Latest first" %}</option>
+            <option value="oldest" {% if selected_sort == "oldest" %}selected{% endif %}>{% trans "Oldest first" %}</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="submit">{% trans "Apply filters" %}</button>
+      </form>
+
+      <div class="news-feed-heading">
+        <h3>{% trans "Latest updates" %}</h3>
+        <span>{{ page_obj.paginator.count }} {% trans "updates" %}</span>
+      </div>
+
+      {% if page_obj.object_list %}
+        <div class="news-cards" id="news-cards">
+          {% for item in page_obj %}
+            <article class="news-card" data-news-item="{{ item.pk }}">
+              <div class="news-card-topline">
+                <span class="news-category news-category-{{ item.category }}">{{ item.get_category_display }}</span>
+                <time datetime="{{ item.published_at|date:'c' }}">{{ item.published_at|date:"d M Y, H:i" }}</time>
+              </div>
+              <h4>{{ item.title }}</h4>
+              {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+              <div class="news-card-footer">
+                <span class="news-source">{{ item.source_name }}</span>
+                <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+                  {% trans "Read original notice" %}<span class="visually-hidden"> — {{ item.source_name }}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+        {% if page_obj.has_other_pages %}
+          <nav class="news-pagination" aria-label="{% trans 'News pages' %}">
+            {% if page_obj.has_previous %}
+              <a href="?q={{ query|urlencode }}&category={{ selected_category|urlencode }}&sort={{ selected_sort }}&page={{ page_obj.previous_page_number }}">{% trans "Previous" %}</a>
+            {% endif %}
+            <span>{% trans "Page" %} {{ page_obj.number }} {% trans "of" %} {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+              <a href="?q={{ query|urlencode }}&category={{ selected_category|urlencode }}&sort={{ selected_sort }}&page={{ page_obj.next_page_number }}">{% trans "Next" %}</a>
+            {% endif %}
+          </nav>
+        {% endif %}
+      {% else %}
+        <div class="news-empty">
+          <h4>{% trans "No updates to show yet" %}</h4>
+          <p>{% trans "Official feeds may be temporarily unavailable, or no updates match your filters. Please check back soon or visit the official source pages." %}</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <aside class="news-sidebar">
+      <section class="news-assistant" id="news-assistant"
+        data-assistant-url="{% url 'news:assistant' %}"
+        data-question-required="{% trans 'Enter a question about the displayed updates.' %}"
+        data-network-error="{% trans 'The news assistant is unavailable right now. Please try again later.' %}">
+        <div class="news-assistant-header">
+          <span class="news-assistant-icon" aria-hidden="true">✦</span>
+          <div>
+            <p class="news-eyebrow">{% trans "GEMINI AI" %}</p>
+            <h3>{% trans "News Assistant" %}</h3>
+          </div>
+        </div>
+        <p class="news-assistant-intro">{% trans "Ask about an announcement, summarize this page, or get a daily or weekly digest. Answers use only the official updates shown here." %}</p>
+        <div class="news-quick-actions" aria-label="{% trans 'News summary actions' %}">
+          <button type="button" data-news-mode="summarize">{% trans "Summarize displayed" %}</button>
+          <button type="button" data-news-mode="important">{% trans "Highlight important" %}</button>
+          <button type="button" data-news-mode="daily">{% trans "Daily summary" %}</button>
+          <button type="button" data-news-mode="weekly">{% trans "Weekly summary" %}</button>
+        </div>
+        <form class="news-question-form">
+          <label for="news-question">{% trans "Ask about these updates" %}</label>
+          <textarea id="news-question" name="question" rows="3" maxlength="800" placeholder="{% trans 'What does this announcement say?' %}"></textarea>
+          <button class="btn btn-primary" type="submit">{% trans "Ask assistant" %}</button>
+        </form>
+        <div class="news-assistant-status" role="status" aria-live="polite"></div>
+        <div class="news-assistant-answer" aria-live="polite"></div>
+        <p class="news-assistant-disclaimer">{% trans "AI summaries may omit details. Follow the original official notice, linked with its publication date, for authoritative information." %}</p>
+      </section>
+
+      <section class="news-official-links" aria-labelledby="official-links-heading">
+        <h3 id="official-links-heading">{% trans "Official source pages" %}</h3>
+        <ul>
+          {% for source in official_sources %}
+            <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.name }} <span aria-hidden="true">↗</span></a></li>
+          {% endfor %}
+        </ul>
+      </section>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="{% static 'js/news-dashboard.js' %}" defer></script>
+{% endblock %}

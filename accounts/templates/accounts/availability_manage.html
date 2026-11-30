@@ -1,12 +1,13 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Availability — {{ profile.user.get_full_name|default:profile.user.username }}{% endblock %}
+{% block title %}{% trans "Availability —" %} {{ profile.user.get_full_name|default:profile.user.username }}{% endblock %}
 
 {% block content %}
   <div class="mb-4">
-    <p class="small text-uppercase text-muted mb-1">Volunteer Availability</p>
+    <p class="small text-uppercase text-muted mb-1">{% trans "Volunteer Availability" %}</p>
     <h2 class="text-gov-maroon mb-1">{{ profile.user.get_full_name|default:profile.user.username }}</h2>
-    <p class="text-muted mb-0">Add date-specific available or unavailable time ranges.</p>
+    <p class="text-muted mb-0">{% trans "Add date-specific available or unavailable time ranges." %}</p>
   </div>
 
   <div class="row g-4">
@@ -14,21 +15,21 @@
       <form method="post" class="card">
         {% csrf_token %}
         <div class="card-body">
-          <h3 class="h5 text-gov-navy">{% if editing_record %}Edit period{% else %}Add period{% endif %}</h3>
+          <h3 class="h5 text-gov-navy">{% if editing_record %}{% trans "Edit period" %}{% else %}{% trans "Add period" %}{% endif %}</h3>
           {% for field in form %}<div class="mb-3"><label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>{% endfor %}
           {% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
-          <button type="submit" class="btn btn-gov-primary">Save Availability</button>
-          {% if editing_record %}<a href="{% url 'accounts:availability_manage' profile.pk %}" class="btn btn-gov-outline">Cancel</a>{% endif %}
+          <button type="submit" class="btn btn-gov-primary">{% trans "Save Availability" %}</button>
+          {% if editing_record %}<a href="{% url 'accounts:availability_manage' profile.pk %}" class="btn btn-gov-outline">{% trans "Cancel" %}</a>{% endif %}
         </div>
       </form>
     </div>
     <div class="col-lg-7">
       <div class="card">
-        <h3 class="card-header card-header-gov h6 mb-0">Recorded Availability</h3>
-        <div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead class="table-light"><tr><th>Date</th><th>Time</th><th>Status</th><th class="text-end">Actions</th></tr></thead><tbody>
+        <h3 class="card-header card-header-gov h6 mb-0">{% trans "Recorded Availability" %}</h3>
+        <div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead class="table-light"><tr><th>{% trans "Date" %}</th><th>{% trans "Time" %}</th><th>{% trans "Status" %}</th><th class="text-end">{% trans "Actions" %}</th></tr></thead><tbody>
           {% for record in records %}
-            <tr><td>{{ record.date|date:"D, d M Y" }}</td><td>{{ record.start_time|time:"H:i" }}–{{ record.end_time|time:"H:i" }}</td><td>{% if record.is_available %}Available{% else %}Unavailable{% endif %}</td><td class="text-end"><a class="btn btn-sm btn-gov-outline" href="{% url 'accounts:availability_edit' record.pk %}">Edit</a> <form method="post" action="{% url 'accounts:availability_delete' record.pk %}" class="d-inline">{% csrf_token %}<button type="submit" class="btn btn-sm btn-outline-danger">Remove</button></form></td></tr>
-          {% empty %}<tr><td colspan="4" class="text-center text-muted py-3">No availability records yet.</td></tr>{% endfor %}
+            <tr><td>{{ record.date|date:"D, d M Y" }}</td><td>{{ record.start_time|time:"H:i" }}–{{ record.end_time|time:"H:i" }}</td><td>{% if record.is_available %}{% trans "Available" %}{% else %}{% trans "Unavailable" %}{% endif %}</td><td class="text-end"><a class="btn btn-sm btn-gov-outline" href="{% url 'accounts:availability_edit' record.pk %}">{% trans "Edit" %}</a> <form method="post" action="{% url 'accounts:availability_delete' record.pk %}" class="d-inline">{% csrf_token %}<button type="submit" class="btn btn-sm btn-outline-danger">{% trans "Remove" %}</button></form></td></tr>
+          {% empty %}<tr><td colspan="4" class="text-center text-muted py-3">{% trans "No availability records yet." %}</td></tr>{% endfor %}
         </tbody></table></div>
       </div>
     </div>

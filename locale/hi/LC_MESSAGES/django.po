@@ -1,0 +1,2325 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 19:30+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\accounts\forms.py:15
+msgid "First name"
+msgstr "पहला नाम"
+
+#: .\accounts\forms.py:16
+msgid "Last name"
+msgstr "उपनाम"
+
+#: .\accounts\forms.py:17
+#: .\accounts\templates\accounts\volunteer_detail.html:27
+#: .\enrolment\templates\enrolment\review_queue.html:36
+#: .\events\templates\events\profile.html:17
+msgid "Email"
+msgstr "ईमेल"
+
+#: .\accounts\forms.py:18
+msgid "Email address"
+msgstr "ईमेल पता"
+
+#: .\accounts\forms.py:19
+#: .\accounts\templates\accounts\volunteer_detail.html:28
+#: .\enrolment\templates\enrolment\review_queue.html:36
+#: .\events\templates\events\event_optins.html:42
+#: .\events\templates\events\profile.html:18
+msgid "Phone"
+msgstr "फ़ोन"
+
+#: .\accounts\forms.py:20
+#: .\accounts\templates\accounts\volunteer_detail.html:29
+#: .\events\templates\events\profile.html:21
+msgid "Address"
+msgstr "पता"
+
+#: .\accounts\forms.py:21
+#: .\accounts\templates\accounts\volunteer_detail.html:30
+msgid "Blood group"
+msgstr "रक्त समूह"
+
+#: .\accounts\forms.py:22
+#: .\accounts\templates\accounts\availability_manage.html:29
+#: .\accounts\templates\accounts\volunteer_list.html:23
+#: .\accounts\templates\accounts\volunteer_list.html:65
+#: .\attendance\templates\attendance\sdm_dashboard.html:90
+#: .\events\forms.py:40 .\events\templates\events\event_list.html:55
+#: .\events\templates\events\event_optins.html:42
+#: .\events\templates\events\profile.html:22
+msgid "Status"
+msgstr "स्थिति"
+
+#: .\accounts\forms.py:23 .\enrolment\templates\enrolment\review_queue.html:36
+#: .\events\templates\events\event_optins.html:42
+#: .\events\templates\events\profile.html:16
+msgid "Name"
+msgstr "नाम"
+
+#: .\accounts\forms.py:24
+msgid "Provider"
+msgstr "प्रदाता"
+
+#: .\accounts\forms.py:25
+msgid "Completed on"
+msgstr "पूरा करने की तारीख"
+
+#: .\accounts\forms.py:26
+msgid "Expires on"
+msgstr "समाप्ति तिथि"
+
+#: .\accounts\forms.py:27
+msgid "Certificate"
+msgstr "प्रमाणपत्र"
+
+#: .\accounts\forms.py:28
+#: .\accounts\templates\accounts\availability_manage.html:29
+#: .\accounts\templates\accounts\my_volunteer_profile.html:88
+#: .\accounts\templates\accounts\volunteer_detail.html:105
+#: .\attendance\templates\attendance\sdm_dashboard.html:85
+msgid "Date"
+msgstr "तारीख"
+
+#: .\accounts\forms.py:29
+msgid "Start time"
+msgstr "आरंभ समय"
+
+#: .\accounts\forms.py:30
+msgid "End time"
+msgstr "समाप्ति समय"
+
+#: .\accounts\forms.py:31
+msgid "Is available"
+msgstr "उपलब्ध हैं"
+
+#: .\accounts\forms.py:32
+#: .\attendance\templates\attendance\event_attendance.html:39
+#: .\attendance\templates\attendance\event_attendance.html:57
+#: .\events\templates\events\event_optins.html:28
+msgid "Notes"
+msgstr "टिप्पणियाँ"
+
+#: .\accounts\forms.py:70
+msgid "Enter a valid Indian mobile number."
+msgstr "मान्य भारतीय मोबाइल नंबर दर्ज करें।"
+
+#: .\accounts\forms.py:78
+msgid "Initial password"
+msgstr "प्रारंभिक पासवर्ड"
+
+#: .\accounts\forms.py:79 .\enrolment\forms.py:35
+msgid "Confirm password"
+msgstr "पासवर्ड की पुष्टि करें"
+
+#: .\accounts\forms.py:103 .\enrolment\forms.py:55
+msgid "The passwords do not match."
+msgstr "पासवर्ड मेल नहीं खाते।"
+
+#: .\accounts\forms.py:123
+msgid "Assigned skills"
+msgstr "निर्धारित कौशल"
+
+#: .\accounts\forms.py:128
+msgid "Add a new skill"
+msgstr "नया कौशल जोड़ें"
+
+#: .\accounts\forms.py:129
+msgid "e.g. Radio Operations"
+msgstr "जैसे, रेडियो संचालन"
+
+#: .\accounts\forms.py:136
+msgid "Skills assigned by staff"
+msgstr "कर्मचारियों द्वारा निर्धारित कौशल"
+
+#: .\accounts\forms.py:137
+msgid "Add and assign a new skill"
+msgstr "नया कौशल जोड़ें और निर्धारित करें"
+
+#: .\accounts\forms.py:153
+msgid "That skill already exists. Select it from the list instead."
+msgstr "यह कौशल पहले से मौजूद है। इसे सूची से चुनें।"
+
+#: .\accounts\forms.py:198
+msgid "Search"
+msgstr "खोजें"
+
+#: .\accounts\forms.py:201
+msgid "All statuses"
+msgstr "सभी स्थितियाँ"
+
+#: .\accounts\forms.py:206
+msgid "All skills"
+msgstr "सभी कौशल"
+
+#: .\accounts\forms.py:208
+msgid "All training"
+msgstr "सभी प्रशिक्षण"
+
+#: .\accounts\forms.py:212
+#: .\accounts\templates\accounts\volunteer_list.html:35
+msgid "Available on"
+msgstr "इस तारीख को उपलब्ध"
+
+#: .\accounts\forms.py:217
+#: .\accounts\templates\accounts\volunteer_list.html:39
+msgid "From"
+msgstr "से"
+
+#: .\accounts\forms.py:222
+#: .\accounts\templates\accounts\volunteer_list.html:43
+msgid "Until"
+msgstr "तक"
+
+#: .\accounts\forms.py:240
+msgid "Choose both availability start and end times."
+msgstr "उपलब्धता का आरंभ और समाप्ति समय, दोनों चुनें।"
+
+#: .\accounts\forms.py:242 .\accounts\models.py:250
+msgid "End time must be later than start time."
+msgstr "समाप्ति समय, आरंभ समय के बाद होना चाहिए।"
+
+#: .\accounts\forms.py:244
+msgid "Choose a date when filtering by time."
+msgstr "समय के आधार पर फ़िल्टर करते समय तारीख चुनें।"
+
+#: .\accounts\models.py:40
+#: .\accounts\templates\accounts\volunteer_list.html:62
+#: .\attendance\templates\attendance\event_attendance.html:26
+#: .\attendance\templates\attendance\event_attendance.html:54
+#: .\events\templates\events\event_list.html:20
+#: .\events\templates\events\event_optins.html:19
+msgid "Volunteer"
+msgstr "स्वयंसेवक"
+
+#: .\accounts\models.py:41
+msgid "Warden Head"
+msgstr "वार्डन प्रमुख"
+
+#: .\accounts\models.py:42
+msgid "SDM / DC"
+msgstr "एसडीएम / डीसी"
+
+#: .\accounts\models.py:43
+msgid "Govt Official"
+msgstr "सरकारी अधिकारी"
+
+#: .\accounts\models.py:50
+msgid "Controls which portal/routes this account can access."
+msgstr "यह निर्धारित करता है कि यह खाता किन पोर्टलों और पृष्ठों तक पहुँच सकता है।"
+
+#: .\accounts\models.py:79
+msgid "Active"
+msgstr "सक्रिय"
+
+#: .\accounts\models.py:80
+msgid "Inactive"
+msgstr "निष्क्रिय"
+
+#: .\accounts\models.py:138 .\enrolment\models.py:18
+msgid "Pending"
+msgstr "लंबित"
+
+#: .\accounts\models.py:139 .\accounts\models.py:264 .\enrolment\models.py:19
+msgid "Approved"
+msgstr "स्वीकृत"
+
+#: .\accounts\models.py:140 .\accounts\models.py:265 .\enrolment\models.py:20
+msgid "Rejected"
+msgstr "अस्वीकृत"
+
+#: .\accounts\models.py:210
+msgid "Expiry date cannot be before completion date."
+msgstr "समाप्ति तिथि, पूर्णता तिथि से पहले नहीं हो सकती।"
+
+#: .\accounts\models.py:218
+msgid "Expired"
+msgstr "समाप्त"
+
+#: .\accounts\models.py:219
+msgid "Valid"
+msgstr "मान्य"
+
+#: .\accounts\models.py:253
+#: .\accounts\templates\accounts\availability_manage.html:31
+#: .\accounts\templates\accounts\my_volunteer_profile.html:81
+#: .\accounts\templates\accounts\volunteer_detail.html:93
+msgid "Available"
+msgstr "उपलब्ध"
+
+#: .\accounts\models.py:253
+#: .\accounts\templates\accounts\availability_manage.html:31
+#: .\accounts\templates\accounts\my_volunteer_profile.html:81
+#: .\accounts\templates\accounts\volunteer_detail.html:93
+msgid "Unavailable"
+msgstr "अनुपलब्ध"
+
+#: .\accounts\models.py:261
+msgid "Created"
+msgstr "बनाया गया"
+
+#: .\accounts\models.py:262
+msgid "Updated"
+msgstr "अपडेट किया गया"
+
+#: .\accounts\models.py:263
+msgid "Deleted"
+msgstr "हटाया गया"
+
+#: .\accounts\models.py:266
+#: .\accounts\templates\accounts\my_volunteer_profile.html:57
+#: .\accounts\templates\accounts\volunteer_detail.html:40
+msgid "Assigned"
+msgstr "निर्धारित"
+
+#: .\accounts\models.py:267 .\events\models.py:72
+msgid "Opted In"
+msgstr "भागीदारी की पुष्टि"
+
+#: .\accounts\models.py:268 .\events\models.py:73
+msgid "Reserve"
+msgstr "प्रतीक्षा सूची"
+
+#: .\accounts\models.py:269 .\events\models.py:19 .\events\models.py:74
+msgid "Cancelled"
+msgstr "रद्द"
+
+#: .\accounts\models.py:270
+msgid "Uploaded"
+msgstr "अपलोड किया गया"
+
+#: .\accounts\models.py:271
+msgid "Marked"
+msgstr "चिह्नित"
+
+#: .\accounts\models.py:281
+msgid "Domain/module affected."
+msgstr "प्रभावित क्षेत्र/मॉड्यूल।"
+
+#: .\accounts\models.py:282
+msgid "Human-readable name of the object."
+msgstr "रिकॉर्ड का पढ़ने योग्य नाम।"
+
+#: .\accounts\templates\accounts\availability_manage.html:4
+msgid "Availability —"
+msgstr "उपलब्धता —"
+
+#: .\accounts\templates\accounts\availability_manage.html:8
+msgid "Volunteer Availability"
+msgstr "स्वयंसेवक की उपलब्धता"
+
+#: .\accounts\templates\accounts\availability_manage.html:10
+msgid "Add date-specific available or unavailable time ranges."
+msgstr "किसी तारीख के लिए उपलब्ध या अनुपलब्ध समय-अवधि जोड़ें।"
+
+#: .\accounts\templates\accounts\availability_manage.html:18
+msgid "Edit period"
+msgstr "अवधि संपादित करें"
+
+#: .\accounts\templates\accounts\availability_manage.html:18
+msgid "Add period"
+msgstr "अवधि जोड़ें"
+
+#: .\accounts\templates\accounts\availability_manage.html:21
+msgid "Save Availability"
+msgstr "उपलब्धता सहेजें"
+
+#: .\accounts\templates\accounts\availability_manage.html:22
+#: .\accounts\templates\accounts\training_form.html:15
+#: .\accounts\templates\accounts\volunteer_form.html:38
+#: .\accounts\templates\accounts\volunteer_skills.html:54
+#: .\accounts\templates\accounts\volunteer_skills.html:56
+#: .\events\templates\events\event_form.html:58
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#: .\accounts\templates\accounts\availability_manage.html:28
+msgid "Recorded Availability"
+msgstr "दर्ज उपलब्धता"
+
+#: .\accounts\templates\accounts\availability_manage.html:29
+msgid "Time"
+msgstr "समय"
+
+#: .\accounts\templates\accounts\availability_manage.html:29
+#: .\attendance\templates\attendance\event_attendance.html:59
+#: .\events\templates\events\event_optins.html:42
+msgid "Actions"
+msgstr "कार्रवाइयाँ"
+
+#: .\accounts\templates\accounts\availability_manage.html:31
+#: .\accounts\templates\accounts\volunteer_detail.html:75
+#: .\events\templates\events\event_list.html:69
+msgid "Edit"
+msgstr "संपादित करें"
+
+#: .\accounts\templates\accounts\availability_manage.html:31
+#: .\accounts\templates\accounts\volunteer_detail.html:77
+#: .\events\templates\events\event_optins.html:66
+msgid "Remove"
+msgstr "हटाएँ"
+
+#: .\accounts\templates\accounts\availability_manage.html:32
+msgid "No availability records yet."
+msgstr "अभी तक उपलब्धता दर्ज नहीं की गई है।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:4
+#: .\events\templates\events\profile.html:9
+msgid "My Volunteer Profile"
+msgstr "मेरी स्वयंसेवक प्रोफ़ाइल"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:8
+#: .\events\templates\events\profile.html:29
+msgid "No volunteer profile is linked to this account."
+msgstr "इस खाते से कोई स्वयंसेवक प्रोफ़ाइल जुड़ी नहीं है।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:12
+#: .\accounts\templates\accounts\volunteer_detail.html:9
+msgid "Volunteer Profile"
+msgstr "स्वयंसेवक प्रोफ़ाइल"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:14
+#: .\accounts\templates\accounts\volunteer_detail.html:11
+msgid "Volunteer ID:"
+msgstr "स्वयंसेवक आईडी:"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:18
+#: .\accounts\templates\accounts\volunteer_detail.html:15
+msgid "Manage Skills"
+msgstr "कौशल प्रबंधित करें"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:19
+#: .\accounts\templates\accounts\volunteer_detail.html:17
+msgid "Manage Availability"
+msgstr "उपलब्धता प्रबंधित करें"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:26
+msgid "Contact & Profile"
+msgstr "संपर्क और प्रोफ़ाइल"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:28
+msgid ""
+"Profile changes need Warden approval. You may submit one request per "
+"calendar month."
+msgstr "प्रोफ़ाइल में बदलाव के लिए वार्डन की मंज़ूरी आवश्यक है। आप हर महीने एक अनुरोध भेज सकते हैं।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:30
+msgid "Your request from"
+msgstr "आपका अनुरोध दिनांक"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:30
+msgid "is waiting for Warden review."
+msgstr "वार्डन की समीक्षा की प्रतीक्षा में है।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:33
+msgid ""
+"Your profile change request has been approved. You can submit another "
+"request next month."
+msgstr "आपका प्रोफ़ाइल बदलाव अनुरोध स्वीकृत हो गया है। आप अगले महीने फिर अनुरोध भेज सकते हैं।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:35
+msgid ""
+"Your profile change request was not approved. You can submit another request "
+"next month."
+msgstr "आपका प्रोफ़ाइल बदलाव अनुरोध स्वीकृत नहीं हुआ। आप अगले महीने फिर अनुरोध भेज सकते हैं।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:46
+msgid "Submit Change Request"
+msgstr "बदलाव अनुरोध भेजें"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:54
+#: .\accounts\templates\accounts\volunteer_detail.html:37
+msgid "Attendance Summary"
+msgstr "उपस्थिति सारांश"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:58
+#: .\accounts\templates\accounts\volunteer_detail.html:41
+msgid "Attended"
+msgstr "उपस्थित"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:59
+#: .\accounts\templates\accounts\volunteer_detail.html:42
+msgid "Missed"
+msgstr "अनुपस्थित"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:60
+#: .\accounts\templates\accounts\my_volunteer_profile.html:88
+#: .\accounts\templates\accounts\volunteer_detail.html:43
+#: .\accounts\templates\accounts\volunteer_detail.html:105
+#: .\accounts\templates\accounts\volunteer_list.html:64
+#: .\events\templates\events\event_list.html:67
+msgid "Attendance"
+msgstr "उपस्थिति"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:65
+msgid "Skills & Training"
+msgstr "कौशल और प्रशिक्षण"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:67
+#: .\accounts\templates\accounts\volunteer_detail.html:56
+msgid "No skills listed."
+msgstr "कोई कौशल सूचीबद्ध नहीं है।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:69
+msgid "· Expires"
+msgstr "· समाप्ति"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:69
+#: .\accounts\templates\accounts\volunteer_detail.html:72
+msgid "Download certificate"
+msgstr "प्रमाणपत्र डाउनलोड करें"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:70
+#: .\accounts\templates\accounts\volunteer_detail.html:82
+msgid "No training records."
+msgstr "प्रशिक्षण का कोई रिकॉर्ड नहीं है।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:79
+#: .\accounts\templates\accounts\volunteer_detail.html:88
+msgid "Availability"
+msgstr "उपलब्धता"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:81
+#: .\accounts\templates\accounts\volunteer_detail.html:95
+msgid "No availability recorded."
+msgstr "उपलब्धता दर्ज नहीं है।"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:87
+#: .\accounts\templates\accounts\volunteer_detail.html:102
+msgid "Deployment History"
+msgstr "तैनाती का इतिहास"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:88
+#: .\accounts\templates\accounts\volunteer_detail.html:105
+#: .\attendance\templates\attendance\sdm_dashboard.html:84
+#: .\events\templates\events\event_list.html:55
+msgid "Event"
+msgstr "कार्यक्रम"
+
+#: .\accounts\templates\accounts\my_volunteer_profile.html:89
+msgid "No deployment records yet."
+msgstr "तैनाती का कोई रिकॉर्ड नहीं है।"
+
+#: .\accounts\templates\accounts\training_form.html:4
+#: .\accounts\templates\accounts\training_form.html:7
+msgid "Add Training"
+msgstr "प्रशिक्षण जोड़ें"
+
+#: .\accounts\templates\accounts\training_form.html:4
+#: .\accounts\templates\accounts\training_form.html:7
+msgid "Edit Training"
+msgstr "प्रशिक्षण संपादित करें"
+
+#: .\accounts\templates\accounts\training_form.html:8
+msgid "For"
+msgstr "के लिए"
+
+#: .\accounts\templates\accounts\training_form.html:8
+msgid ""
+". Certificate uploads accept PDF files up to 10 MB and are stored privately."
+msgstr "। प्रमाणपत्र के लिए 10 MB तक की PDF फ़ाइलें स्वीकार की जाती हैं और उन्हें निजी रूप से संग्रहीत किया जाता है।"
+
+#: .\accounts\templates\accounts\training_form.html:14
+msgid "Save Training"
+msgstr "प्रशिक्षण सहेजें"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:4
+msgid "— Volunteer"
+msgstr "— स्वयंसेवक"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:16
+msgid "Edit Profile"
+msgstr "प्रोफ़ाइल संपादित करें"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:18
+msgid "Back to Volunteers"
+msgstr "स्वयंसेवकों पर वापस जाएँ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:25
+msgid "Contact"
+msgstr "संपर्क"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:31
+#: .\events\templates\events\profile.html:19
+msgid "Batch / Token"
+msgstr "बैच / टोकन"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:31
+#: .\events\templates\events\profile.html:19
+msgid "B"
+msgstr "B"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:31
+#: .\events\templates\events\profile.html:19
+msgid "· T"
+msgstr "· T"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:45
+msgid "Late attendance:"
+msgstr "देरी से उपस्थिति:"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:54
+#: .\accounts\templates\accounts\volunteer_list.html:63
+msgid "Skills"
+msgstr "कौशल"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:63
+#: .\accounts\templates\accounts\volunteer_list.html:31
+msgid "Training"
+msgstr "प्रशिक्षण"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:64
+msgid "Add"
+msgstr "जोड़ें"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:70
+msgid "· Completed"
+msgstr "· पूरा हुआ"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:71
+msgid "Expires"
+msgstr "समाप्ति"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:105
+#: .\attendance\templates\attendance\sdm_dashboard.html:86
+#: .\events\forms.py:38 .\events\templates\events\event_list.html:55
+msgid "Location"
+msgstr "स्थान"
+
+#: .\accounts\templates\accounts\volunteer_detail.html:109
+msgid "No attendance or deployment records yet."
+msgstr "उपस्थिति या तैनाती का कोई रिकॉर्ड नहीं है।"
+
+#: .\accounts\templates\accounts\volunteer_form.html:4
+#: .\accounts\templates\accounts\volunteer_form.html:8
+#: .\accounts\templates\accounts\volunteer_list.html:12
+msgid "Add Volunteer"
+msgstr "स्वयंसेवक जोड़ें"
+
+#: .\accounts\templates\accounts\volunteer_form.html:4
+#: .\accounts\templates\accounts\volunteer_form.html:8
+msgid "Edit Volunteer"
+msgstr "स्वयंसेवक संपादित करें"
+
+#: .\accounts\templates\accounts\volunteer_form.html:9
+msgid "Account contact details are stored on the existing user record."
+msgstr "खाते की संपर्क जानकारी मौजूदा उपयोगकर्ता रिकॉर्ड में संग्रहीत है।"
+
+#: .\accounts\templates\accounts\volunteer_form.html:26
+msgid "Volunteer profile"
+msgstr "स्वयंसेवक प्रोफ़ाइल"
+
+#: .\accounts\templates\accounts\volunteer_form.html:37
+msgid "Create Volunteer"
+msgstr "स्वयंसेवक बनाएँ"
+
+#: .\accounts\templates\accounts\volunteer_form.html:37
+msgid "Save Changes"
+msgstr "बदलाव सहेजें"
+
+#: .\accounts\templates\accounts\volunteer_list.html:4
+#: .\accounts\templates\accounts\volunteer_list.html:9
+#: .\templates\base.html:79
+msgid "Volunteer Management"
+msgstr "स्वयंसेवक प्रबंधन"
+
+#: .\accounts\templates\accounts\volunteer_list.html:10
+msgid "Search volunteer records, skills, training, and availability."
+msgstr "स्वयंसेवक रिकॉर्ड, कौशल, प्रशिक्षण और उपलब्धता खोजें।"
+
+#: .\accounts\templates\accounts\volunteer_list.html:19
+msgid "Search volunteers"
+msgstr "स्वयंसेवक खोजें"
+
+#: .\accounts\templates\accounts\volunteer_list.html:27
+msgid "Skill"
+msgstr "कौशल"
+
+#: .\accounts\templates\accounts\volunteer_list.html:47
+msgid "Search / Filter"
+msgstr "खोजें / फ़िल्टर करें"
+
+#: .\accounts\templates\accounts\volunteer_list.html:48
+#: .\attendance\templates\attendance\audit_log.html:46
+msgid "Clear"
+msgstr "साफ़ करें"
+
+#: .\accounts\templates\accounts\volunteer_list.html:66
+#: .\attendance\templates\attendance\audit_log.html:58
+msgid "Action"
+msgstr "कार्रवाई"
+
+#: .\accounts\templates\accounts\volunteer_list.html:78
+msgid "No skills listed"
+msgstr "कोई कौशल सूचीबद्ध नहीं"
+
+#: .\accounts\templates\accounts\volunteer_list.html:81
+msgid "attended"
+msgstr "उपस्थित"
+
+#: .\accounts\templates\accounts\volunteer_list.html:81
+msgid "No records"
+msgstr "कोई रिकॉर्ड नहीं"
+
+#: .\accounts\templates\accounts\volunteer_list.html:84
+msgid "View"
+msgstr "देखें"
+
+#: .\accounts\templates\accounts\volunteer_list.html:87
+msgid "No volunteers match these filters."
+msgstr "इन फ़िल्टरों से कोई स्वयंसेवक मेल नहीं खाता।"
+
+#: .\accounts\templates\accounts\volunteer_list.html:97
+#: .\attendance\templates\attendance\audit_log.html:87
+#: .\attendance\templates\attendance\audit_log.html:89
+msgid "Previous"
+msgstr "पिछला"
+
+#: .\accounts\templates\accounts\volunteer_list.html:98
+#: .\attendance\templates\attendance\audit_log.html:91
+msgid "Page"
+msgstr "पृष्ठ"
+
+#: .\accounts\templates\accounts\volunteer_list.html:98
+#: .\attendance\templates\attendance\audit_log.html:91
+msgid "of"
+msgstr "का"
+
+#: .\accounts\templates\accounts\volunteer_list.html:99
+#: .\attendance\templates\attendance\audit_log.html:93
+#: .\attendance\templates\attendance\audit_log.html:95
+msgid "Next"
+msgstr "अगला"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:4
+msgid "Manage Skills —"
+msgstr "कौशल प्रबंधित करें —"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:8
+msgid "Volunteer Skills"
+msgstr "स्वयंसेवक के कौशल"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:11
+msgid "Assign skills that the volunteer cannot remove."
+msgstr "ऐसे कौशल निर्धारित करें जिन्हें स्वयंसेवक हटा नहीं सकता।"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:13
+msgid "Manage your skills or add a new catalog skill."
+msgstr "अपने कौशल प्रबंधित करें या सूची में नया कौशल जोड़ें।"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:22
+msgid "Skills assigned by your Warden"
+msgstr "आपके वार्डन द्वारा निर्धारित कौशल"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:28
+msgid "Selected skills are locked and cannot be removed by the volunteer."
+msgstr "चुने गए कौशल लॉक हैं और स्वयंसेवक उन्हें हटा नहीं सकता।"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:35
+msgid "No catalog skills are available yet. Add the first one below."
+msgstr "अभी सूची में कोई कौशल नहीं है। नीचे पहला कौशल जोड़ें।"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:44
+msgid "A new skill will be added to the catalog and locked to this volunteer."
+msgstr "नया कौशल सूची में जुड़कर इस स्वयंसेवक के लिए लॉक हो जाएगा।"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:46
+msgid "A new skill will be added to the shared catalog and assigned to you."
+msgstr "नया कौशल साझा सूची में जोड़कर आपको निर्धारित किया जाएगा।"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:52
+msgid "Save Assignments"
+msgstr "निर्धारण सहेजें"
+
+#: .\accounts\templates\accounts\volunteer_skills.html:52
+msgid "Save Skills"
+msgstr "कौशल सहेजें"
+
+#: .\accounts\views.py:185
+#, python-format
+msgid "Volunteer %(name)s created."
+msgstr "स्वयंसेवक %(name)s बनाया गया।"
+
+#: .\accounts\views.py:257
+#, python-format
+msgid "Volunteer %(name)s updated."
+msgstr "स्वयंसेवक %(name)s अपडेट किया गया।"
+
+#: .\accounts\views.py:319
+#, python-format
+msgid "Skills updated for %(name)s."
+msgstr "%(name)s के कौशल अपडेट किए गए।"
+
+#: .\accounts\views.py:358
+msgid ""
+"You may submit one profile change request per calendar month. A pending "
+"request must be reviewed first."
+msgstr "आप हर कैलेंडर माह में प्रोफ़ाइल बदलाव का एक अनुरोध भेज सकते हैं। लंबित अनुरोध की पहले समीक्षा होनी चाहिए।"
+
+#: .\accounts\views.py:365
+msgid "No profile changes were entered."
+msgstr "प्रोफ़ाइल में कोई बदलाव दर्ज नहीं किया गया।"
+
+#: .\accounts\views.py:405
+msgid "A profile change request has already been submitted for this month."
+msgstr "इस महीने के लिए प्रोफ़ाइल बदलाव का अनुरोध पहले ही भेजा जा चुका है।"
+
+#: .\accounts\views.py:411
+msgid "Your profile change request was sent to your Warden for approval."
+msgstr "आपका प्रोफ़ाइल बदलाव अनुरोध मंज़ूरी के लिए वार्डन को भेज दिया गया है।"
+
+#: .\accounts\views.py:433
+msgid "That review action is not valid."
+msgstr "समीक्षा की यह कार्रवाई मान्य नहीं है।"
+
+#: .\accounts\views.py:444
+msgid "This profile change request has already been reviewed."
+msgstr "इस प्रोफ़ाइल बदलाव अनुरोध की पहले ही समीक्षा हो चुकी है।"
+
+#: .\accounts\views.py:486
+#, python-format
+msgid "Profile changes approved for %(name)s."
+msgstr "%(name)s के प्रोफ़ाइल बदलाव स्वीकृत किए गए।"
+
+#: .\accounts\views.py:491
+#, python-format
+msgid "Profile change request rejected for %(name)s."
+msgstr "%(name)s का प्रोफ़ाइल बदलाव अनुरोध अस्वीकृत किया गया।"
+
+#: .\accounts\views.py:529
+msgid "Availability period added."
+msgstr "उपलब्धता अवधि जोड़ी गई।"
+
+#: .\accounts\views.py:558
+msgid "Availability period updated."
+msgstr "उपलब्धता अवधि अपडेट की गई।"
+
+#: .\accounts\views.py:593
+msgid "Availability period removed."
+msgstr "उपलब्धता अवधि हटाई गई।"
+
+#: .\accounts\views.py:616
+msgid "Training record added."
+msgstr "प्रशिक्षण रिकॉर्ड जोड़ा गया।"
+
+#: .\accounts\views.py:647
+msgid "Training record updated."
+msgstr "प्रशिक्षण रिकॉर्ड अपडेट किया गया।"
+
+#: .\accounts\views.py:677
+msgid "Training record removed."
+msgstr "प्रशिक्षण रिकॉर्ड हटाया गया।"
+
+#: .\attendance\models.py:14
+#: .\attendance\templates\attendance\sdm_dashboard.html:53
+#: .\attendance\templates\attendance\sdm_dashboard.html:87
+msgid "Present"
+msgstr "उपस्थित"
+
+#: .\attendance\models.py:15
+#: .\attendance\templates\attendance\sdm_dashboard.html:61
+#: .\attendance\templates\attendance\sdm_dashboard.html:88
+msgid "Absent"
+msgstr "अनुपस्थित"
+
+#: .\attendance\models.py:16
+#: .\attendance\templates\attendance\sdm_dashboard.html:69
+#: .\attendance\templates\attendance\sdm_dashboard.html:89
+msgid "Late"
+msgstr "देर से"
+
+#: .\attendance\models.py:19
+msgid "Auto Selected"
+msgstr "स्वतः चयनित"
+
+#: .\attendance\models.py:20
+msgid "Manual Added"
+msgstr "मैन्युअल रूप से जोड़ा गया"
+
+#: .\attendance\models.py:41
+msgid "Whether the volunteer was picked automatically or added manually."
+msgstr "स्वयंसेवक स्वतः चुना गया था या मैन्युअल रूप से जोड़ा गया था।"
+
+#: .\attendance\models.py:49
+msgid "Admin or warden who last changed this record."
+msgstr "इस रिकॉर्ड में आख़िरी बदलाव करने वाला व्यवस्थापक या वार्डन।"
+
+#: .\attendance\templates\attendance\audit_log.html:4
+#: .\attendance\templates\attendance\audit_log.html:9 .\templates\base.html:80
+msgid "Activity Log"
+msgstr "गतिविधि लॉग"
+
+#: .\attendance\templates\attendance\audit_log.html:10
+msgid "Recorded actions across enrolment, events, and attendance."
+msgstr "नामांकन, कार्यक्रमों और उपस्थिति में दर्ज कार्रवाइयाँ।"
+
+#: .\attendance\templates\attendance\audit_log.html:18
+msgid "User role"
+msgstr "उपयोगकर्ता की भूमिका"
+
+#: .\attendance\templates\attendance\audit_log.html:20
+msgid "All roles"
+msgstr "सभी भूमिकाएँ"
+
+#: .\attendance\templates\attendance\audit_log.html:27
+#: .\attendance\templates\attendance\audit_log.html:59
+msgid "Module"
+msgstr "मॉड्यूल"
+
+#: .\attendance\templates\attendance\audit_log.html:29
+msgid "All modules"
+msgstr "सभी मॉड्यूल"
+
+#: .\attendance\templates\attendance\audit_log.html:36
+msgid "Object type"
+msgstr "रिकॉर्ड का प्रकार"
+
+#: .\attendance\templates\attendance\audit_log.html:38
+msgid "All object types"
+msgstr "सभी रिकॉर्ड प्रकार"
+
+#: .\attendance\templates\attendance\audit_log.html:45
+msgid "Filter"
+msgstr "फ़िल्टर करें"
+
+#: .\attendance\templates\attendance\audit_log.html:57
+msgid "User"
+msgstr "उपयोगकर्ता"
+
+#: .\attendance\templates\attendance\audit_log.html:60
+msgid "Object"
+msgstr "रिकॉर्ड"
+
+#: .\attendance\templates\attendance\audit_log.html:61
+msgid "Details"
+msgstr "विवरण"
+
+#: .\attendance\templates\attendance\audit_log.html:62
+#: .\events\templates\events\event_list.html:55
+msgid "Date / Time"
+msgstr "तारीख / समय"
+
+#: .\attendance\templates\attendance\audit_log.html:76
+msgid "No activity has been recorded yet."
+msgstr "अभी तक कोई गतिविधि दर्ज नहीं की गई है।"
+
+#: .\attendance\templates\attendance\event_attendance.html:4
+msgid "Attendance:"
+msgstr "उपस्थिति:"
+
+#: .\attendance\templates\attendance\event_attendance.html:4
+#: .\events\templates\events\event_form.html:4
+#: .\events\templates\events\event_media.html:4
+#: .\events\templates\events\event_optins.html:4
+msgid "— Warden Portal"
+msgstr "— वार्डन पोर्टल"
+
+#: .\attendance\templates\attendance\event_attendance.html:15
+msgid "Export Excel"
+msgstr "Excel निर्यात करें"
+
+#: .\attendance\templates\attendance\event_attendance.html:16
+msgid "Back to volunteer list"
+msgstr "स्वयंसेवक सूची पर वापस जाएँ"
+
+#: .\attendance\templates\attendance\event_attendance.html:22
+msgid "Add extra volunteer"
+msgstr "अतिरिक्त स्वयंसेवक जोड़ें"
+
+#: .\attendance\templates\attendance\event_attendance.html:28
+msgid "Select a volunteer"
+msgstr "स्वयंसेवक चुनें"
+
+#: .\attendance\templates\attendance\event_attendance.html:34
+msgid "No additional volunteers available"
+msgstr "कोई अतिरिक्त स्वयंसेवक उपलब्ध नहीं है"
+
+#: .\attendance\templates\attendance\event_attendance.html:43
+#: .\events\templates\events\event_optins.html:32
+msgid "Add volunteer"
+msgstr "स्वयंसेवक जोड़ें"
+
+#: .\attendance\templates\attendance\event_attendance.html:55
+msgid "Selection"
+msgstr "चयन"
+
+#: .\attendance\templates\attendance\event_attendance.html:56
+msgid "Current Status"
+msgstr "वर्तमान स्थिति"
+
+#: .\attendance\templates\attendance\event_attendance.html:58
+msgid "Marked By"
+msgstr "चिह्नित करने वाला"
+
+#: .\attendance\templates\attendance\event_attendance.html:84
+msgid "Not marked yet"
+msgstr "अभी चिह्नित नहीं किया गया"
+
+#: .\attendance\templates\attendance\event_attendance.html:104
+msgid "No attendance records yet for this event."
+msgstr "इस कार्यक्रम के लिए अभी उपस्थिति रिकॉर्ड नहीं हैं।"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:4
+msgid "District Overview"
+msgstr "ज़िला अवलोकन"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:9
+msgid "District overview"
+msgstr "ज़िले का अवलोकन"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:10
+msgid ""
+"Live staffing and attendance snapshot for the district civil defence network."
+msgstr "ज़िला नागरिक सुरक्षा नेटवर्क में कर्मियों और उपस्थिति की ताज़ा स्थिति।"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:18
+#: .\enrolment\templates\enrolment\landing.html:84
+msgid "Active volunteers"
+msgstr "सक्रिय स्वयंसेवक"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:26
+msgid "Total events"
+msgstr "कुल कार्यक्रम"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:34
+#: .\events\models.py:17
+msgid "Scheduled"
+msgstr "निर्धारित"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:42
+msgid "Attendance rows"
+msgstr "उपस्थिति रिकॉर्ड"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:78
+msgid "Recent event attendance"
+msgstr "हाल के कार्यक्रमों की उपस्थिति"
+
+#: .\attendance\templates\attendance\sdm_dashboard.html:110
+msgid "No district event data has been captured yet."
+msgstr "ज़िले के कार्यक्रमों का डेटा अभी दर्ज नहीं किया गया है।"
+
+#: .\attendance\views.py:170
+#, python-format
+msgid "%(volunteer)s added to attendance."
+msgstr "%(volunteer)s को उपस्थिति सूची में जोड़ा गया।"
+
+#: .\attendance\views.py:184
+msgid "Invalid attendance status."
+msgstr "उपस्थिति की स्थिति मान्य नहीं है।"
+
+#: .\attendance\views.py:201
+#, python-format
+msgid "Attendance marked as %(status)s."
+msgstr "उपस्थिति %(status)s के रूप में दर्ज की गई।"
+
+#: .\enrolment\forms.py:26 .\templates\registration\login.html:20
+msgid "Username"
+msgstr "उपयोगकर्ता नाम"
+
+#: .\enrolment\forms.py:27
+msgid "This exact value will be used to log in after approval."
+msgstr "मंज़ूरी के बाद इसी नाम से लॉगिन किया जाएगा।"
+
+#: .\enrolment\forms.py:30
+msgid "Create password"
+msgstr "पासवर्ड बनाएँ"
+
+#: .\enrolment\forms.py:32
+msgid ""
+"Use at least 8 characters. You will use this password to log in after "
+"approval."
+msgstr "कम-से-कम 8 अक्षरों का पासवर्ड रखें। मंज़ूरी के बाद इसी से लॉगिन करेंगे।"
+
+#: .\enrolment\forms.py:70
+msgid "Enter a valid 10-digit Indian mobile number (e.g. 9876543210)."
+msgstr "मान्य 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें (जैसे 9876543210)।"
+
+#: .\enrolment\forms.py:81
+msgid "That username is already in use. Choose another one."
+msgstr "यह उपयोगकर्ता नाम पहले से उपयोग में है। दूसरा नाम चुनें।"
+
+#: .\enrolment\forms.py:87
+msgid "That username already has a pending application. Choose another one."
+msgstr "इस उपयोगकर्ता नाम से पहले ही आवेदन लंबित है। कोई दूसरा नाम चुनें।"
+
+#: .\enrolment\models.py:35
+msgid "Reviewed by a Warden Head or SDM/DC (see Phase 2)."
+msgstr "वार्डन प्रमुख या एसडीएम/डीसी द्वारा समीक्षा की जाती है।"
+
+#: .\enrolment\models.py:76
+msgid "Smaller numbers appear closer to the top of the directory."
+msgstr "छोटी संख्या वाले नाम निर्देशिका में ऊपर दिखाई देते हैं।"
+
+#: .\enrolment\models.py:80
+msgid "Turn this off when the person no longer holds this position."
+msgstr "व्यक्ति के पद छोड़ने पर इसे बंद करें।"
+
+#: .\enrolment\templates\enrolment\about.html:5
+msgid "About Civil Defence — CDVMS Chandigarh"
+msgstr "नागरिक सुरक्षा के बारे में — CDVMS चंडीगढ़"
+
+#: .\enrolment\templates\enrolment\about.html:13
+#: .\enrolment\templates\enrolment\landing.html:71
+#: .\enrolment\templates\enrolment\leadership.html:8
+msgid "Chandigarh Civil Defence"
+msgstr "चंडीगढ़ नागरिक सुरक्षा"
+
+#: .\enrolment\templates\enrolment\about.html:14
+#: .\enrolment\templates\enrolment\about.html:79
+#: .\enrolment\templates\enrolment\landing.html:77
+#: .\enrolment\templates\enrolment\landing.html:98
+msgid "About Civil Defence"
+msgstr "नागरिक सुरक्षा के बारे में"
+
+#: .\enrolment\templates\enrolment\about.html:15
+msgid ""
+"Preparedness and community service before, during, and after emergencies."
+msgstr "आपात स्थितियों से पहले, दौरान और बाद में तैयारी तथा सामुदायिक सेवा।"
+
+#: .\enrolment\templates\enrolment\about.html:20
+msgid "Government and Civil Defence logos"
+msgstr "सरकार और नागरिक सुरक्षा के चिह्न"
+
+#: .\enrolment\templates\enrolment\about.html:34
+msgid "Background"
+msgstr "पृष्ठभूमि"
+
+#: .\enrolment\templates\enrolment\about.html:35
+msgid "How Civil Defence developed"
+msgstr "नागरिक सुरक्षा का विकास"
+
+#: .\enrolment\templates\enrolment\about.html:37
+msgid ""
+"Civil Defence in India grew from the need to prepare communities for "
+"emergencies and protect people and essential services. The Ministry of Home "
+"Affairs established its Directorate General for Civil Defence in 1962. The "
+"Civil Defence Act, 1968 provides the legal basis for protective measures and "
+"for organizing Civil Defence Corps across the country."
+msgstr "भारत में नागरिक सुरक्षा की शुरुआत समुदायों को आपात स्थितियों के लिए तैयार करने तथा लोगों और आवश्यक सेवाओं की रक्षा की ज़रूरत से हुई। गृह मंत्रालय ने 1962 में नागरिक सुरक्षा महानिदेशालय की स्थापना की। नागरिक सुरक्षा अधिनियम, 1968 सुरक्षा उपायों और देशभर में नागरिक सुरक्षा दलों के गठन का कानूनी आधार प्रदान करता है।"
+
+#: .\enrolment\templates\enrolment\about.html:42
+msgid "Law and policy"
+msgstr "कानून और नीति"
+
+#: .\enrolment\templates\enrolment\about.html:43
+msgid "A framework for public protection"
+msgstr "जन सुरक्षा का ढाँचा"
+
+#: .\enrolment\templates\enrolment\about.html:45
+msgid ""
+"The Act and its rules set out how Civil Defence measures may be organized. "
+"Later amendments added disaster management to the Corps’ responsibilities "
+"while retaining its core protective role. Current rules, notifications and "
+"policy documents are published by the Government of India and should be "
+"checked at their source."
+msgstr "अधिनियम और उसके नियम बताते हैं कि नागरिक सुरक्षा उपायों को कैसे व्यवस्थित किया जा सकता है। बाद के संशोधनों ने दल की मूल सुरक्षा भूमिका बनाए रखते हुए आपदा प्रबंधन को उसकी ज़िम्मेदारियों में जोड़ा। मौजूदा नियम, अधिसूचनाएँ और नीतिगत दस्तावेज़ भारत सरकार प्रकाशित करती है; उनकी पुष्टि आधिकारिक स्रोत से करें।"
+
+#: .\enrolment\templates\enrolment\about.html:50
+msgid "Purpose and role"
+msgstr "उद्देश्य और भूमिका"
+
+#: .\enrolment\templates\enrolment\about.html:51
+msgid "Protecting people and supporting response"
+msgstr "लोगों की रक्षा और आपात प्रतिक्रिया में सहयोग"
+
+#: .\enrolment\templates\enrolment\about.html:53
+msgid ""
+"Civil Defence works to save lives, reduce harm to property and essential "
+"services, and help communities remain prepared. Its work includes public "
+"awareness, local exercises, support to the administration, and assistance "
+"during response and recovery from natural or human-caused emergencies. In "
+"wartime, the Corps also supports civil protection and the administration’s "
+"emergency work."
+msgstr "नागरिक सुरक्षा का उद्देश्य जीवन बचाना, संपत्ति और आवश्यक सेवाओं को होने वाले नुकसान को कम करना तथा समुदायों को तैयार रखना है। इसमें जन-जागरूकता, स्थानीय अभ्यास, प्रशासन को सहयोग और प्राकृतिक या मानव-जनित आपात स्थितियों में प्रतिक्रिया व पुनर्प्राप्ति सहायता शामिल है। युद्धकाल में दल नागरिक सुरक्षा और प्रशासन के आपात कार्यों में भी सहयोग करता है।"
+
+#: .\enrolment\templates\enrolment\about.html:58
+msgid "Organization"
+msgstr "संगठन"
+
+#: .\enrolment\templates\enrolment\about.html:59
+msgid "A trained volunteer service"
+msgstr "प्रशिक्षित स्वयंसेवक सेवा"
+
+#: .\enrolment\templates\enrolment\about.html:61
+msgid ""
+"Civil Defence is organized mainly around volunteers, supported by a smaller "
+"paid staff. State and Union Territory administrations raise, organize and "
+"train their Corps. Local wardens and other trained personnel help coordinate "
+"community-level preparedness and activities."
+msgstr "नागरिक सुरक्षा मुख्यतः स्वयंसेवकों पर आधारित है, जिन्हें सीमित वेतनभोगी कर्मचारी सहयोग देते हैं। राज्य और केंद्रशासित प्रदेश अपने दलों का गठन, संगठन और प्रशिक्षण करते हैं। स्थानीय वार्डन और अन्य प्रशिक्षित कर्मचारी समुदाय स्तर पर तैयारी और गतिविधियों का समन्वय करते हैं।"
+
+#: .\enrolment\templates\enrolment\about.html:66
+msgid "Training and support"
+msgstr "प्रशिक्षण और सहयोग"
+
+#: .\enrolment\templates\enrolment\about.html:67
+msgid "Building readiness through practice"
+msgstr "अभ्यास से तैयारी बढ़ाना"
+
+#: .\enrolment\templates\enrolment\about.html:69
+msgid ""
+"Training and exercises help volunteers learn how to assist safely and work "
+"with response agencies. Training is delivered at local, state and national "
+"levels. Government assistance and programmes are governed by current "
+"notifications; historical scheme amounts and time periods are not presented "
+"here as current policy."
+msgstr "प्रशिक्षण और अभ्यास स्वयंसेवकों को सुरक्षित सहायता देने और प्रतिक्रिया एजेंसियों के साथ काम करना सिखाते हैं। प्रशिक्षण स्थानीय, राज्य और राष्ट्रीय स्तर पर दिया जाता है। सरकारी सहायता और कार्यक्रम मौजूदा अधिसूचनाओं के अनुसार संचालित होते हैं; पुरानी योजना राशियों और अवधियों को यहाँ वर्तमान नीति के रूप में प्रस्तुत नहीं किया गया है।"
+
+#: .\enrolment\templates\enrolment\about.html:76
+msgid "Official information"
+msgstr "आधिकारिक जानकारी"
+
+#: .\enrolment\templates\enrolment\about.html:77
+msgid ""
+"For the full official text, current rules, policy documents and programme "
+"notices, use these Government of India sources."
+msgstr "आधिकारिक पूरा पाठ, मौजूदा नियम, नीतिगत दस्तावेज़ और कार्यक्रम सूचनाओं के लिए भारत सरकार के इन स्रोतों का उपयोग करें।"
+
+#: .\enrolment\templates\enrolment\about.html:80
+msgid "Acts & Rules"
+msgstr "अधिनियम और नियम"
+
+#: .\enrolment\templates\enrolment\about.html:81
+msgid "Policies & Guidelines"
+msgstr "नीतियाँ और दिशानिर्देश"
+
+#: .\enrolment\templates\enrolment\about.html:82
+msgid "Schemes and Civil Defence information"
+msgstr "योजनाएँ और नागरिक सुरक्षा की जानकारी"
+
+#: .\enrolment\templates\enrolment\about.html:83
+msgid "Civil Defence training institutes"
+msgstr "नागरिक सुरक्षा प्रशिक्षण संस्थान"
+
+#: .\enrolment\templates\enrolment\about.html:88
+msgid "Chandigarh administration"
+msgstr "चंडीगढ़ प्रशासन"
+
+#: .\enrolment\templates\enrolment\about.html:89
+msgid ""
+"The district administration coordinates Civil Defence and disaster-"
+"management responsibilities in Chandigarh."
+msgstr "ज़िला प्रशासन चंडीगढ़ में नागरिक सुरक्षा और आपदा प्रबंधन की ज़िम्मेदारियों का समन्वय करता है।"
+
+#: .\enrolment\templates\enrolment\about.html:90
+msgid "Chandigarh State Disaster Management Authority"
+msgstr "चंडीगढ़ राज्य आपदा प्रबंधन प्राधिकरण"
+
+#: .\enrolment\templates\enrolment\about.html:91
+msgid "View local leadership contacts"
+msgstr "स्थानीय नेतृत्व के संपर्क देखें"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:4
+msgid "Volunteer Enrolment — Civil Defence"
+msgstr "स्वयंसेवक नामांकन — नागरिक सुरक्षा"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:9
+msgid "Civil Defence | Volunteer Services"
+msgstr "नागरिक सुरक्षा | स्वयंसेवक सेवाएँ"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:10
+msgid "Volunteer enrolment"
+msgstr "स्वयंसेवक नामांकन"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:12
+msgid ""
+"Submit your details to apply for membership. A Warden Head will review your "
+"application; your volunteer ID will be issued if it is approved."
+msgstr "सदस्यता के लिए आवेदन करने हेतु अपना विवरण जमा करें। वार्डन प्रमुख आपके आवेदन की समीक्षा करेंगे; स्वीकृति मिलने पर स्वयंसेवक आईडी जारी की जाएगी।"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:15
+msgid "Application process"
+msgstr "आवेदन प्रक्रिया"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:16
+msgid "Your details"
+msgstr "आपका विवरण"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:17
+msgid "Warden review"
+msgstr "वार्डन की समीक्षा"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:18
+#: .\events\templates\events\event_optins.html:42
+#: .\events\templates\events\profile.html:15
+msgid "Volunteer ID"
+msgstr "स्वयंसेवक आईडी"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:29
+msgid "Applicant details"
+msgstr "आवेदक का विवरण"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:36
+msgid "Login details"
+msgstr "लॉगिन विवरण"
+
+#: .\enrolment\templates\enrolment\enrol_form.html:52
+msgid "Submit application"
+msgstr "आवेदन जमा करें"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:4
+msgid "Application Received — Civil Defence"
+msgstr "आवेदन प्राप्त — नागरिक सुरक्षा"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:11
+msgid "Application Received ✓"
+msgstr "आवेदन प्राप्त हुआ ✓"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:13
+msgid "Thank you,"
+msgstr "धन्यवाद,"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:13
+msgid ". Your enrolment application has been submitted successfully."
+msgstr "। आपका नामांकन आवेदन सफलतापूर्वक जमा हो गया है।"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:16
+msgid ""
+"A Warden Head of the District Civil Defence Corps will review it. If "
+"approved, log in using"
+msgstr "ज़िला नागरिक सुरक्षा दल के वार्डन प्रमुख इसकी समीक्षा करेंगे। स्वीकृति मिलने पर लॉगिन के लिए उपयोग करें"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:17
+msgid "as your username and the password you set during enrolment."
+msgstr "को अपने उपयोगकर्ता नाम के रूप में और नामांकन के दौरान बनाया गया पासवर्ड।"
+
+#: .\enrolment\templates\enrolment\enrol_success.html:19
+#: .\templates\403.html:14
+#: .\templates\registration\password_reset_confirm.html:28
+msgid "Back to Home"
+msgstr "मुखपृष्ठ पर वापस जाएँ"
+
+#: .\enrolment\templates\enrolment\landing.html:5
+msgid "Civil Defence Chandigarh — Volunteer Portal"
+msgstr "नागरिक सुरक्षा चंडीगढ़ — स्वयंसेवक पोर्टल"
+
+#: .\enrolment\templates\enrolment\landing.html:11
+msgid "Civil Defence activities"
+msgstr "नागरिक सुरक्षा गतिविधियाँ"
+
+#: .\enrolment\templates\enrolment\landing.html:18
+#, python-format
+msgid "Show activity photo %(number)s"
+msgstr "गतिविधि की तस्वीर %(number)s दिखाएँ"
+
+#: .\enrolment\templates\enrolment\landing.html:32
+msgid "Previous activity photo"
+msgstr "पिछली गतिविधि की तस्वीर"
+
+#: .\enrolment\templates\enrolment\landing.html:35
+msgid "Next activity photo"
+msgstr "अगली गतिविधि की तस्वीर"
+
+#: .\enrolment\templates\enrolment\landing.html:45
+#, python-format
+msgid "Show illustration %(number)s"
+msgstr "चित्र %(number)s दिखाएँ"
+
+#: .\enrolment\templates\enrolment\landing.html:53
+msgid "Illustration:"
+msgstr "चित्रण:"
+
+#: .\enrolment\templates\enrolment\landing.html:54
+msgid "Sample artwork"
+msgstr "नमूना चित्र"
+
+#: .\enrolment\templates\enrolment\landing.html:59
+msgid "Previous illustration"
+msgstr "पिछला चित्र"
+
+#: .\enrolment\templates\enrolment\landing.html:62
+msgid "Next illustration"
+msgstr "अगला चित्र"
+
+#: .\enrolment\templates\enrolment\landing.html:72
+msgid "Serve Chandigarh. Be prepared."
+msgstr "चंडीगढ़ की सेवा करें। तैयार रहें।"
+
+#: .\enrolment\templates\enrolment\landing.html:73
+msgid "Join local training, preparedness and community response."
+msgstr "स्थानीय प्रशिक्षण, तैयारी और सामुदायिक प्रतिक्रिया से जुड़ें।"
+
+#: .\enrolment\templates\enrolment\landing.html:76
+msgid "Enrol as a volunteer"
+msgstr "स्वयंसेवक के रूप में नामांकन करें"
+
+#: .\enrolment\templates\enrolment\landing.html:81
+msgid "CDVMS at a glance"
+msgstr "CDVMS एक नज़र में"
+
+#: .\enrolment\templates\enrolment\landing.html:85
+#: .\templates\assistant\widget.html:57 .\templates\assistant\widget.html:60
+msgid "Upcoming events"
+msgstr "आगामी कार्यक्रम"
+
+#: .\enrolment\templates\enrolment\landing.html:86
+msgid "Activity photos"
+msgstr "गतिविधि की तस्वीरें"
+
+#: .\enrolment\templates\enrolment\landing.html:93
+msgid "Information & contacts"
+msgstr "जानकारी और संपर्क"
+
+#: .\enrolment\templates\enrolment\landing.html:94
+msgid "Explore Civil Defence"
+msgstr "नागरिक सुरक्षा के बारे में जानें"
+
+#: .\enrolment\templates\enrolment\landing.html:98
+msgid "Its role, history and training"
+msgstr "इसकी भूमिका, इतिहास और प्रशिक्षण"
+
+#: .\enrolment\templates\enrolment\landing.html:101
+msgid "District contacts"
+msgstr "ज़िला संपर्क"
+
+#: .\enrolment\templates\enrolment\landing.html:101
+msgid "Chandigarh leadership directory"
+msgstr "चंडीगढ़ नेतृत्व निर्देशिका"
+
+#: .\enrolment\templates\enrolment\landing.html:104
+msgid "Official guidance"
+msgstr "आधिकारिक मार्गदर्शन"
+
+#: .\enrolment\templates\enrolment\landing.html:104
+msgid "Policies and Civil Defence resources"
+msgstr "नीतियाँ और नागरिक सुरक्षा संसाधन"
+
+#: .\enrolment\templates\enrolment\leadership.html:4
+msgid "Civil Defence Leadership — CDVMS Chandigarh"
+msgstr "नागरिक सुरक्षा नेतृत्व — CDVMS चंडीगढ़"
+
+#: .\enrolment\templates\enrolment\leadership.html:9
+msgid "District leadership and contacts"
+msgstr "ज़िला नेतृत्व और संपर्क"
+
+#: .\enrolment\templates\enrolment\leadership.html:10
+msgid ""
+"Current office holders and official contact details maintained by the "
+"district administration."
+msgstr "ज़िला प्रशासन द्वारा रखे गए वर्तमान पदाधिकारियों और आधिकारिक संपर्क विवरण।"
+
+#: .\enrolment\templates\enrolment\leadership.html:34
+msgid "The directory is being updated"
+msgstr "निर्देशिका अपडेट की जा रही है"
+
+#: .\enrolment\templates\enrolment\leadership.html:35
+msgid ""
+"Current names and official contact details will appear here after they are "
+"verified and added by an administrator."
+msgstr "सत्यापन और व्यवस्थापक द्वारा जोड़ने के बाद वर्तमान नाम और आधिकारिक संपर्क विवरण यहाँ दिखेंगे।"
+
+#: .\enrolment\templates\enrolment\review_queue.html:4
+msgid "Review Enrolments — Warden Portal"
+msgstr "नामांकन की समीक्षा — वार्डन पोर्टल"
+
+#: .\enrolment\templates\enrolment\review_queue.html:7
+msgid "Enrolment Review Queue"
+msgstr "नामांकन समीक्षा कतार"
+
+#: .\enrolment\templates\enrolment\review_queue.html:8
+msgid "Applications submitted by citizens awaiting a decision."
+msgstr "नागरिकों द्वारा जमा किए गए आवेदन निर्णय की प्रतीक्षा में हैं।"
+
+#: .\enrolment\templates\enrolment\review_queue.html:15
+msgid "Pending ("
+msgstr "लंबित ("
+
+#: .\enrolment\templates\enrolment\review_queue.html:20
+msgid "Approved ("
+msgstr "स्वीकृत ("
+
+#: .\enrolment\templates\enrolment\review_queue.html:25
+msgid "Rejected ("
+msgstr "अस्वीकृत ("
+
+#: .\enrolment\templates\enrolment\review_queue.html:36
+msgid "Applied On"
+msgstr "आवेदन की तारीख"
+
+#: .\enrolment\templates\enrolment\review_queue.html:37
+msgid "Reviewed By"
+msgstr "समीक्षा करने वाला"
+
+#: .\enrolment\templates\enrolment\review_queue.html:38
+msgid "Decision"
+msgstr "निर्णय"
+
+#: .\enrolment\templates\enrolment\review_queue.html:56
+#: .\events\templates\events\event_list.html:36
+msgid "Approve"
+msgstr "स्वीकृत करें"
+
+#: .\enrolment\templates\enrolment\review_queue.html:60
+#: .\events\templates\events\event_list.html:39
+msgid "Reject"
+msgstr "अस्वीकार करें"
+
+#: .\enrolment\templates\enrolment\review_queue.html:66
+msgid "No applications in this state."
+msgstr "इस स्थिति में कोई आवेदन नहीं है।"
+
+#: .\enrolment\views.py:122
+msgid "Your application has been received. A Warden Head will review it soon."
+msgstr "आपका आवेदन प्राप्त हुआ। वार्डन प्रमुख जल्द इसकी समीक्षा करेंगे।"
+
+#: .\enrolment\views.py:168 .\enrolment\views.py:184
+msgid "That application was already handled by another reviewer."
+msgstr "उस आवेदन पर किसी अन्य समीक्षक ने पहले ही कार्रवाई कर दी है।"
+
+#: .\enrolment\views.py:172
+#, python-format
+msgid ""
+"Approved — volunteer account created with ID %(id)s. The volunteer can now "
+"log in with the password set during enrolment."
+msgstr "स्वीकृत — %(id)s आईडी वाला स्वयंसेवक खाता बनाया गया। अब स्वयंसेवक नामांकन के समय तय पासवर्ड से लॉगिन कर सकता है।"
+
+#: .\enrolment\views.py:182
+msgid "Application rejected."
+msgstr "आवेदन अस्वीकृत किया गया।"
+
+#: .\events\forms.py:23
+msgid "Select event date"
+msgstr "कार्यक्रम की तारीख चुनें"
+
+#: .\events\forms.py:34
+msgid "Title"
+msgstr "शीर्षक"
+
+#: .\events\forms.py:35
+msgid "Description"
+msgstr "विवरण"
+
+#: .\events\forms.py:36
+msgid "Event date"
+msgstr "कार्यक्रम की तारीख"
+
+#: .\events\forms.py:37
+msgid "Event time"
+msgstr "कार्यक्रम का समय"
+
+#: .\events\forms.py:39
+msgid "Total volunteer slots"
+msgstr "स्वयंसेवकों के कुल स्थान"
+
+#: .\events\forms.py:54
+#, python-format
+msgid ""
+"%(filled)s volunteers already confirmed — slots cannot be reduced below "
+"%(filled)s. Move some to reserve first."
+msgstr "%(filled)s स्वयंसेवकों की पुष्टि हो चुकी है — स्थानों की संख्या %(filled)s से कम नहीं की जा सकती। पहले कुछ को प्रतीक्षा सूची में रखें।"
+
+#: .\events\forms.py:66
+msgid "Photo"
+msgstr "तस्वीर"
+
+#: .\events\forms.py:66 .\events\templates\events\event_media.html:21
+msgid "Caption"
+msgstr "शीर्षक"
+
+#: .\events\forms.py:69
+msgid "e.g. Rescue drill at the river bank"
+msgstr "जैसे, नदी किनारे बचाव अभ्यास"
+
+#: .\events\models.py:18
+msgid "Completed"
+msgstr "पूरा हुआ"
+
+#: .\events\models.py:23
+msgid "When the event takes place."
+msgstr "कार्यक्रम कब होगा।"
+
+#: .\events\models.py:27
+msgid "Optional start time for the event."
+msgstr "कार्यक्रम का वैकल्पिक आरंभ समय।"
+
+#: .\events\services.py:112
+msgid "This event is not open for opt-ins."
+msgstr "इस कार्यक्रम में भागीदारी के लिए पंजीकरण उपलब्ध नहीं है।"
+
+#: .\events\services.py:115
+msgid "This event has already happened."
+msgstr "यह कार्यक्रम पहले ही हो चुका है।"
+
+#: .\events\services.py:120
+msgid "You have already opted in to this event."
+msgstr "आपने इस कार्यक्रम के लिए पहले ही पंजीकरण किया है।"
+
+#: .\events\services.py:122
+msgid "You are already on the reserve list for this event."
+msgstr "आप पहले से इस कार्यक्रम की प्रतीक्षा सूची में हैं।"
+
+#: .\events\templates\events\dashboard.html:4
+msgid "My Dashboard — Volunteer Portal"
+msgstr "मेरा डैशबोर्ड — स्वयंसेवक पोर्टल"
+
+#: .\events\templates\events\dashboard.html:9
+msgid "Volunteer Dashboard"
+msgstr "स्वयंसेवक डैशबोर्ड"
+
+#: .\events\templates\events\dashboard.html:10
+msgid "Your events, participation, and attendance in one place."
+msgstr "आपके कार्यक्रम, भागीदारी और उपस्थिति एक ही जगह।"
+
+#: .\events\templates\events\dashboard.html:13
+msgid "Browse Events"
+msgstr "कार्यक्रम देखें"
+
+#: .\events\templates\events\dashboard.html:14 .\templates\base.html:70
+msgid "My Profile"
+msgstr "मेरी प्रोफ़ाइल"
+
+#: .\events\templates\events\dashboard.html:21
+msgid ""
+"Your profile change request was approved by the Warden. Your updated details "
+"are now active."
+msgstr "वार्डन ने आपके प्रोफ़ाइल बदलाव अनुरोध को स्वीकृत कर दिया है। आपकी अपडेट की गई जानकारी अब लागू है।"
+
+#: .\events\templates\events\dashboard.html:23
+msgid "Your profile change request was not approved by the Warden."
+msgstr "वार्डन ने आपका प्रोफ़ाइल बदलाव अनुरोध स्वीकृत नहीं किया।"
+
+#: .\events\templates\events\dashboard.html:32
+msgid "My Upcoming Events"
+msgstr "मेरे आगामी कार्यक्रम"
+
+#: .\events\templates\events\dashboard.html:43
+msgid "You have no upcoming event registrations."
+msgstr "आपने किसी आगामी कार्यक्रम के लिए पंजीकरण नहीं किया है।"
+
+#: .\events\templates\events\dashboard.html:51
+msgid "Past Events"
+msgstr "पिछले कार्यक्रम"
+
+#: .\events\templates\events\dashboard.html:59
+msgid "No past events yet."
+msgstr "अभी तक कोई पिछला कार्यक्रम नहीं है।"
+
+#: .\events\templates\events\dashboard.html:70
+msgid "Open for Opt-in"
+msgstr "पंजीकरण के लिए खुले कार्यक्रम"
+
+#: .\events\templates\events\dashboard.html:71
+msgid "Upcoming events you have not joined yet."
+msgstr "आगामी कार्यक्रम जिनमें आपने अभी तक भाग नहीं लिया है।"
+
+#: .\events\templates\events\dashboard.html:80
+msgid "slots left"
+msgstr "स्थान शेष"
+
+#: .\events\templates\events\dashboard.html:84
+msgid "Join Reserve List"
+msgstr "प्रतीक्षा सूची में शामिल हों"
+
+#: .\events\templates\events\dashboard.html:84
+#: .\events\templates\events\volunteer_events.html:35
+msgid "Opt In"
+msgstr "भागीदारी दर्ज करें"
+
+#: .\events\templates\events\dashboard.html:98
+msgid "Event Media"
+msgstr "कार्यक्रम मीडिया"
+
+#: .\events\templates\events\dashboard.html:107
+msgid "No event photos are available yet."
+msgstr "अभी कार्यक्रम की कोई तस्वीर उपलब्ध नहीं है।"
+
+#: .\events\templates\events\dashboard.html:116
+msgid "My Attendance Record"
+msgstr "मेरी उपस्थिति का रिकॉर्ड"
+
+#: .\events\templates\events\dashboard.html:127
+msgid ""
+"No attendance records yet. Your record will appear here after attendance is "
+"updated."
+msgstr "अभी उपस्थिति रिकॉर्ड नहीं है। उपस्थिति अपडेट होने के बाद आपका रिकॉर्ड यहाँ दिखेगा।"
+
+#: .\events\templates\events\event_form.html:4
+msgid "New Event"
+msgstr "नया कार्यक्रम"
+
+#: .\events\templates\events\event_form.html:4
+msgid "Edit Event"
+msgstr "कार्यक्रम संपादित करें"
+
+#: .\events\templates\events\event_form.html:13
+msgid "Warden portal | Event management"
+msgstr "वार्डन पोर्टल | कार्यक्रम प्रबंधन"
+
+#: .\events\templates\events\event_form.html:14
+msgid "Create an event"
+msgstr "कार्यक्रम बनाएँ"
+
+#: .\events\templates\events\event_form.html:14
+msgid "Edit event"
+msgstr "कार्यक्रम संपादित करें"
+
+#: .\events\templates\events\event_form.html:17
+msgid ""
+"Add an event for Civil Defence volunteers. Set the schedule, venue, and "
+"number of available places."
+msgstr "नागरिक सुरक्षा स्वयंसेवकों के लिए कार्यक्रम जोड़ें। समय-सारणी, स्थान और उपलब्ध स्थानों की संख्या तय करें।"
+
+#: .\events\templates\events\event_form.html:19
+msgid "Update the event details, volunteer places, or publication status."
+msgstr "कार्यक्रम का विवरण, स्वयंसेवक स्थान या प्रकाशन स्थिति अपडेट करें।"
+
+#: .\events\templates\events\event_form.html:31
+msgid "Event details"
+msgstr "कार्यक्रम का विवरण"
+
+#: .\events\templates\events\event_form.html:32
+msgid "Provide the information volunteers need to take part."
+msgstr "भाग लेने के लिए स्वयंसेवकों को आवश्यक जानकारी दें।"
+
+#: .\events\templates\events\event_form.html:41
+msgid "Volunteer arrangements"
+msgstr "स्वयंसेवक व्यवस्था"
+
+#: .\events\templates\events\event_form.html:42
+msgid "Set the available places and event status."
+msgstr "उपलब्ध स्थान और कार्यक्रम की स्थिति तय करें।"
+
+#: .\events\templates\events\event_form.html:57
+msgid "Create event"
+msgstr "कार्यक्रम बनाएँ"
+
+#: .\events\templates\events\event_form.html:57
+msgid "Save changes"
+msgstr "बदलाव सहेजें"
+
+#: .\events\templates\events\event_list.html:4
+msgid "Events — Warden Portal"
+msgstr "कार्यक्रम — वार्डन पोर्टल"
+
+#: .\events\templates\events\event_list.html:8 .\templates\base.html:69
+#: .\templates\base.html:78
+msgid "Events"
+msgstr "कार्यक्रम"
+
+#: .\events\templates\events\event_list.html:9
+msgid "+ New Event"
+msgstr "+ नया कार्यक्रम"
+
+#: .\events\templates\events\event_list.html:14
+msgid "Volunteer Profile Change Requests"
+msgstr "स्वयंसेवक प्रोफ़ाइल बदलाव अनुरोध"
+
+#: .\events\templates\events\event_list.html:15
+msgid "pending"
+msgstr "लंबित"
+
+#: .\events\templates\events\event_list.html:20
+msgid "Requested changes"
+msgstr "अनुरोधित बदलाव"
+
+#: .\events\templates\events\event_list.html:20
+msgid "Submitted"
+msgstr "जमा किया गया"
+
+#: .\events\templates\events\event_list.html:20
+msgid "Review"
+msgstr "समीक्षा"
+
+#: .\events\templates\events\event_list.html:27
+msgid "Name:"
+msgstr "नाम:"
+
+#: .\events\templates\events\event_list.html:28
+msgid "Email:"
+msgstr "ईमेल:"
+
+#: .\events\templates\events\event_list.html:29
+msgid "Phone:"
+msgstr "फ़ोन:"
+
+#: .\events\templates\events\event_list.html:30
+msgid "Address:"
+msgstr "पता:"
+
+#: .\events\templates\events\event_list.html:31
+msgid "Blood group:"
+msgstr "रक्त समूह:"
+
+#: .\events\templates\events\event_list.html:44
+msgid "No profile change requests need review."
+msgstr "प्रोफ़ाइल बदलाव का कोई अनुरोध समीक्षा के लिए लंबित नहीं है।"
+
+#: .\events\templates\events\event_list.html:55
+msgid "Slots"
+msgstr "स्थान"
+
+#: .\events\templates\events\event_list.html:55
+msgid "Manage"
+msgstr "प्रबंधित करें"
+
+#: .\events\templates\events\event_list.html:66
+msgid "Volunteer list"
+msgstr "स्वयंसेवक सूची"
+
+#: .\events\templates\events\event_list.html:68
+msgid "Media"
+msgstr "मीडिया"
+
+#: .\events\templates\events\event_list.html:73
+msgid "No events yet — create the first one."
+msgstr "अभी कोई कार्यक्रम नहीं है — पहला कार्यक्रम बनाएँ।"
+
+#: .\events\templates\events\event_media.html:4
+msgid "Media:"
+msgstr "मीडिया:"
+
+#: .\events\templates\events\event_media.html:7
+msgid "Event Media —"
+msgstr "कार्यक्रम मीडिया —"
+
+#: .\events\templates\events\event_media.html:8
+msgid "Photos show on the public landing banner and in volunteers' galleries."
+msgstr "तस्वीरें सार्वजनिक मुखपृष्ठ के बैनर और स्वयंसेवकों की गैलरी में दिखाई देती हैं।"
+
+#: .\events\templates\events\event_media.html:16
+msgid "Photo *"
+msgstr "तस्वीर *"
+
+#: .\events\templates\events\event_media.html:26
+msgid "Upload"
+msgstr "अपलोड करें"
+
+#: .\events\templates\events\event_media.html:41
+msgid "Delete"
+msgstr "हटाएँ"
+
+#: .\events\templates\events\event_media.html:47
+msgid "No photos uploaded for this event yet."
+msgstr "इस कार्यक्रम के लिए अभी कोई तस्वीर अपलोड नहीं की गई है।"
+
+#: .\events\templates\events\event_media.html:51
+#: .\events\templates\events\event_optins.html:78
+msgid "← Back to Events"
+msgstr "← कार्यक्रमों पर वापस जाएँ"
+
+#: .\events\templates\events\event_optins.html:4
+msgid "Volunteer List:"
+msgstr "स्वयंसेवक सूची:"
+
+#: .\events\templates\events\event_optins.html:9
+msgid "· Slots filled:"
+msgstr "· भरे हुए स्थान:"
+
+#: .\events\templates\events\event_optins.html:15
+msgid "Add volunteer to attendance sheet"
+msgstr "उपस्थिति सूची में स्वयंसेवक जोड़ें"
+
+#: .\events\templates\events\event_optins.html:21
+msgid "Choose a volunteer"
+msgstr "स्वयंसेवक चुनें"
+
+#: .\events\templates\events\event_optins.html:58
+msgid "Confirm"
+msgstr "पुष्टि करें"
+
+#: .\events\templates\events\event_optins.html:62
+msgid "Mark reserve"
+msgstr "प्रतीक्षा सूची में रखें"
+
+#: .\events\templates\events\event_optins.html:71
+msgid "No volunteers have opted in yet."
+msgstr "अभी किसी स्वयंसेवक ने भागीदारी दर्ज नहीं की है।"
+
+#: .\events\templates\events\profile.html:4
+msgid "My Profile — Volunteer Portal"
+msgstr "मेरी प्रोफ़ाइल — स्वयंसेवक पोर्टल"
+
+#: .\events\templates\events\profile.html:13
+msgid "Identity Card Details"
+msgstr "पहचान पत्र का विवरण"
+
+#: .\events\templates\events\profile.html:20
+msgid "Blood Group"
+msgstr "रक्त समूह"
+
+#: .\events\templates\events\profile.html:26
+msgid ""
+"Details are read-only for now. To correct something, contact your Warden "
+"Head."
+msgstr "फिलहाल विवरण केवल देखने के लिए हैं। सुधार के लिए अपने वार्डन प्रमुख से संपर्क करें।"
+
+#: .\events\templates\events\volunteer_events.html:4
+msgid "Upcoming Events — Volunteer Portal"
+msgstr "आगामी कार्यक्रम — स्वयंसेवक पोर्टल"
+
+#: .\events\templates\events\volunteer_events.html:7
+msgid "Upcoming Events"
+msgstr "आगामी कार्यक्रम"
+
+#: .\events\templates\events\volunteer_events.html:8
+msgid ""
+"Opt in to the events you can serve at. When slots are full, you join the "
+"reserve list."
+msgstr "जिन कार्यक्रमों में आप सेवा दे सकते हैं उनमें भागीदारी दर्ज करें। स्थान भर जाने पर आप प्रतीक्षा सूची में शामिल होंगे।"
+
+#: .\events\templates\events\volunteer_events.html:17
+msgid "left"
+msgstr "शेष"
+
+#: .\events\templates\events\volunteer_events.html:26
+msgid "✓ Opted In"
+msgstr "✓ भागीदारी की पुष्टि"
+
+#: .\events\templates\events\volunteer_events.html:28
+msgid "On Reserve List"
+msgstr "प्रतीक्षा सूची में"
+
+#: .\events\templates\events\volunteer_events.html:35
+msgid "Slots Full — Join Reserve"
+msgstr "सभी स्थान भर गए — प्रतीक्षा सूची में शामिल हों"
+
+#: .\events\templates\events\volunteer_events.html:44
+msgid "No upcoming events right now — check back soon."
+msgstr "फिलहाल कोई आगामी कार्यक्रम नहीं है — जल्द फिर देखें।"
+
+#: .\events\views.py:51
+#, python-format
+msgid "Event '%(title)s' created."
+msgstr "कार्यक्रम '%(title)s' बनाया गया।"
+
+#: .\events\views.py:71
+#, python-format
+msgid "Event '%(title)s' updated."
+msgstr "कार्यक्रम '%(title)s' अपडेट किया गया।"
+
+#: .\events\views.py:116
+#, python-format
+msgid "Entry updated (%(status)s)."
+msgstr "प्रविष्टि अपडेट की गई (%(status)s)।"
+
+#: .\events\views.py:129
+msgid "Please choose a volunteer to add."
+msgstr "जोड़ने के लिए स्वयंसेवक चुनें।"
+
+#: .\events\views.py:143
+#, python-format
+msgid "Could not add volunteer: %(error)s"
+msgstr "स्वयंसेवक नहीं जोड़ा जा सका: %(error)s"
+
+#: .\events\views.py:157
+#, python-format
+msgid "%(volunteer)s added to the attendance sheet."
+msgstr "%(volunteer)s को उपस्थिति सूची में जोड़ा गया।"
+
+#: .\events\views.py:205
+msgid "Slots are full — you are on the reserve list."
+msgstr "सभी स्थान भर गए हैं — आप प्रतीक्षा सूची में हैं।"
+
+#: .\events\views.py:207
+msgid "You have opted in successfully!"
+msgstr "आपकी भागीदारी सफलतापूर्वक दर्ज हो गई है!"
+
+#: .\events\views.py:310
+msgid "Photo uploaded."
+msgstr "तस्वीर अपलोड की गई।"
+
+#: .\events\views.py:326
+msgid "Photo deleted."
+msgstr "तस्वीर हटाई गई।"
+
+#: .\templates\403.html:4
+msgid "Access Denied — Civil Defence"
+msgstr "पहुँच अस्वीकृत — नागरिक सुरक्षा"
+
+#: .\templates\403.html:10
+msgid "Access Denied"
+msgstr "पहुँच अस्वीकृत"
+
+#: .\templates\403.html:12
+msgid ""
+"Your account does not have permission to open this page. If you believe this "
+"is a mistake, contact your Warden Head."
+msgstr "आपके खाते को यह पृष्ठ खोलने की अनुमति नहीं है। यदि यह गलती लगती है, तो अपने वार्डन प्रमुख से संपर्क करें।"
+
+#: .\templates\assistant\widget.html:11
+msgid "Open CDVMS Command Assistant"
+msgstr "CDVMS कमांड सहायक खोलें"
+
+#: .\templates\assistant\widget.html:11 .\templates\assistant\widget.html:25
+msgid "Command Assistant"
+msgstr "कमांड सहायक"
+
+#: .\templates\assistant\widget.html:17
+msgid "CDVMS Command Assistant"
+msgstr "CDVMS कमांड सहायक"
+
+#: .\templates\assistant\widget.html:24
+msgid "CDVMS · OPERATIONS"
+msgstr "CDVMS · संचालन"
+
+#: .\templates\assistant\widget.html:29
+msgid "Minimize assistant"
+msgstr "सहायक छोटा करें"
+
+#: .\templates\assistant\widget.html:29
+msgid "Minimize"
+msgstr "छोटा करें"
+
+#: .\templates\assistant\widget.html:30
+msgid "Close assistant"
+msgstr "सहायक बंद करें"
+
+#: .\templates\assistant\widget.html:30
+msgid "Close"
+msgstr "बंद करें"
+
+#: .\templates\assistant\widget.html:32
+msgid "SECURE SESSION"
+msgstr "सुरक्षित सत्र"
+
+#: .\templates\assistant\widget.html:32
+msgid "LANGUAGE"
+msgstr "भाषा"
+
+#: .\templates\assistant\widget.html:33
+msgid "Voice and reply language"
+msgstr "आवाज़ और उत्तर की भाषा"
+
+#: .\templates\assistant\widget.html:34
+msgid "EN"
+msgstr "अंग्रेज़ी"
+
+#: .\templates\assistant\widget.html:44
+msgid "Role-scoped CDVMS intelligence"
+msgstr "भूमिका-आधारित CDVMS सहायता"
+
+#: .\templates\assistant\widget.html:46
+msgid "LIVE"
+msgstr "लाइव"
+
+#: .\templates\assistant\widget.html:50
+msgid "OPS ASSISTANT"
+msgstr "संचालन सहायक"
+
+#: .\templates\assistant\widget.html:51
+msgid "Good day,"
+msgstr "नमस्कार,"
+
+#: .\templates\assistant\widget.html:51
+msgid ". Ask about CDVMS operations, or use the microphone to speak."
+msgstr "। CDVMS के कामकाज के बारे में पूछें या बोलने के लिए माइक्रोफ़ोन का उपयोग करें।"
+
+#: .\templates\assistant\widget.html:56
+msgid "Pending applications"
+msgstr "लंबित आवेदन"
+
+#: .\templates\assistant\widget.html:58
+msgid "Latest attendance"
+msgstr "हाल की उपस्थिति"
+
+#: .\templates\assistant\widget.html:61
+msgid "My profile"
+msgstr "मेरी प्रोफ़ाइल"
+
+#: .\templates\assistant\widget.html:62
+msgid "My attendance"
+msgstr "मेरी उपस्थिति"
+
+#: .\templates\assistant\widget.html:68
+msgid "Start real-time Gemini voice chat"
+msgstr "Gemini के साथ रीयल-टाइम वॉइस चैट शुरू करें"
+
+#: .\templates\assistant\widget.html:70
+msgid "VOICE"
+msgstr "आवाज़"
+
+#: .\templates\assistant\widget.html:72
+msgid "End Voice Chat"
+msgstr "वॉइस चैट समाप्त करें"
+
+#: .\templates\assistant\widget.html:74
+msgid "VOICE INACTIVE"
+msgstr "आवाज़ निष्क्रिय"
+
+#: .\templates\assistant\widget.html:76
+msgid "SHIFT + ENTER FOR NEW LINE"
+msgstr "नई पंक्ति के लिए SHIFT + ENTER दबाएँ"
+
+#: .\templates\assistant\widget.html:79
+msgid "Ask your operations question…"
+msgstr "अपने कामकाज से जुड़ा प्रश्न पूछें…"
+
+#: .\templates\assistant\widget.html:79
+msgid "Message to Command Assistant"
+msgstr "कमांड सहायक को संदेश"
+
+#: .\templates\assistant\widget.html:80
+msgid "Send message"
+msgstr "संदेश भेजें"
+
+#: .\templates\assistant\widget.html:80
+msgid "Send"
+msgstr "भेजें"
+
+#: .\templates\assistant\widget.html:84
+msgid "Operational support · Responses respect your CDVMS access"
+msgstr "कार्य-सहायता · उत्तर आपके CDVMS अनुमति स्तर के अनुसार हैं"
+
+#: .\templates\base.html:10 .\templates\base.html:33 .\templates\base.html:132
+msgid "Civil Defence Volunteer Management System"
+msgstr "नागरिक सुरक्षा स्वयंसेवक प्रबंधन प्रणाली"
+
+#: .\templates\base.html:23
+msgid "Government of India · Civil Defence | भारत सरकार · नागरिक सुरक्षा"
+msgstr "भारत सरकार · नागरिक सुरक्षा"
+
+#: .\templates\base.html:31
+msgid "Civil Defence emblem"
+msgstr "नागरिक सुरक्षा का प्रतीक"
+
+#: .\templates\base.html:34
+msgid "District Civil Defence Corps · Enrolment & Event Portal"
+msgstr "ज़िला नागरिक सुरक्षा दल · नामांकन और कार्यक्रम पोर्टल"
+
+#: .\templates\base.html:64
+msgid "Home"
+msgstr "मुखपृष्ठ"
+
+#: .\templates\base.html:65
+msgid "About"
+msgstr "परिचय"
+
+#: .\templates\base.html:66
+msgid "Enrolment"
+msgstr "नामांकन"
+
+#: .\templates\base.html:68
+msgid "My Dashboard"
+msgstr "मेरा डैशबोर्ड"
+
+#: .\templates\base.html:77
+msgid "Review Enrolments"
+msgstr "नामांकन की समीक्षा"
+
+#: .\templates\base.html:82
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+#: .\templates\base.html:85
+msgid "Hello"
+msgstr "नमस्कार"
+
+#: .\templates\base.html:90
+msgid "Logout"
+msgstr "लॉग आउट"
+
+#: .\templates\base.html:94
+msgid "Login"
+msgstr "लॉगिन"
+
+#: .\templates\base.html:100 .\templates\base.html:101
+msgid "Choose language"
+msgstr "भाषा चुनें"
+
+#: .\templates\base.html:102
+msgid "English"
+msgstr "अंग्रेज़ी"
+
+#: .\templates\base.html:106
+msgid "Apply"
+msgstr "लागू करें"
+
+#: .\templates\base.html:134
+msgid ""
+"A district-level portal for volunteer enrolment, event participation and "
+"attendance under the Civil Defence scheme."
+msgstr "नागरिक सुरक्षा योजना के अंतर्गत स्वयंसेवक नामांकन, कार्यक्रम भागीदारी और उपस्थिति के लिए ज़िला-स्तरीय पोर्टल।"
+
+#: .\templates\base.html:139
+msgid "Terms & Conditions"
+msgstr "नियम और शर्तें"
+
+#: .\templates\base.html:140
+msgid "Accessibility Statement"
+msgstr "सुगम्यता वक्तव्य"
+
+#: .\templates\base.html:141
+msgid "Sitemap"
+msgstr "साइटमैप"
+
+#: .\templates\base.html:143
+msgid "District Civil Defence Corps. All rights reserved."
+msgstr "ज़िला नागरिक सुरक्षा दल। सर्वाधिकार सुरक्षित।"
+
+#: .\templates\registration\login.html:4
+msgid "Login — Civil Defence"
+msgstr "लॉगिन — नागरिक सुरक्षा"
+
+#: .\templates\registration\login.html:10
+msgid "Portal Login"
+msgstr "पोर्टल लॉगिन"
+
+#: .\templates\registration\login.html:14
+msgid "Invalid username or password."
+msgstr "उपयोगकर्ता नाम या पासवर्ड गलत है।"
+
+#: .\templates\registration\login.html:24
+msgid "Password"
+msgstr "पासवर्ड"
+
+#: .\templates\registration\login.html:27
+msgid "Log in"
+msgstr "लॉग इन करें"
+
+#: .\templates\registration\password_reset_complete.html:4
+msgid "Password Set — Civil Defence"
+msgstr "पासवर्ड सेट — नागरिक सुरक्षा"
+
+#: .\templates\registration\password_reset_complete.html:9
+msgid "Password Set Successfully ✓"
+msgstr "पासवर्ड सफलतापूर्वक सेट हुआ ✓"
+
+#: .\templates\registration\password_reset_complete.html:10
+msgid "Your account is ready. You can now log in to the volunteer portal."
+msgstr "आपका खाता तैयार है। अब स्वयंसेवक पोर्टल में लॉगिन कर सकते हैं।"
+
+#: .\templates\registration\password_reset_complete.html:11
+msgid "Go to Login"
+msgstr "लॉगिन पर जाएँ"
+
+#: .\templates\registration\password_reset_confirm.html:4
+msgid "Set Your Password — Civil Defence"
+msgstr "अपना पासवर्ड सेट करें — नागरिक सुरक्षा"
+
+#: .\templates\registration\password_reset_confirm.html:10
+msgid "Choose Your Password"
+msgstr "अपना पासवर्ड चुनें"
+
+#: .\templates\registration\password_reset_confirm.html:13
+msgid ""
+"Welcome to the Civil Defence Corps! Please choose a password for your "
+"account."
+msgstr "नागरिक सुरक्षा दल में आपका स्वागत है! कृपया अपने खाते के लिए पासवर्ड चुनें।"
+
+#: .\templates\registration\password_reset_confirm.html:23
+msgid "Set Password"
+msgstr "पासवर्ड सेट करें"
+
+#: .\templates\registration\password_reset_confirm.html:27
+msgid "This password link is invalid or has already been used."
+msgstr "यह पासवर्ड लिंक अमान्य है या पहले ही उपयोग किया जा चुका है।"
+
+msgid "Civil Defence Guide"
+msgstr "नागरिक सुरक्षा मार्गदर्शिका"
+
+msgid "You"
+msgstr "आप"
+
+msgid "Searching approved government sources…"
+msgstr "स्वीकृत सरकारी स्रोतों में खोज रहे हैं…"
+
+msgid "Official sources"
+msgstr "आधिकारिक स्रोत"
+
+msgid "The chat service could not be reached. Please try again."
+msgstr "चैट सेवा तक पहुँचा नहीं जा सका। कृपया फिर से प्रयास करें।"
+
+msgid "The assistant did not return an answer. Please try again."
+msgstr "सहायक ने कोई उत्तर नहीं दिया। कृपया फिर से प्रयास करें।"
+
+msgid "Enter a question before sending."
+msgstr "भेजने से पहले कोई प्रश्न लिखें।"
+
+msgid "Open public Civil Defence chatbot"
+msgstr "सार्वजनिक नागरिक सुरक्षा चैटबॉट खोलें"
+
+msgid "PUBLIC INFORMATION"
+msgstr "सार्वजनिक जानकारी"
+
+msgid "OFFICIAL SOURCES"
+msgstr "आधिकारिक स्रोत"
+
+msgid "Civil Defence and disaster preparedness"
+msgstr "नागरिक सुरक्षा और आपदा तैयारी"
+
+msgid "GOVERNMENT"
+msgstr "सरकारी"
+
+msgid "Ask about Civil Defence or disaster preparedness. Answers are based on approved government sources and include source links."
+msgstr "नागरिक सुरक्षा या आपदा तैयारी के बारे में पूछें। उत्तर स्वीकृत सरकारी स्रोतों पर आधारित हैं और उनमें स्रोत लिंक शामिल हैं।"
+
+msgid "Ask a Civil Defence question…"
+msgstr "नागरिक सुरक्षा से जुड़ा प्रश्न पूछें…"
+
+msgid "Question for the public Civil Defence assistant"
+msgstr "सार्वजनिक नागरिक सुरक्षा सहायक के लिए प्रश्न"
+
+msgid "Send question"
+msgstr "प्रश्न भेजें"
+
+msgid "Public information only · Do not share personal or emergency details"
+msgstr "केवल सार्वजनिक जानकारी · व्यक्तिगत या आपातकालीन विवरण साझा न करें"
+
+msgid "The public chatbot is unavailable until its shared rate-limit cache is configured."
+msgstr "साझा अनुरोध-सीमा कैश कॉन्फ़िगर होने तक सार्वजनिक चैटबॉट उपलब्ध नहीं है।"
+
+msgid "Please wait a moment before asking another question."
+msgstr "अगला प्रश्न पूछने से पहले कृपया कुछ देर प्रतीक्षा करें।"
+
+msgid "The public chatbot is temporarily unavailable. Please try again later."
+msgstr "सार्वजनिक चैटबॉट अभी अस्थायी रूप से उपलब्ध नहीं है। कृपया बाद में फिर प्रयास करें।"
+
+msgid "The chat request must use JSON."
+msgstr "चैट अनुरोध JSON प्रारूप में होना चाहिए।"
+
+msgid "The chat request is too large."
+msgstr "चैट अनुरोध बहुत बड़ा है।"
+
+msgid "Enter a question of 1 to 2,000 characters in valid JSON."
+msgstr "मान्य JSON में 1 से 2,000 अक्षरों का प्रश्न लिखें।"
+
+msgid "The public knowledge service is temporarily unavailable. Please try again later."
+msgstr "सार्वजनिक जानकारी सेवा अभी अस्थायी रूप से उपलब्ध नहीं है। कृपया बाद में फिर प्रयास करें।"
+
+msgid "I couldn't find reliable information about that in the approved Civil Defence sources. Try a Civil Defence topic or use the official links below."
+msgstr "स्वीकृत नागरिक सुरक्षा स्रोतों में इस विषय पर भरोसेमंद जानकारी नहीं मिली। नागरिक सुरक्षा से जुड़ा कोई विषय पूछें या नीचे दिए आधिकारिक लिंक देखें।"
+
+msgid "LISTENING"
+msgstr "सुन रहा है"
+
+msgid "Voice input and spoken replies are not available in this browser."
+msgstr "इस ब्राउज़र में आवाज़ से प्रश्न पूछना और उत्तर सुनना उपलब्ध नहीं है।"
+
+msgid "Microphone access was denied. Allow it in your browser settings and try again."
+msgstr "माइक्रोफ़ोन की अनुमति नहीं मिली। ब्राउज़र सेटिंग में अनुमति दें और फिर से प्रयास करें।"
+
+msgid "No speech was detected. Please try again."
+msgstr "कोई आवाज़ नहीं पहचानी गई। कृपया फिर से प्रयास करें।"
+
+msgid "Voice input failed. Please try again."
+msgstr "आवाज़ से प्रश्न दर्ज नहीं हो सका। कृपया फिर से प्रयास करें।"
+
+msgid "Start voice input"
+msgstr "आवाज़ से प्रश्न पूछना शुरू करें"
+
+msgid "Stop voice input"
+msgstr "आवाज़ सुनना बंद करें"
+
+msgid "Review your transcription, then send your question."
+msgstr "पहचाने गए प्रश्न की जाँच करें और फिर भेजें।"
+
+msgid "Voice transcription is handled by your browser and may use its speech service. Microphone permission is required."
+msgstr "आवाज़ की पहचान आपका ब्राउज़र करता है और इसके लिए उसकी वाक् सेवा का उपयोग हो सकता है। माइक्रोफ़ोन की अनुमति आवश्यक है।"
+
+msgid "Enter a question of 1 to 2,000 characters in valid JSON and, if selecting a language, choose English, Hindi, or Punjabi."
+msgstr "मान्य JSON में 1 से 2,000 अक्षरों का प्रश्न लिखें और भाषा चुनते समय अंग्रेज़ी, हिंदी या पंजाबी चुनें।"

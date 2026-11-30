@@ -1,0 +1,21 @@
+# Chandigarh SDMA page – disaster-management organisation information
+
+Category: Disaster Management
+Subcategory: Administrative responsibility and control room
+Source: Chandigarh Administration, SDMA page
+Source URL: https://chandigarh.gov.in/sdma
+Retrieved: 2026-11-30
+Extraction status: Extracted from official page search result; page open timed out during this run.
+
+## Information stated on the page
+
+- The Deputy Commissioner-cum-Director, Civil Defence, Chandigarh is described as the controller of the Civil Defence Organisation.
+- The office of the Deputy Commissioner, U.T., Chandigarh is entrusted with matters falling within the ambit of the Department of Disaster Management for the Union Territory of Chandigarh.
+- During a crisis, if the Deputy Commissioner is absent, the ADC or another officer on duty is to remain in overall charge of the Control Room.
+- The person in charge of the Control Room is described as responsible for implementing the stated Standard Operating Procedure and acting on its points for effective situation management.
+
+## Context stated on the page
+
+The page describes Chandigarh as vulnerable to earthquakes and other natural and human-made hazards, and refers to a City Disaster Management Plan, a multidisciplinary approach involving line departments and agencies, Warden Service, and a Disaster Management Cell.
+
+Caution: Treat this as a transcription of the webpage, not a substitute for the complete current SOP. Do not infer operational instructions beyond the source text.

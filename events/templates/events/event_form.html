@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}{% if is_new %}New Event{% else %}Edit Event{% endif %} — Warden Portal{% endblock %}
+{% block title %}{% if is_new %}{% trans "New Event" %}{% else %}{% trans "Edit Event" %}{% endif %} {% trans "— Warden Portal" %}{% endblock %}
 
 {% block extra_head %}
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -9,14 +10,13 @@
 {% block content %}
   <div class="event-form-page">
     <header class="event-form-heading">
-      <p class="event-form-kicker">Warden portal | Event management</p>
-      <h2>{% if is_new %}Create an event{% else %}Edit event{% endif %}</h2>
+      <p class="event-form-kicker">{% trans "Warden portal | Event management" %}</p>
+      <h2>{% if is_new %}{% trans "Create an event" %}{% else %}{% trans "Edit event" %}{% endif %}</h2>
       <p>
         {% if is_new %}
-          Add an event for Civil Defence volunteers. Set the schedule, venue,
-          and number of available places.
+          {% trans "Add an event for Civil Defence volunteers. Set the schedule, venue, and number of available places." %}
         {% else %}
-          Update the event details, volunteer places, or publication status.
+          {% trans "Update the event details, volunteer places, or publication status." %}
         {% endif %}
       </p>
     </header>
@@ -28,8 +28,8 @@
         <div class="event-form-section-title">
           <span>01</span>
           <div>
-            <h3>Event details</h3>
-            <p>Provide the information volunteers need to take part.</p>
+            <h3>{% trans "Event details" %}</h3>
+            <p>{% trans "Provide the information volunteers need to take part." %}</p>
           </div>
         </div>
 
@@ -38,8 +38,8 @@
             <div class="event-form-section-title event-form-capacity-title">
               <span>02</span>
               <div>
-                <h3>Volunteer arrangements</h3>
-                <p>Set the available places and event status.</p>
+                <h3>{% trans "Volunteer arrangements" %}</h3>
+                <p>{% trans "Set the available places and event status." %}</p>
               </div>
             </div>
           {% endif %}
@@ -54,8 +54,8 @@
         {% endfor %}
 
         <div class="event-form-actions">
-          <button type="submit" class="btn btn-gov-primary">{% if is_new %}Create event{% else %}Save changes{% endif %}</button>
-          <a href="{% url 'events:event_list' %}" class="btn btn-outline-secondary">Cancel</a>
+          <button type="submit" class="btn btn-gov-primary">{% if is_new %}{% trans "Create event" %}{% else %}{% trans "Save changes" %}{% endif %}</button>
+          <a href="{% url 'events:event_list' %}" class="btn btn-outline-secondary">{% trans "Cancel" %}</a>
         </div>
       </div>
     </form>

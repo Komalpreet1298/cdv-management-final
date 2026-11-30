@@ -1,0 +1,40 @@
+# Chandigarh Incident Response Team notification – excerpt
+
+Category: Disaster Management
+Subcategory: Incident Response System / officer responsibilities
+Source: Department of Public Relations, Chandigarh Administration
+Source URL: https://chdpr.gov.in/order/519
+Notification date: 2025-05-20
+Extraction status: Partial excerpt from the official notification page
+
+## Roles visible in the extracted official page text
+
+### Responsible Officer
+Officer listed: Chief Secretary, Union Territory Chandigarh
+Responsibilities listed:
+1. Overall in-charge of the Incident Response Team (IRT).
+2. Ensure effective coordination, decision-making, and implementation of the Incident Action Plan (IAP).
+
+### Additional Responsible Officer
+Officer listed: Home Secretary
+Responsibilities listed:
+1. Officiate as Responsible Officer in the absence of the permanent incumbent.
+2. Activate the Incident Response Team at State Headquarters when needed, with approval of the Responsible Officer.
+3. Coordinate with the Central Government for mobilisation of Armed Forces, air support, etc., when required, with approval of the Responsible Officer.
+
+### Incident Commander
+Officer listed: District Magistrate
+Responsibilities visible in the extracted page text:
+1. Issue standing orders in advance to departments and agencies for mobilisation of resources during an emergency, with approval of the Responsible Officer.
+2. Establish immediate priorities, including search and rescue and relief-distribution strategies.
+3. Brief higher authorities and request additional resources, if required.
+4. Establish an Incident Command Post at a suitable place and designate concerned officers.
+5. Ensure preparation of the Incident Action Plan.
+6. Ensure planning meetings with section heads at regular intervals.
+7. Authorise release of information to the media.
+8. Recommend demobilisation of the Incident Response Team.
+9. Approve and authorise implementation of the Incident Action Plan.
+10. Establish appropriate Incident Response System organisations based on span of control and incident scale.
+
+IMPORTANT LIMITATION:
+This is a partial transcription of the notification page extraction. The notification may contain further positions and responsibilities not included here. Retrieve and review the complete official notification before treating this file as complete.

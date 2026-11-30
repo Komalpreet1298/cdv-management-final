@@ -1,12 +1,13 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Civil Defence Leadership — CDVMS Chandigarh{% endblock %}
+{% block title %}{% trans "Civil Defence Leadership — CDVMS Chandigarh" %}{% endblock %}
 
 {% block content %}
   <header class="leadership-heading mb-4">
-    <p class="home-kicker mb-1">Chandigarh Civil Defence</p>
-    <h2 class="text-gov-maroon mb-2">District leadership and contacts</h2>
-    <p class="text-muted mb-0">Current office holders and official contact details maintained by the district administration.</p>
+    <p class="home-kicker mb-1">{% trans "Chandigarh Civil Defence" %}</p>
+    <h2 class="text-gov-maroon mb-2">{% trans "District leadership and contacts" %}</h2>
+    <p class="text-muted mb-0">{% trans "Current office holders and official contact details maintained by the district administration." %}</p>
   </header>
 
   <div class="row g-4">
@@ -30,8 +31,8 @@
     {% empty %}
       <div class="col-12">
         <div class="leadership-empty p-4 p-lg-5">
-          <h3 class="h5">The directory is being updated</h3>
-          <p class="mb-0">Current names and official contact details will appear here after they are verified and added by an administrator.</p>
+          <h3 class="h5">{% trans "The directory is being updated" %}</h3>
+          <p class="mb-0">{% trans "Current names and official contact details will appear here after they are verified and added by an administrator." %}</p>
         </div>
       </div>
     {% endfor %}
