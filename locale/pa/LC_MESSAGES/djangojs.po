@@ -1,0 +1,189 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 19:56+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: pa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\static\js\command-assistant.js:7
+#, fuzzy
+#| msgid "Voice chat ended because the page was closed."
+msgid "Voice chat ended; your microphone is off."
+msgstr "ਆਵਾਜ਼ ਚੈਟ ਮੁੱਕ ਗਈ; ਤੁਹਾਡਾ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਬੰਦ ਹੈ।"
+
+#: .\static\js\command-assistant.js:97
+msgid "Chat history could not be saved in this browser."
+msgstr "ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਚੈਟ ਇਤਿਹਾਸ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।"
+
+#: .\static\js\command-assistant.js:135
+msgid "On Reserve List"
+msgstr "ਰਾਖਵੀਂ ਸੂਚੀ ਵਿੱਚ"
+
+#: .\static\js\command-assistant.js:135
+msgid "✓ Opted In"
+msgstr "✓ ਸ਼ਾਮਲ ਹੋ ਗਏ"
+
+#: .\static\js\command-assistant.js:141
+msgid "left"
+msgstr "ਬਾਕੀ"
+
+#: .\static\js\command-assistant.js:150
+msgid "YOU"
+msgstr "ਤੁਸੀਂ"
+
+#: .\static\js\command-assistant.js:150 .\static\js\command-assistant.js:261
+msgid "OPS ASSISTANT"
+msgstr "ਕਾਰਜ ਸਹਾਇਕ"
+
+#: .\static\js\command-assistant.js:252
+msgid "Expand assistant"
+msgstr "ਸਹਾਇਕ ਨੂੰ ਵੱਡਾ ਕਰੋ"
+
+#: .\static\js\command-assistant.js:252
+msgid "Minimize assistant"
+msgstr "ਸਹਾਇਕ ਨੂੰ ਛੋਟਾ ਕਰੋ"
+
+#: .\static\js\command-assistant.js:260
+msgid "Assistant is responding"
+msgstr "ਸਹਾਇਕ ਜਵਾਬ ਦੇ ਰਿਹਾ ਹੈ"
+
+#: .\static\js\command-assistant.js:363
+msgid "This browser cannot stream microphone audio to Gemini Live."
+msgstr "ਇਹ ਬ੍ਰਾਊਜ਼ਰ Gemini Live ਨੂੰ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਆਡੀਓ ਨਹੀਂ ਭੇਜ ਸਕਦਾ।"
+
+#: .\static\js\command-assistant.js:425
+msgid "Gemini is speaking. You can interrupt at any time."
+msgstr "Gemini ਬੋਲ ਰਿਹਾ ਹੈ। ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਸਮੇਂ ਵਿਚਕਾਰ ਰੋਕ ਸਕਦੇ ਹੋ।"
+
+#: .\static\js\command-assistant.js:449
+msgid "Function request denied."
+msgstr "ਫੰਕਸ਼ਨ ਬੇਨਤੀ ਰੱਦ ਕੀਤੀ ਗਈ।"
+
+#: .\static\js\command-assistant.js:460
+msgid "The CDVMS data service is unavailable."
+msgstr "CDVMS ਡਾਟਾ ਸੇਵਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+
+#: .\static\js\command-assistant.js:471
+msgid "Preparing a response from authorized CDVMS data."
+msgstr "ਅਧਿਕਾਰਤ CDVMS ਡਾਟੇ ਤੋਂ ਜਵਾਬ ਤਿਆਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ।"
+
+#: .\static\js\command-assistant.js:480 .\static\js\command-assistant.js:509
+msgid "Listening. Speak naturally; you can interrupt Gemini."
+msgstr "ਸੁਣ ਰਿਹਾ ਹੈ। ਸੁਭਾਵਿਕ ਤੌਰ 'ਤੇ ਬੋਲੋ; ਤੁਸੀਂ Gemini ਨੂੰ ਵਿਚਕਾਰ ਰੋਕ ਸਕਦੇ ਹੋ।"
+
+#: .\static\js\command-assistant.js:492
+msgid "Gemini Live sent an unreadable response. Please reconnect."
+msgstr "Gemini Live ਨੇ ਨਾ ਪੜ੍ਹਿਆ ਜਾ ਸਕਣ ਵਾਲਾ ਜਵਾਬ ਭੇਜਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕਨੈਕਟ ਕਰੋ।"
+
+#: .\static\js\command-assistant.js:497
+msgid "Gemini Live reported a session error. Check API access and limits."
+msgstr "Gemini Live ਨੇ ਸੈਸ਼ਨ ਦੀ ਗੜਬੜ ਦੱਸੀ। API ਪਹੁੰਚ ਅਤੇ ਸੀਮਾਵਾਂ ਜਾਂਚੋ।"
+
+#: .\static\js\command-assistant.js:521
+msgid "Listening to you…"
+msgstr "ਤੁਹਾਡੀ ਗੱਲ ਸੁਣ ਰਿਹਾ ਹੈ…"
+
+#: .\static\js\command-assistant.js:526
+msgid "Gemini is thinking."
+msgstr "Gemini ਸੋਚ ਰਿਹਾ ਹੈ।"
+
+#: .\static\js\command-assistant.js:529
+msgid "Checking authorized CDVMS records."
+msgstr "ਅਧਿਕਾਰਤ CDVMS ਰਿਕਾਰਡਾਂ ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ।"
+
+#: .\static\js\command-assistant.js:545
+msgid "Listening. Gemini was interrupted."
+msgstr "ਸੁਣ ਰਿਹਾ ਹੈ। Gemini ਨੂੰ ਵਿਚਕਾਰ ਰੋਕਿਆ ਗਿਆ।"
+
+#: .\static\js\command-assistant.js:551
+msgid "Gemini is responding."
+msgstr "Gemini ਜਵਾਬ ਦੇ ਰਿਹਾ ਹੈ।"
+
+#: .\static\js\command-assistant.js:572
+msgid "Real-time voice requires a supported browser on HTTPS or localhost."
+msgstr "ਰੀਅਲ-ਟਾਈਮ ਆਵਾਜ਼ ਲਈ HTTPS ਜਾਂ localhost 'ਤੇ ਸਮਰਥਿਤ ਬ੍ਰਾਊਜ਼ਰ ਚਾਹੀਦਾ ਹੈ।"
+
+#: .\static\js\command-assistant.js:600
+msgid "Requesting microphone permission…"
+msgstr "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਮੰਗੀ ਜਾ ਰਹੀ ਹੈ…"
+
+#: .\static\js\command-assistant.js:634
+msgid "Could not start Gemini Live."
+msgstr "Gemini Live ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ।"
+
+#: .\static\js\command-assistant.js:644
+msgid "Gemini Live setup timed out. Please try again."
+msgstr "Gemini Live ਸੈੱਟਅੱਪ ਦਾ ਸਮਾਂ ਮੁੱਕ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+#: .\static\js\command-assistant.js:649
+msgid "Could not connect to Gemini Live. Check your network and API access."
+msgstr "Gemini Live ਨਾਲ ਕਨੈਕਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣਾ ਨੈੱਟਵਰਕ ਅਤੇ API ਪਹੁੰਚ ਜਾਂਚੋ।"
+
+#: .\static\js\command-assistant.js:654
+msgid "Gemini Live session ended."
+msgstr "Gemini Live ਸੈਸ਼ਨ ਮੁੱਕ ਗਿਆ।"
+
+#: .\static\js\command-assistant.js:655
+msgid "Gemini Live closed the session. Check API limits and try again."
+msgstr "Gemini Live ਨੇ ਸੈਸ਼ਨ ਬੰਦ ਕਰ ਦਿੱਤਾ। API ਸੀਮਾਵਾਂ ਜਾਂਚੋ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+#: .\static\js\command-assistant.js:661
+msgid ""
+"Microphone permission was denied. Allow microphone access and try again."
+msgstr "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਰੱਦ ਹੋ ਗਈ। ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਪਹੁੰਚ ਦਿਓ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+#: .\static\js\command-assistant.js:663
+msgid "No microphone was found for this device."
+msgstr "ਇਸ ਡਿਵਾਈਸ ਲਈ ਕੋਈ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਨਹੀਂ ਮਿਲਿਆ।"
+
+#: .\static\js\command-assistant.js:665
+msgid "The microphone is busy or unavailable."
+msgstr "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਵਿਅਸਤ ਹੈ ਜਾਂ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+
+#: .\static\js\command-assistant.js:667
+msgid "Voice chat was cancelled."
+msgstr "ਆਵਾਜ਼ ਚੈਟ ਰੱਦ ਕਰ ਦਿੱਤੀ ਗਈ।"
+
+#: .\static\js\command-assistant.js:668
+msgid "Could not start the live voice session."
+msgstr "ਲਾਈਵ ਆਵਾਜ਼ ਸੈਸ਼ਨ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ।"
+
+#: .\static\js\command-assistant.js:686
+msgid "Connecting to secure operations services…"
+msgstr "ਸੁਰੱਖਿਅਤ ਕਾਰਜ ਸੇਵਾਵਾਂ ਨਾਲ ਕਨੈਕਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…"
+
+#: .\static\js\command-assistant.js:708
+msgid "The assistant could not complete this request."
+msgstr "ਸਹਾਇਕ ਇਹ ਬੇਨਤੀ ਪੂਰੀ ਨਹੀਂ ਕਰ ਸਕਿਆ।"
+
+#: .\static\js\command-assistant.js:713
+msgid "No response was returned."
+msgstr "ਕੋਈ ਜਵਾਬ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋਇਆ।"
+
+#: .\static\js\command-assistant.js:718
+msgid "Verified CDVMS database response"
+msgstr "CDVMS ਡਾਟਾਬੇਸ ਤੋਂ ਪ੍ਰਮਾਣਿਤ ਜਵਾਬ"
+
+#: .\static\js\command-assistant.js:718
+msgid "Response received"
+msgstr "ਜਵਾਬ ਪ੍ਰਾਪਤ ਹੋਇਆ"
+
+#: .\static\js\command-assistant.js:722
+msgid "Connection unavailable. Check your connection and try again."
+msgstr "ਕਨੈਕਸ਼ਨ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+#: .\static\js\command-assistant.js:764
+msgid "Voice chat ended because the page was closed."
+msgstr "ਪੰਨਾ ਬੰਦ ਹੋਣ ਕਾਰਨ ਆਵਾਜ਼ ਚੈਟ ਮੁੱਕ ਗਈ।"

@@ -1,23 +1,22 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Application Received — Civil Defence{% endblock %}
+{% block title %}{% trans "Application Received — Civil Defence" %}{% endblock %}
 
 {% block content %}
   <div class="row justify-content-center">
     <div class="col-lg-6 text-center">
       <div class="card mt-4">
         <div class="card-body py-5">
-          <h2 class="text-gov-maroon mb-3">Application Received ✓</h2>
+          <h2 class="text-gov-maroon mb-3">{% trans "Application Received ✓" %}</h2>
           <p class="lead">
-            Thank you, <strong>{{ application.name }}</strong>. Your enrolment
-            application has been submitted successfully.
+            {% trans "Thank you," %} <strong>{{ application.name }}</strong>{% trans ". Your enrolment application has been submitted successfully." %}
           </p>
           <p>
-            A Warden Head of the District Civil Defence Corps will review it.
-            If approved, log in using <strong>{{ application.name }}</strong>
-            as your username and the password you set during enrolment.
+            {% trans "A Warden Head of the District Civil Defence Corps will review it. If approved, log in using" %} <strong>{{ application.name }}</strong>
+            {% trans "as your username and the password you set during enrolment." %}
           </p>
-          <a href="{% url 'enrolment:home' %}" class="btn btn-gov-primary mt-2">Back to Home</a>
+          <a href="{% url 'enrolment:home' %}" class="btn btn-gov-primary mt-2">{% trans "Back to Home" %}</a>
         </div>
       </div>
     </div>

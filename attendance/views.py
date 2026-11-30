@@ -8,6 +8,7 @@ from django.core.paginator import Paginator
 from django.db.models import Count, Q
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 from openpyxl import Workbook
 
@@ -166,7 +167,8 @@ def event_attendance_add_volunteer(request, event_id):
     )
     messages.success(
         request,
-        f"{volunteer.get_full_name() or volunteer.username} added to attendance.",
+        _("%(volunteer)s added to attendance.")
+        % {"volunteer": volunteer.get_full_name() or volunteer.username},
     )
     return redirect("attendance:event_attendance", event_id=event.id)
 
@@ -179,7 +181,7 @@ def event_attendance_mark(request, event_id, attendance_id, new_status):
     attendance = get_object_or_404(Attendance, id=attendance_id, event=event)
 
     if new_status not in {choice[0] for choice in Attendance.Status.choices}:
-        messages.error(request, "Invalid attendance status.")
+        messages.error(request, _("Invalid attendance status."))
         return redirect("attendance:event_attendance", event_id=event.id)
 
     attendance.status = new_status
@@ -194,7 +196,10 @@ def event_attendance_mark(request, event_id, attendance_id, new_status):
         attendance.id,
         f"Marked attendance for {attendance.volunteer.get_full_name() or attendance.volunteer.username} at {event.title} as {attendance.get_status_display()}.",
     )
-    messages.success(request, f"Attendance marked as {attendance.get_status_display()}.")
+    messages.success(
+        request,
+        _("Attendance marked as %(status)s.") % {"status": attendance.get_status_display()},
+    )
     return redirect("attendance:event_attendance", event_id=event.id)
 
 

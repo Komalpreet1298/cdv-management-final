@@ -6,6 +6,7 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from accounts.decorators import role_required
@@ -47,7 +48,7 @@ def event_create(request):
     form = EventForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         event = create_event(request.user, form)
-        messages.success(request, f"Event '{event.title}' created.")
+        messages.success(request, _("Event '%(title)s' created.") % {"title": event.title})
         return redirect("events:event_list")
     return render(request, "events/event_form.html", {"form": form, "is_new": True})
 
@@ -67,7 +68,7 @@ def event_edit(request, event_id):
             event.id,
             f"Updated event '{event.title}'.",
         )
-        messages.success(request, f"Event '{event.title}' updated.")
+        messages.success(request, _("Event '%(title)s' updated.") % {"title": event.title})
         return redirect("events:event_list")
     return render(request, "events/event_form.html", {"form": form, "is_new": False})
 
@@ -110,7 +111,10 @@ def optin_set_status(request, optin_id, new_status):
     except OptInError as e:
         messages.error(request, str(e))
     else:
-        messages.success(request, f"Entry updated ({optin.get_status_display()}).")
+        messages.success(
+            request,
+            _("Entry updated (%(status)s).") % {"status": optin.get_status_display()},
+        )
     return redirect("events:event_optins", event_id=optin.event_id)
 
 
@@ -122,7 +126,7 @@ def event_manual_attendance_add(request, event_id):
     notes = (request.POST.get("notes") or "").strip()
 
     if not volunteer_id:
-        messages.error(request, "Please choose a volunteer to add.")
+        messages.error(request, _("Please choose a volunteer to add."))
         return redirect("events:event_optins", event_id=event.id)
 
     volunteer = get_object_or_404(User, id=volunteer_id, role=User.Role.VOLUNTEER)
@@ -136,7 +140,7 @@ def event_manual_attendance_add(request, event_id):
             notes=notes,
         )
     except Exception as exc:  # pragma: no cover - defensive UI safety net
-        messages.error(request, f"Could not add volunteer: {exc}")
+        messages.error(request, _("Could not add volunteer: %(error)s") % {"error": exc})
         return redirect("events:event_optins", event_id=event.id)
 
     log_audit_action(
@@ -148,7 +152,11 @@ def event_manual_attendance_add(request, event_id):
         event.id,
         f"Assigned {volunteer.get_full_name() or volunteer.username} to the attendance sheet for {event.title}.",
     )
-    messages.success(request, f"{volunteer.get_full_name() or volunteer.username} added to the attendance sheet.")
+    messages.success(
+        request,
+        _("%(volunteer)s added to the attendance sheet.")
+        % {"volunteer": volunteer.get_full_name() or volunteer.username},
+    )
     return redirect("events:event_optins", event_id=event.id)
 
 
@@ -194,9 +202,9 @@ def optin_action(request, event_id):
         messages.error(request, str(e))
     else:
         if result.status == EventOptIn.Status.RESERVE:
-            messages.info(request, "Slots are full — you are on the reserve list.")
+            messages.info(request, _("Slots are full — you are on the reserve list."))
         else:
-            messages.success(request, "You have opted in successfully!")
+            messages.success(request, _("You have opted in successfully!"))
     return redirect("events:dashboard_events")
 
 
@@ -299,7 +307,7 @@ def event_media(request, event_id):
             item.id,
             f"Uploaded media for event '{event.title}'.",
         )
-        messages.success(request, "Photo uploaded.")
+        messages.success(request, _("Photo uploaded."))
         return redirect("events:event_media", event_id=event.id)
     return render(
         request,
@@ -315,5 +323,5 @@ def media_delete(request, media_id):
     event_id = item.event_id
     item.image.delete(save=False)  # also removes the file from /media
     item.delete()
-    messages.success(request, "Photo deleted.")
+    messages.success(request, _("Photo deleted."))
     return redirect("events:event_media", event_id=event_id)

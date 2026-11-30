@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Attendance: {{ event.title }} — Warden Portal{% endblock %}
+{% block title %}{% trans "Attendance:" %} {{ event.title }} {% trans "— Warden Portal" %}{% endblock %}
 
 {% block content %}
   <div class="d-flex justify-content-between align-items-center mb-4">
@@ -11,35 +12,35 @@
       </p>
     </div>
     <div class="d-flex gap-2">
-      <a href="{% url 'attendance:event_attendance_export' event.id %}" class="btn btn-gov-success">Export Excel</a>
-      <a href="{% url 'events:event_optins' event.id %}" class="btn btn-gov-outline">Back to volunteer list</a>
+      <a href="{% url 'attendance:event_attendance_export' event.id %}" class="btn btn-gov-success">{% trans "Export Excel" %}</a>
+      <a href="{% url 'events:event_optins' event.id %}" class="btn btn-gov-outline">{% trans "Back to volunteer list" %}</a>
     </div>
   </div>
 
   <div class="card shadow-sm mb-4">
     <div class="card-body">
-      <h5 class="card-title mb-3">Add extra volunteer</h5>
+      <h5 class="card-title mb-3">{% trans "Add extra volunteer" %}</h5>
       <form method="post" action="{% url 'attendance:event_attendance_add_volunteer' event.id %}" class="row g-2 align-items-end">
         {% csrf_token %}
         <div class="col-md-6">
-          <label for="volunteer_id" class="form-label">Volunteer</label>
+          <label for="volunteer_id" class="form-label">{% trans "Volunteer" %}</label>
           <select id="volunteer_id" name="volunteer_id" class="form-select" required>
-            <option value="">Select a volunteer</option>
+            <option value="">{% trans "Select a volunteer" %}</option>
             {% for volunteer in available_volunteers %}
               <option value="{{ volunteer.id }}">
                 {{ volunteer.get_full_name|default:volunteer.username }} ({{ volunteer.username }})
               </option>
             {% empty %}
-              <option value="" disabled>No additional volunteers available</option>
+              <option value="" disabled>{% trans "No additional volunteers available" %}</option>
             {% endfor %}
           </select>
         </div>
         <div class="col-md-4">
-          <label for="notes" class="form-label">Notes</label>
+          <label for="notes" class="form-label">{% trans "Notes" %}</label>
           <input id="notes" name="notes" type="text" class="form-control" placeholder="Reason for adding volunteer">
         </div>
         <div class="col-md-2">
-          <button type="submit" class="btn btn-gov-primary w-100">Add volunteer</button>
+          <button type="submit" class="btn btn-gov-primary w-100">{% trans "Add volunteer" %}</button>
         </div>
       </form>
     </div>
@@ -50,12 +51,12 @@
       <table class="table table-hover align-middle mb-0">
         <thead class="table-light">
           <tr>
-            <th>Volunteer</th>
-            <th>Selection</th>
-            <th>Current Status</th>
-            <th>Notes</th>
-            <th>Marked By</th>
-            <th class="text-end">Actions</th>
+            <th>{% trans "Volunteer" %}</th>
+            <th>{% trans "Selection" %}</th>
+            <th>{% trans "Current Status" %}</th>
+            <th>{% trans "Notes" %}</th>
+            <th>{% trans "Marked By" %}</th>
+            <th class="text-end">{% trans "Actions" %}</th>
           </tr>
         </thead>
         <tbody>
@@ -80,7 +81,7 @@
                 {% if row.marked_by %}
                   {{ row.marked_by.get_full_name|default:row.marked_by.username }}
                 {% else %}
-                  <span class="text-muted">Not marked yet</span>
+                  <span class="text-muted">{% trans "Not marked yet" %}</span>
                 {% endif %}
               </td>
               <td class="text-end">
@@ -100,7 +101,7 @@
             </tr>
           {% empty %}
             <tr>
-              <td colspan="6" class="text-center text-muted py-4">No attendance records yet for this event.</td>
+              <td colspan="6" class="text-center text-muted py-4">{% trans "No attendance records yet for this event." %}</td>
             </tr>
           {% endfor %}
         </tbody>

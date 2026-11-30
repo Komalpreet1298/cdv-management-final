@@ -11,6 +11,7 @@ import re
 from django import forms
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth.password_validation import validate_password
+from django.utils.translation import gettext_lazy as _
 
 from .models import EnrolmentApplication
 
@@ -22,16 +23,16 @@ PHONE_RE = re.compile(r"^(?:\+91|0)?[\s-]?[6-9]\d{9}$")
 
 class EnrolmentApplicationForm(forms.ModelForm):
     name = forms.CharField(
-        label="Username",
-        help_text="This exact value will be used to log in after approval.",
+        label=_("Username"),
+        help_text=_("This exact value will be used to log in after approval."),
     )
     password = forms.CharField(
-        label="Create password",
+        label=_("Create password"),
         widget=forms.PasswordInput,
-        help_text="Use at least 8 characters. You will use this password to log in after approval.",
+        help_text=_("Use at least 8 characters. You will use this password to log in after approval."),
     )
     password_confirmation = forms.CharField(
-        label="Confirm password",
+        label=_("Confirm password"),
         widget=forms.PasswordInput,
     )
 
@@ -40,6 +41,11 @@ class EnrolmentApplicationForm(forms.ModelForm):
         # Citizens only fill these four; status/applied_at/reviewed_by are set
         # by the system, never by the person applying.
         fields = ["name", "phone", "email", "address", "password", "password_confirmation"]
+        labels = {
+            "phone": _("Phone"),
+            "email": _("Email"),
+            "address": _("Address"),
+        }
 
     def clean_password(self):
         password = self.cleaned_data["password"]
@@ -51,7 +57,7 @@ class EnrolmentApplicationForm(forms.ModelForm):
         password = cleaned_data.get("password")
         confirmation = cleaned_data.get("password_confirmation")
         if password and confirmation and password != confirmation:
-            self.add_error("password_confirmation", "The passwords do not match.")
+            self.add_error("password_confirmation", _("The passwords do not match."))
         return cleaned_data
 
     def save(self, commit=True):
@@ -66,7 +72,7 @@ class EnrolmentApplicationForm(forms.ModelForm):
         raw = self.cleaned_data["phone"].strip()
         if not PHONE_RE.match(raw.replace(" ", "").replace("-", "")):
             raise forms.ValidationError(
-                "Enter a valid 10-digit Indian mobile number (e.g. 9876543210)."
+                _("Enter a valid 10-digit Indian mobile number (e.g. 9876543210).")
             )
         digits = re.sub(r"\D", "", raw)[-10:]  # keep just the 10 local digits
         return digits
@@ -77,12 +83,12 @@ class EnrolmentApplicationForm(forms.ModelForm):
         from django.contrib.auth import get_user_model
 
         if get_user_model().objects.filter(username=username).exists():
-            raise forms.ValidationError("That username is already in use. Choose another one.")
+            raise forms.ValidationError(_("That username is already in use. Choose another one."))
         if EnrolmentApplication.objects.filter(
             name=username,
             status=EnrolmentApplication.Status.PENDING,
         ).exists():
             raise forms.ValidationError(
-                "That username already has a pending application. Choose another one."
+                _("That username already has a pending application. Choose another one.")
             )
         return username

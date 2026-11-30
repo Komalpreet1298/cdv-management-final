@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Upcoming Events — Volunteer Portal{% endblock %}
+{% block title %}{% trans "Upcoming Events — Volunteer Portal" %}{% endblock %}
 
 {% block content %}
-  <h2 class="text-gov-maroon mb-1">Upcoming Events</h2>
-  <p class="text-muted">Opt in to the events you can serve at. When slots are full, you join the reserve list.</p>
+  <h2 class="text-gov-maroon mb-1">{% trans "Upcoming Events" %}</h2>
+  <p class="text-muted">{% trans "Opt in to the events you can serve at. When slots are full, you join the reserve list." %}</p>
 
   <div class="row g-4">
     {% for item in event_items %}
@@ -13,7 +14,7 @@
         <div class="card h-100">
           <div class="card-header card-header-gov d-flex justify-content-between">
             <span>{{ event.event_date|date:"d M Y" }}{% if event.event_time %} · {{ event.event_time|time:"H:i" }}{% endif %}</span>
-            <span data-event-slots-left>{{ event.slots_left }} left</span>
+            <span data-event-slots-left>{{ event.slots_left }} {% trans "left" %}</span>
           </div>
           <div class="card-body">
             <h5 class="card-title">{{ event.title }}</h5>
@@ -22,16 +23,16 @@
           </div>
           <div class="card-footer bg-white">
             {% if my_status == 'opted_in' %}
-              <button class="btn btn-success w-100" disabled>✓ Opted In</button>
+              <button class="btn btn-success w-100" disabled>{% trans "✓ Opted In" %}</button>
             {% elif my_status == 'reserve' %}
-              <button class="btn btn-warning w-100" disabled>On Reserve List</button>
+              <button class="btn btn-warning w-100" disabled>{% trans "On Reserve List" %}</button>
             {% else %}
               {# Server-side enforcement: the view re-checks slots under a row lock, so even a forced POST cannot overfill the event. #}
               <form method="post" action="{% url 'events:optin' event.id %}">
                 {% csrf_token %}
                 <button type="submit" class="btn btn-gov-primary w-100"
                         {% if event.slots_left == 0 %}title="Slots full — you will join the reserve list"{% endif %}>
-                  {% if event.slots_left == 0 %}Slots Full — Join Reserve{% else %}Opt In{% endif %}
+                  {% if event.slots_left == 0 %}{% trans "Slots Full — Join Reserve" %}{% else %}{% trans "Opt In" %}{% endif %}
                 </button>
               </form>
             {% endif %}
@@ -40,7 +41,7 @@
       </div>
       {% endwith %}
     {% empty %}
-      <div class="col-12"><p class="text-center text-muted py-4">No upcoming events right now — check back soon.</p></div>
+      <div class="col-12"><p class="text-center text-muted py-4">{% trans "No upcoming events right now — check back soon." %}</p></div>
     {% endfor %}
   </div>
 {% endblock %}

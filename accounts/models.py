@@ -12,6 +12,7 @@ from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
 
 from .storage import PrivateTrainingDocumentStorage
 from .validators import validate_training_document
@@ -36,17 +37,17 @@ class User(AbstractUser):
     class Role(models.TextChoices):
         """The four system roles from the design doc."""
 
-        VOLUNTEER = "volunteer", "Volunteer"
-        WARDEN = "warden", "Warden Head"
-        SDM_DC = "sdm_dc", "SDM / DC"
-        OFFICIAL = "official", "Govt Official"  # read-only, post-MVP
+        VOLUNTEER = "volunteer", _("Volunteer")
+        WARDEN = "warden", _("Warden Head")
+        SDM_DC = "sdm_dc", _("SDM / DC")
+        OFFICIAL = "official", _("Govt Official")  # read-only, post-MVP
 
     # New citizens always become volunteers; staff roles are assigned by hand.
     role = models.CharField(
         max_length=20,
         choices=Role.choices,
         default=Role.VOLUNTEER,
-        help_text="Controls which portal/routes this account can access.",
+        help_text=_("Controls which portal/routes this account can access."),
     )
 
     # Indian phone numbers: 10 digits, optionally written with +91 prefix.
@@ -75,8 +76,8 @@ class VolunteerProfile(models.Model):
     """Extra details attached to a User whose role is 'volunteer'."""
 
     class Status(models.TextChoices):
-        ACTIVE = "active", "Active"
-        INACTIVE = "inactive", "Inactive"  # e.g. left the corps
+        ACTIVE = "active", _("Active")
+        INACTIVE = "inactive", _("Inactive")  # e.g. left the corps
 
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
@@ -134,9 +135,9 @@ class VolunteerProfileChangeRequest(models.Model):
     """A monthly volunteer profile update awaiting staff review."""
 
     class Status(models.TextChoices):
-        PENDING = "pending", "Pending"
-        APPROVED = "approved", "Approved"
-        REJECTED = "rejected", "Rejected"
+        PENDING = "pending", _("Pending")
+        APPROVED = "approved", _("Approved")
+        REJECTED = "rejected", _("Rejected")
 
     volunteer = models.ForeignKey(
         VolunteerProfile,
@@ -206,7 +207,7 @@ class VolunteerTraining(models.Model):
 
     def clean(self):
         if self.expires_on and self.completed_on and self.expires_on < self.completed_on:
-            raise ValidationError({"expires_on": "Expiry date cannot be before completion date."})
+            raise ValidationError({"expires_on": _("Expiry date cannot be before completion date.")})
 
     @property
     def status(self):
@@ -214,8 +215,8 @@ class VolunteerTraining(models.Model):
         from django.utils import timezone
 
         if self.expires_on and self.expires_on < timezone.localdate():
-            return "Expired"
-        return "Valid"
+            return _("Expired")
+        return _("Valid")
 
     def __str__(self):
         return f"{self.name} — {self.volunteer}"
@@ -246,10 +247,10 @@ class VolunteerAvailability(models.Model):
 
     def clean(self):
         if self.start_time and self.end_time and self.start_time >= self.end_time:
-            raise ValidationError({"end_time": "End time must be later than start time."})
+            raise ValidationError({"end_time": _("End time must be later than start time.")})
 
     def __str__(self):
-        state = "Available" if self.is_available else "Unavailable"
+        state = _("Available") if self.is_available else _("Unavailable")
         return f"{self.volunteer} — {self.date} {self.start_time}-{self.end_time} ({state})"
 
 
@@ -257,17 +258,17 @@ class AuditLog(models.Model):
     """A simple, readable audit trail for admin actions across the CDVMS workflow."""
 
     class Action(models.TextChoices):
-        CREATED = "Created", "Created"
-        UPDATED = "Updated", "Updated"
-        DELETED = "Deleted", "Deleted"
-        APPROVED = "Approved", "Approved"
-        REJECTED = "Rejected", "Rejected"
-        ASSIGNED = "Assigned", "Assigned"
-        OPTED_IN = "Opted In", "Opted In"
-        RESERVE = "Reserve", "Reserve"
-        CANCELLED = "Cancelled", "Cancelled"
-        UPLOADED = "Uploaded", "Uploaded"
-        MARKED = "Marked", "Marked"
+        CREATED = "Created", _("Created")
+        UPDATED = "Updated", _("Updated")
+        DELETED = "Deleted", _("Deleted")
+        APPROVED = "Approved", _("Approved")
+        REJECTED = "Rejected", _("Rejected")
+        ASSIGNED = "Assigned", _("Assigned")
+        OPTED_IN = "Opted In", _("Opted In")
+        RESERVE = "Reserve", _("Reserve")
+        CANCELLED = "Cancelled", _("Cancelled")
+        UPLOADED = "Uploaded", _("Uploaded")
+        MARKED = "Marked", _("Marked")
 
     actor = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -277,8 +278,8 @@ class AuditLog(models.Model):
         related_name="audit_actions",
     )
     action = models.CharField(max_length=30, choices=Action.choices)
-    module_name = models.CharField(max_length=50, help_text="Domain/module affected.")
-    object_name = models.CharField(max_length=200, help_text="Human-readable name of the object.")
+    module_name = models.CharField(max_length=50, help_text=_("Domain/module affected."))
+    object_name = models.CharField(max_length=200, help_text=_("Human-readable name of the object."))
     object_type = models.CharField(max_length=50, blank=True)
     object_id = models.PositiveIntegerField(null=True, blank=True)
     details = models.TextField(blank=True)

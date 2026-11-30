@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load static %}
 
-{% block title %}About Civil Defence — CDVMS Chandigarh{% endblock %}
+{% block title %}{% trans "About Civil Defence — CDVMS Chandigarh" %}{% endblock %}
 {% block main_padding_class %}p-0{% endblock %}
 {% block main_container_class %}container-fluid px-0{% endblock %}
 
@@ -9,14 +10,14 @@
 <div class="about-public-page">
   <header class="about-title-banner">
     <div class="container-fluid home-section-gutter py-4 py-lg-5">
-      <p class="home-kicker mb-1">Chandigarh Civil Defence</p>
-      <h2 class="display-6 fw-bold mb-2">About Civil Defence</h2>
-      <p class="lead mb-0">Preparedness and community service before, during, and after emergencies.</p>
+      <p class="home-kicker mb-1">{% trans "Chandigarh Civil Defence" %}</p>
+      <h2 class="display-6 fw-bold mb-2">{% trans "About Civil Defence" %}</h2>
+      <p class="lead mb-0">{% trans "Preparedness and community service before, during, and after emergencies." %}</p>
     </div>
   </header>
 
   {% if brand_logos %}
-    <div class="brand-logo-strip" aria-label="Government and Civil Defence logos">
+    <div class="brand-logo-strip" aria-label="{% trans 'Government and Civil Defence logos' %}">
       <div class="container-fluid home-section-gutter d-flex align-items-center justify-content-center flex-wrap gap-4 py-3">
         {% for logo in brand_logos %}
           <img src="{% static logo.path %}" alt="{{ logo.label }}" class="brand-logo">
@@ -30,86 +31,64 @@
       <div class="row g-4 g-xl-5">
         <div class="col-lg-8">
           <section class="about-topic mb-4">
-            <p class="home-kicker mb-1">Background</p>
-            <h3>How Civil Defence developed</h3>
+            <p class="home-kicker mb-1">{% trans "Background" %}</p>
+            <h3>{% trans "How Civil Defence developed" %}</h3>
             <p class="mb-0">
-              Civil Defence in India grew from the need to prepare communities
-              for emergencies and protect people and essential services. The
-              Ministry of Home Affairs established its Directorate General for
-              Civil Defence in 1962. The Civil Defence Act, 1968 provides the
-              legal basis for protective measures and for organizing Civil
-              Defence Corps across the country.
+              {% trans "Civil Defence in India grew from the need to prepare communities for emergencies and protect people and essential services. The Ministry of Home Affairs established its Directorate General for Civil Defence in 1962. The Civil Defence Act, 1968 provides the legal basis for protective measures and for organizing Civil Defence Corps across the country." %}
             </p>
           </section>
 
           <section class="about-topic mb-4">
-            <p class="home-kicker mb-1">Law and policy</p>
-            <h3>A framework for public protection</h3>
+            <p class="home-kicker mb-1">{% trans "Law and policy" %}</p>
+            <h3>{% trans "A framework for public protection" %}</h3>
             <p class="mb-0">
-              The Act and its rules set out how Civil Defence measures may be
-              organized. Later amendments added disaster management to the
-              Corps’ responsibilities while retaining its core protective role.
-              Current rules, notifications and policy documents are published
-              by the Government of India and should be checked at their source.
+              {% trans "The Act and its rules set out how Civil Defence measures may be organized. Later amendments added disaster management to the Corps’ responsibilities while retaining its core protective role. Current rules, notifications and policy documents are published by the Government of India and should be checked at their source." %}
             </p>
           </section>
 
           <section class="about-topic mb-4">
-            <p class="home-kicker mb-1">Purpose and role</p>
-            <h3>Protecting people and supporting response</h3>
+            <p class="home-kicker mb-1">{% trans "Purpose and role" %}</p>
+            <h3>{% trans "Protecting people and supporting response" %}</h3>
             <p class="mb-0">
-              Civil Defence works to save lives, reduce harm to property and
-              essential services, and help communities remain prepared. Its
-              work includes public awareness, local exercises, support to the
-              administration, and assistance during response and recovery from
-              natural or human-caused emergencies. In wartime, the Corps also
-              supports civil protection and the administration’s emergency work.
+              {% trans "Civil Defence works to save lives, reduce harm to property and essential services, and help communities remain prepared. Its work includes public awareness, local exercises, support to the administration, and assistance during response and recovery from natural or human-caused emergencies. In wartime, the Corps also supports civil protection and the administration’s emergency work." %}
             </p>
           </section>
 
           <section class="about-topic mb-4">
-            <p class="home-kicker mb-1">Organization</p>
-            <h3>A trained volunteer service</h3>
+            <p class="home-kicker mb-1">{% trans "Organization" %}</p>
+            <h3>{% trans "A trained volunteer service" %}</h3>
             <p class="mb-0">
-              Civil Defence is organized mainly around volunteers, supported by
-              a smaller paid staff. State and Union Territory administrations
-              raise, organize and train their Corps. Local wardens and other
-              trained personnel help coordinate community-level preparedness
-              and activities.
+              {% trans "Civil Defence is organized mainly around volunteers, supported by a smaller paid staff. State and Union Territory administrations raise, organize and train their Corps. Local wardens and other trained personnel help coordinate community-level preparedness and activities." %}
             </p>
           </section>
 
           <section class="about-topic">
-            <p class="home-kicker mb-1">Training and support</p>
-            <h3>Building readiness through practice</h3>
+            <p class="home-kicker mb-1">{% trans "Training and support" %}</p>
+            <h3>{% trans "Building readiness through practice" %}</h3>
             <p class="mb-0">
-              Training and exercises help volunteers learn how to assist safely
-              and work with response agencies. Training is delivered at local,
-              state and national levels. Government assistance and programmes
-              are governed by current notifications; historical scheme amounts
-              and time periods are not presented here as current policy.
+              {% trans "Training and exercises help volunteers learn how to assist safely and work with response agencies. Training is delivered at local, state and national levels. Government assistance and programmes are governed by current notifications; historical scheme amounts and time periods are not presented here as current policy." %}
             </p>
           </section>
         </div>
 
         <aside class="col-lg-4">
           <div class="about-source-card">
-            <h3 class="h5">Official information</h3>
-            <p>For the full official text, current rules, policy documents and programme notices, use these Government of India sources.</p>
+            <h3 class="h5">{% trans "Official information" %}</h3>
+            <p>{% trans "For the full official text, current rules, policy documents and programme notices, use these Government of India sources." %}</p>
             <ul class="list-unstyled mb-0">
-              <li><a href="https://civildefencevolunteers.gov.in/About_Civil_Defence.aspx">About Civil Defence</a></li>
-              <li><a href="https://dgfscdhg.gov.in/acts-rules">Acts &amp; Rules</a></li>
-              <li><a href="https://dgfscdhg.gov.in/civil-defence-policy-guidelines">Policies &amp; Guidelines</a></li>
-              <li><a href="https://dgfscdhg.gov.in/civil-defence">Schemes and Civil Defence information</a></li>
-              <li><a href="https://dgfscdhg.gov.in/cti">Civil Defence training institutes</a></li>
+              <li><a href="https://civildefencevolunteers.gov.in/About_Civil_Defence.aspx">{% trans "About Civil Defence" %}</a></li>
+              <li><a href="https://dgfscdhg.gov.in/acts-rules">{% trans "Acts & Rules" %}</a></li>
+              <li><a href="https://dgfscdhg.gov.in/civil-defence-policy-guidelines">{% trans "Policies & Guidelines" %}</a></li>
+              <li><a href="https://dgfscdhg.gov.in/civil-defence">{% trans "Schemes and Civil Defence information" %}</a></li>
+              <li><a href="https://dgfscdhg.gov.in/cti">{% trans "Civil Defence training institutes" %}</a></li>
             </ul>
           </div>
 
           <div class="about-source-card about-local-card mt-4">
-            <h3 class="h5">Chandigarh administration</h3>
-            <p class="mb-3">The district administration coordinates Civil Defence and disaster-management responsibilities in Chandigarh.</p>
-            <a href="https://chandigarh.gov.in/sdma">Chandigarh State Disaster Management Authority</a>
-            <a href="{% url 'enrolment:leadership' %}" class="d-block mt-2">View local leadership contacts</a>
+            <h3 class="h5">{% trans "Chandigarh administration" %}</h3>
+            <p class="mb-3">{% trans "The district administration coordinates Civil Defence and disaster-management responsibilities in Chandigarh." %}</p>
+            <a href="https://chandigarh.gov.in/sdma">{% trans "Chandigarh State Disaster Management Authority" %}</a>
+            <a href="{% url 'enrolment:leadership' %}" class="d-block mt-2">{% trans "View local leadership contacts" %}</a>
           </div>
         </aside>
       </div>

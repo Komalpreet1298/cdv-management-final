@@ -1,0 +1,20 @@
+Source and quality notes
+========================
+
+1. Chandigarh SDMA page
+   https://chandigarh.gov.in/sdma
+   Official Chandigarh Administration page. Search extraction contained SDMA/DDMA structure and administrative responsibility information. Direct page open timed out in this collection run.
+
+2. Chandigarh District Disaster Management Plan listing
+   https://chandigarhdistrict.nic.in/document/disaster-management-plan/
+   Official District Administration listing identifies a Disaster Management Plan dated 20/07/2018. Its linked PDF was not downloaded in this run. The plan should be treated as an older document until a current version is confirmed.
+
+3. Chandigarh Incident Response Team notification
+   https://chdpr.gov.in/order/519
+   Official Department of Public Relations, Chandigarh Administration page. Dated 20/05/2025. Only the roles/responsibilities visible in the retrieved page extraction are included in the corresponding text file.
+
+4. NDRF 2026 Civil Defence and stakeholder training calendar
+   https://ndrf.mha.gov.in/sites/default/files/Annual%20Training%20Calendar%20-%202026%20for%20NDRF%2C%20Civil%20Defence%2C%20Home%20Guard%2C%20Fire%20Services%20%26%20Other%20Stakeholders.pdf
+   Official NDRF / Ministry of Home Affairs source. The selected training details are summarised in the corresponding text file.
+
+No non-government sources were intentionally used as factual authorities in this starter pack.

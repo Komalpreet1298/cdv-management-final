@@ -1,35 +1,35 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Volunteer List: {{ event.title }} — Warden Portal{% endblock %}
+{% block title %}{% trans "Volunteer List:" %} {{ event.title }} {% trans "— Warden Portal" %}{% endblock %}
 
 {% block content %}
   <h2 class="text-gov-maroon mb-1">{{ event.title }}</h2>
   <p class="text-muted">
-    {{ event.event_date|date:"d M Y" }}{% if event.event_time %} · {{ event.event_time|time:"H:i" }}{% endif %} · {{ event.location }} ·
-    Slots filled: <strong>{{ event.slots_filled }} / {{ event.slots_total }}</strong>
+    {{ event.event_date|date:"d M Y" }}{% if event.event_time %} · {{ event.event_time|time:"H:i" }}{% endif %} · {{ event.location }} {% trans "· Slots filled:" %} <strong>{{ event.slots_filled }} / {{ event.slots_total }}</strong>
   </p>
 
   {# Actions are POST forms (state changes), one per button. #}
   <div class="card mb-4">
     <div class="card-body">
-      <h5 class="card-title">Add volunteer to attendance sheet</h5>
+      <h5 class="card-title">{% trans "Add volunteer to attendance sheet" %}</h5>
       <form method="post" action="{% url 'events:event_manual_attendance_add' event.id %}" class="row g-2 align-items-end">
         {% csrf_token %}
         <div class="col-md-6">
-          <label for="volunteer_id" class="form-label">Volunteer</label>
+          <label for="volunteer_id" class="form-label">{% trans "Volunteer" %}</label>
           <select name="volunteer_id" id="volunteer_id" class="form-select" required>
-            <option value="">Choose a volunteer</option>
+            <option value="">{% trans "Choose a volunteer" %}</option>
             {% for volunteer in available_volunteers %}
               <option value="{{ volunteer.id }}">{{ volunteer.get_full_name|default:volunteer.username }} ({{ volunteer.username }})</option>
             {% endfor %}
           </select>
         </div>
         <div class="col-md-4">
-          <label for="notes" class="form-label">Notes</label>
+          <label for="notes" class="form-label">{% trans "Notes" %}</label>
           <input type="text" name="notes" id="notes" class="form-control" placeholder="Extra helper / custom add">
         </div>
         <div class="col-md-2">
-          <button type="submit" class="btn btn-gov-primary w-100">Add volunteer</button>
+          <button type="submit" class="btn btn-gov-primary w-100">{% trans "Add volunteer" %}</button>
         </div>
       </form>
     </div>
@@ -39,7 +39,7 @@
     <div class="table-responsive">
       <table class="table table-hover align-middle mb-0">
         <thead class="table-light">
-          <tr><th>Volunteer ID</th><th>Name</th><th>Phone</th><th>Status</th><th class="text-end">Actions</th></tr>
+          <tr><th>{% trans "Volunteer ID" %}</th><th>{% trans "Name" %}</th><th>{% trans "Phone" %}</th><th>{% trans "Status" %}</th><th class="text-end">{% trans "Actions" %}</th></tr>
         </thead>
         <tbody>
           {% for optin in optins %}
@@ -55,25 +55,25 @@
               <td class="text-end">
                 {% if optin.status != 'opted_in' %}
                   <form method="post" action="{% url 'events:optin_set_status' optin.id 'opted_in' %}" class="d-inline">{% csrf_token %}
-                    <button type="submit" class="btn btn-sm btn-success">Confirm</button></form>
+                    <button type="submit" class="btn btn-sm btn-success">{% trans "Confirm" %}</button></form>
                 {% endif %}
                 {% if optin.status == 'opted_in' %}
                   <form method="post" action="{% url 'events:optin_set_status' optin.id 'reserve' %}" class="d-inline">{% csrf_token %}
-                    <button type="submit" class="btn btn-sm btn-outline-warning">Mark reserve</button></form>
+                    <button type="submit" class="btn btn-sm btn-outline-warning">{% trans "Mark reserve" %}</button></form>
                 {% endif %}
                 {% if optin.status != 'cancelled' %}
                   <form method="post" action="{% url 'events:optin_set_status' optin.id 'cancelled' %}" class="d-inline">{% csrf_token %}
-                    <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button></form>
+                    <button type="submit" class="btn btn-sm btn-outline-danger">{% trans "Remove" %}</button></form>
                 {% endif %}
               </td>
             </tr>
           {% empty %}
-            <tr><td colspan="5" class="text-center text-muted py-4">No volunteers have opted in yet.</td></tr>
+            <tr><td colspan="5" class="text-center text-muted py-4">{% trans "No volunteers have opted in yet." %}</td></tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
   </div>
 
-  <a href="{% url 'events:event_list' %}" class="btn btn-outline-secondary mt-3">← Back to Events</a>
+  <a href="{% url 'events:event_list' %}" class="btn btn-outline-secondary mt-3">{% trans "← Back to Events" %}</a>
 {% endblock %}

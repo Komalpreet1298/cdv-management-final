@@ -46,8 +46,8 @@ Full design doc: `CDVMS-system-design.md`.
 
 - Plain Django views + templates + Bootstrap. No DRF/GraphQL, no API layer, no
   frontend build tooling.
-- One Django app per domain: `accounts`, `enrolment`, `events`, `attendance` — never
-  one giant app.
+- One Django app per domain: `accounts`, `enrolment`, `events`, `attendance`, and
+  the approved public-information `news` domain — never one giant app.
 - Custom `User` in `accounts` with `role` choices `volunteer | warden | sdm_dc |
   official`, wired as `AUTH_USER_MODEL` from the very first migration.
 - Citizens are NOT users until their `EnrolmentApplication` is approved; approval is
@@ -56,8 +56,9 @@ Full design doc: `CDVMS-system-design.md`.
 - Gate routes through one shared decorator/middleware (e.g.
   `@role_required("warden", "sdm_dc")`) — never copy-paste role checks into views.
   No granular permissions framework for MVP.
-- Core tables are fixed in `00-project-context.md`. Do not invent models/fields;
-  flag any deviation instead of silently adding.
+- Core operational tables are fixed in `00-project-context.md`. The approved
+  news dashboard adds only its documented `CivilDefenceNewsItem` feed cache;
+  do not invent other models/fields or alter volunteer and operations data.
 - Two spots REQUIRE a "why" comment: (1) slot-limit race on event opt-in — use
   `select_for_update()` inside a transaction, not a Python-side check-then-write;
   (2) the enrolment → account-creation trigger.
@@ -89,3 +90,15 @@ Verified working (run from repo root; `venv/` lives in-repo):
 - Child templates do NOT inherit `{% load static %}` from base.html.
 - The race-condition tests retry on SQLite "database table is locked" (whole-DB
   locking); on Postgres they run without retries.
+
+## Public news dashboard
+
+- The `news` app is a separate domain inside this same Django project, not a
+  standalone application. It stores dated snapshots from approved official
+  feeds and never reads volunteer or operational records.
+- Add a feed only after verifying that the official website publishes it. A
+  failed refresh must preserve saved updates and report the unavailable source.
+- Production periodic refreshes use the host scheduler to run
+  `python manage.py refresh_civil_defence_news`; see README.md for setup.
+- The news assistant uses Gemini only with retrieved news records, and links
+  and publication dates are rendered from server-side source metadata.

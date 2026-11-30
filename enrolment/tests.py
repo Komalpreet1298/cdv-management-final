@@ -28,6 +28,7 @@ class PublicPagesTest(TestCase):
         self.assertContains(response, "Explore Civil Defence")
         self.assertContains(response, "Active volunteers")
 
+
     def test_homepage_shows_counts_from_local_records(self):
         warden = User.objects.create_user(
             username="home-warden", password="pass1234", role=User.Role.WARDEN,
@@ -127,6 +128,48 @@ class PublicPagesTest(TestCase):
 
         self.assertContains(response, 'alt="Civil Defence"')
         self.assertNotContains(response, 'alt="Fire Services"')
+
+
+class LanguageSelectionTest(TestCase):
+    def test_language_selector_submits_immediately_without_apply_button(self):
+        response = self.client.get(reverse("enrolment:home"))
+
+        self.assertContains(response, 'onchange="this.form.requestSubmit()"')
+        self.assertNotContains(response, ">Apply<")
+
+    def test_selected_language_persists_and_translates_the_homepage(self):
+        home_url = reverse("enrolment:home")
+        localized_headlines = {
+            "hi": "चंडीगढ़ की सेवा करें। तैयार रहें।",
+            "pa": "ਚੰਡੀਗੜ੍ਹ ਦੀ ਸੇਵਾ ਕਰੋ। ਤਿਆਰ ਰਹੋ।",
+        }
+        localized_phone_labels = {"hi": "फ़ोन", "pa": "ਫ਼ੋਨ"}
+
+        for language, headline in localized_headlines.items():
+            response = self.client.post(
+                reverse("set_language"),
+                {"language": language, "next": home_url},
+            )
+            self.assertRedirects(response, home_url)
+
+            response = self.client.get(home_url)
+            self.assertEqual(response.wsgi_request.LANGUAGE_CODE, language)
+            self.assertContains(response, f'<html lang="{language}">')
+            self.assertContains(response, headline)
+
+            response = self.client.get(reverse("enrolment:enrol"))
+            self.assertContains(response, localized_phone_labels[language])
+
+    def test_javascript_catalog_uses_the_selected_language(self):
+        localized_messages = {
+            "hi": "Gemini बोल रहा है। आप कभी भी बीच में रोक सकते हैं।",
+            "pa": "Gemini ਬੋਲ ਰਿਹਾ ਹੈ। ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਸਮੇਂ ਵਿਚਕਾਰ ਰੋਕ ਸਕਦੇ ਹੋ।",
+        }
+
+        for language, message in localized_messages.items():
+            self.client.cookies["django_language"] = language
+            response = self.client.get(reverse("javascript_catalog"))
+            self.assertContains(response, message.encode("unicode_escape").decode("ascii"))
 
 
 class LeadershipDirectoryTest(TestCase):

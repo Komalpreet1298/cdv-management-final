@@ -1,0 +1,24 @@
+# State Disaster Management Authority (SDMA) – Chandigarh
+
+Category: Disaster Management
+Subcategory: Authority structure
+Source: Chandigarh Administration SDMA page (official website)
+Source URL: https://chandigarh.gov.in/sdma
+Extraction type: Transcription of the SDMA structure supplied by the project owner
+Verification status: Needs current verification
+
+## Officers and designations
+
+| Officer / position | Designation |
+|---|---|
+| H.E. the Administrator, U.T., Chandigarh | Chairperson |
+| Member of Parliament, UT, Chandigarh | Member (nominated) |
+| Adviser to the Administrator, UT, Chandigarh | Chief Executive Officer (ex-officio) |
+| Home Secretary, Chandigarh Administration | Member (nominated) |
+| Finance Secretary, Chandigarh Administration | Member (nominated) |
+| Secretary Rural Development, Chandigarh Administration | Member (nominated) |
+| Secretary Food & Supplies, Chandigarh Administration | Member (nominated) |
+| Representative of National Disaster Management Authority | Member (nominated) |
+| Representative of GOC-in-Chief, Western Command | Member (nominated) |
+
+Note: This is a transcription of the supplied source content. It records positions, not the current individual officeholders. The official SDMA page should be checked for updates before relying on it.

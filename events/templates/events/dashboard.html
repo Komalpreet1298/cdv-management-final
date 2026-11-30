@@ -1,25 +1,26 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}My Dashboard — Volunteer Portal{% endblock %}
+{% block title %}{% trans "My Dashboard — Volunteer Portal" %}{% endblock %}
 
 {% block content %}
   <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
     <div>
-      <h2 class="text-gov-maroon mb-1">Volunteer Dashboard</h2>
-      <p class="text-muted mb-0">Your events, participation, and attendance in one place.</p>
+      <h2 class="text-gov-maroon mb-1">{% trans "Volunteer Dashboard" %}</h2>
+      <p class="text-muted mb-0">{% trans "Your events, participation, and attendance in one place." %}</p>
     </div>
     <div class="d-flex flex-wrap gap-2">
-      <a href="{% url 'events:dashboard_events' %}" class="btn btn-gov-primary">Browse Events</a>
-      <a href="{% url 'events:profile' %}" class="btn btn-gov-outline">My Profile</a>
+      <a href="{% url 'events:dashboard_events' %}" class="btn btn-gov-primary">{% trans "Browse Events" %}</a>
+      <a href="{% url 'events:profile' %}" class="btn btn-gov-outline">{% trans "My Profile" %}</a>
     </div>
   </div>
 
   {% for notification in profile_change_notifications %}
     <div class="alert {% if notification.status == 'approved' %}alert-success{% else %}alert-warning{% endif %}" role="alert">
       {% if notification.status == "approved" %}
-        Your profile change request was approved by the Warden. Your updated details are now active.
+        {% trans "Your profile change request was approved by the Warden. Your updated details are now active." %}
       {% else %}
-        Your profile change request was not approved by the Warden.
+        {% trans "Your profile change request was not approved by the Warden." %}
       {% endif %}
       {% if notification.review_note %} {{ notification.review_note }}{% endif %}
     </div>
@@ -28,7 +29,7 @@
   <div class="row g-4 mb-4">
     <div class="col-lg-6">
       <section class="card h-100" aria-labelledby="upcoming-events-heading">
-        <h3 id="upcoming-events-heading" class="card-header card-header-gov h6 mb-0">My Upcoming Events</h3>
+        <h3 id="upcoming-events-heading" class="card-header card-header-gov h6 mb-0">{% trans "My Upcoming Events" %}</h3>
         <div class="card-body py-2">
           {% for o in upcoming_optins %}
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom py-3">
@@ -39,7 +40,7 @@
               <span class="badge {% if o.status == 'opted_in' %}text-bg-success{% else %}text-bg-warning{% endif %}">{{ o.get_status_display }}</span>
             </div>
           {% empty %}
-            <p class="text-muted my-2">You have no upcoming event registrations.</p>
+            <p class="text-muted my-2">{% trans "You have no upcoming event registrations." %}</p>
           {% endfor %}
         </div>
       </section>
@@ -47,7 +48,7 @@
 
     <div class="col-lg-6">
       <section class="card h-100" aria-labelledby="past-events-heading">
-        <h3 id="past-events-heading" class="card-header card-header-gov h6 mb-0">Past Events</h3>
+        <h3 id="past-events-heading" class="card-header card-header-gov h6 mb-0">{% trans "Past Events" %}</h3>
         <div class="card-body py-2">
           {% for o in past_optins %}
             <div class="border-bottom py-3">
@@ -55,7 +56,7 @@
               <div class="text-muted small">{{ o.event.event_date|date:"d M Y" }}</div>
             </div>
           {% empty %}
-            <p class="text-muted my-2">No past events yet.</p>
+            <p class="text-muted my-2">{% trans "No past events yet." %}</p>
           {% endfor %}
         </div>
       </section>
@@ -66,8 +67,8 @@
     <section class="mb-4" aria-labelledby="open-events-heading">
       <div class="d-flex justify-content-between align-items-end mb-3">
         <div>
-          <h3 id="open-events-heading" class="h5 text-gov-maroon mb-1">Open for Opt-in</h3>
-          <p class="text-muted small mb-0">Upcoming events you have not joined yet.</p>
+          <h3 id="open-events-heading" class="h5 text-gov-maroon mb-1">{% trans "Open for Opt-in" %}</h3>
+          <p class="text-muted small mb-0">{% trans "Upcoming events you have not joined yet." %}</p>
         </div>
       </div>
       <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
@@ -76,11 +77,11 @@
             <article class="card h-100">
               <div class="card-body d-flex flex-column">
                 <h4 class="h6 mb-1">{{ event.title }}</h4>
-                <p class="small text-muted mb-3">{{ event.event_date|date:"d M Y" }} · {{ event.location }}<br>{{ event.slots_left }} slots left</p>
+                <p class="small text-muted mb-3">{{ event.event_date|date:"d M Y" }} · {{ event.location }}<br>{{ event.slots_left }} {% trans "slots left" %}</p>
                 <form method="post" action="{% url 'events:optin' event.id %}" class="mt-auto">
                   {% csrf_token %}
                   <button type="submit" class="btn btn-sm btn-gov-primary">
-                    {% if event.slots_left == 0 %}Join Reserve List{% else %}Opt In{% endif %}
+                    {% if event.slots_left == 0 %}{% trans "Join Reserve List" %}{% else %}{% trans "Opt In" %}{% endif %}
                   </button>
                 </form>
               </div>
@@ -94,7 +95,7 @@
   <div class="row g-4">
     <div class="col-lg-6">
       <section class="card h-100" aria-labelledby="event-media-heading">
-        <h3 id="event-media-heading" class="card-header card-header-gov h6 mb-0">Event Media</h3>
+        <h3 id="event-media-heading" class="card-header card-header-gov h6 mb-0">{% trans "Event Media" %}</h3>
         <div class="card-body">
           <div class="row g-3">
             {% for item in gallery %}
@@ -103,7 +104,7 @@
                 <p class="small text-muted mt-1 mb-0 text-truncate" title="{{ item.caption }}">{{ item.caption|default:item.event.title }}</p>
               </div>
             {% empty %}
-              <p class="text-muted mb-0">No event photos are available yet.</p>
+              <p class="text-muted mb-0">{% trans "No event photos are available yet." %}</p>
             {% endfor %}
           </div>
         </div>
@@ -112,7 +113,7 @@
 
     <div class="col-lg-6">
       <section class="card h-100" aria-labelledby="attendance-heading">
-        <h3 id="attendance-heading" class="card-header card-header-gov h6 mb-0">My Attendance Record</h3>
+        <h3 id="attendance-heading" class="card-header card-header-gov h6 mb-0">{% trans "My Attendance Record" %}</h3>
         <div class="card-body py-2">
           {% for record in attendance %}
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom py-3">
@@ -123,7 +124,7 @@
               <span class="badge {% if record.status == 'present' %}text-bg-success{% elif record.status == 'late' %}text-bg-warning{% else %}text-bg-danger{% endif %}">{{ record.get_status_display }}</span>
             </div>
           {% empty %}
-            <p class="text-muted my-2">No attendance records yet. Your record will appear here after attendance is updated.</p>
+            <p class="text-muted my-2">{% trans "No attendance records yet. Your record will appear here after attendance is updated." %}</p>
           {% endfor %}
         </div>
       </section>

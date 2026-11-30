@@ -1,0 +1,127 @@
+{% load i18n static %}
+{% get_current_language as CURRENT_LANGUAGE %}
+<div
+  id="cdvms-public-assistant"
+  class="cdvms-assistant cdvms-public-assistant"
+  data-chat-url="{% url 'enrolment:public_assistant_chat' %}"
+  data-language="{{ CURRENT_LANGUAGE }}"
+  data-public-label="{% trans 'Civil Defence Guide' %}"
+  data-user-label="{% trans 'You' %}"
+  data-pending-label="{% trans 'Searching approved government sources…' %}"
+  data-source-heading="{% trans 'Official sources' %}"
+  data-network-error="{% trans 'The chat service could not be reached. Please try again.' %}"
+  data-empty-answer="{% trans 'The assistant did not return an answer. Please try again.' %}"
+  data-message-required="{% trans 'Enter a question before sending.' %}"
+  data-voice-inactive="{% trans 'VOICE INACTIVE' %}"
+  data-voice-listening="{% trans 'LISTENING' %}"
+  data-voice-review="{% trans 'Review your transcription, then send your question.' %}"
+  data-voice-unavailable="{% trans 'Voice input and spoken replies are not available in this browser.' %}"
+  data-voice-permission-denied="{% trans 'Microphone access was denied. Allow it in your browser settings and try again.' %}"
+  data-voice-no-speech="{% trans 'No speech was detected. Please try again.' %}"
+  data-voice-failed="{% trans 'Voice input failed. Please try again.' %}"
+  data-voice-start-label="{% trans 'Start voice input' %}"
+  data-voice-stop-label="{% trans 'Stop voice input' %}"
+>
+  <button
+    class="assistant-launcher public-assistant-launcher"
+    type="button"
+    aria-label="{% trans 'Open public Civil Defence chatbot' %}"
+    aria-controls="cdvms-public-assistant-panel"
+    aria-expanded="false"
+    title="{% trans 'Civil Defence Guide' %}"
+  >
+    <span class="assistant-launcher-orbit" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3 4.5 7v5.5c0 4.4 3.2 7.3 7.5 8.5 4.3-1.2 7.5-4.1 7.5-8.5V7L12 3Zm0 3.1 4.7 2.5v3.9c0 2.7-1.8 4.8-4.7 5.9-2.9-1.1-4.7-3.2-4.7-5.9V8.6L12 6.1Zm-.8 2.1v3.6l-2.1 2.1 1.2 1.2 3.3-3.3V8.2h-2.4Z"/>
+    </svg>
+    <span class="assistant-launcher-dot"></span>
+  </button>
+
+  <section
+    id="cdvms-public-assistant-panel"
+    class="assistant-panel public-assistant-panel"
+    aria-label="{% trans 'Public Civil Defence information assistant' %}"
+    hidden
+  >
+    <header class="assistant-header">
+      <div class="assistant-brand">
+        <div class="assistant-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2.5 4.5 6.4v5.7c0 4.2 2.9 7.5 7.5 9.4 4.6-1.9 7.5-5.2 7.5-9.4V6.4L12 2.5Zm0 3 4.8 2.5v4.1c0 2.9-1.8 5.3-4.8 6.8-3-1.5-4.8-3.9-4.8-6.8V8L12 5.5Zm-.9 2.3v4l-2 2 1.4 1.4 3.4-3.4V7.8h-2.8Z"/></svg>
+        </div>
+        <div>
+          <div class="assistant-eyebrow">{% trans "PUBLIC INFORMATION" %}</div>
+          <h2>{% trans "Civil Defence Guide" %}</h2>
+        </div>
+      </div>
+      <div class="assistant-header-actions">
+        <button class="assistant-icon-button public-assistant-close" type="button" aria-label="{% trans 'Close' %}" title="{% trans 'Close' %}">×</button>
+      </div>
+      <div class="assistant-status">
+        <span></span> {% trans "OFFICIAL SOURCES" %}
+        <label for="public-assistant-language">{% trans "LANGUAGE" %}</label>
+        <select
+          id="public-assistant-language"
+          class="public-assistant-language"
+          aria-label="{% trans 'Voice and reply language' %}"
+        >
+          <option value="en-IN">{% trans "EN" %}</option>
+          <option value="hi-IN">हिं</option>
+          <option value="pa-IN">ਪੰ</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="assistant-body">
+      <div class="assistant-scope">
+        <span class="assistant-scope-icon" aria-hidden="true">⌁</span>
+        <span>{% trans "Civil Defence and disaster preparedness" %}</span>
+        <span class="assistant-scope-line"></span>
+        <span class="assistant-live"><i></i> {% trans "GOVERNMENT" %}</span>
+      </div>
+      <div class="assistant-messages public-assistant-messages" role="log" aria-live="polite" aria-relevant="additions text">
+        <div class="assistant-message assistant-message-bot">
+          <span class="assistant-message-label">{% trans "Civil Defence Guide" %}</span>
+          <p>{% trans "Ask about Civil Defence or disaster preparedness. Answers are based on approved government sources and include source links." %}</p>
+        </div>
+      </div>
+      <div class="assistant-status-line public-assistant-status" role="status" aria-live="polite"></div>
+      <div class="assistant-composer-wrap">
+        <div class="assistant-tools public-assistant-tools">
+          <button
+            class="assistant-voice-toggle public-assistant-voice-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="{% trans 'Start voice input' %}"
+            title="{% trans 'Start voice input' %}"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 6-6.9h-2Z"/></svg>
+            <span>{% trans "VOICE" %}</span>
+          </button>
+          <div class="assistant-voice-state public-assistant-voice-state" data-state="idle" role="status" aria-live="polite">
+            <i></i><span>{% trans "VOICE INACTIVE" %}</span>
+          </div>
+        </div>
+        <form class="assistant-form public-assistant-form">
+          <textarea
+            name="message"
+            rows="1"
+            maxlength="2000"
+            placeholder="{% trans 'Ask a Civil Defence question…' %}"
+            aria-label="{% trans 'Question for the public Civil Defence assistant' %}"
+            required
+          ></textarea>
+          <button class="assistant-send" type="submit" aria-label="{% trans 'Send question' %}" title="{% trans 'Send' %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 20 18-8L3 4v6l12 2-12 2v6Z"/></svg>
+          </button>
+        </form>
+        <div class="assistant-disclaimer">
+          {% trans "Public information only · Do not share personal or emergency details" %}
+          <br>
+          {% trans "Voice transcription is handled by your browser and may use its speech service. Microphone permission is required." %}
+        </div>
+      </div>
+    </div>
+  </section>
+  <form class="assistant-csrf public-assistant-csrf" hidden>{% csrf_token %}</form>
+</div>
+<script src="{% static 'js/public-civil-defence-chat.js' %}?v=20261130-4" defer></script>
